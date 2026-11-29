@@ -1,3 +1,31 @@
+.portfolio-aboutPanel-tuo7q{display:block}
+.portfolio-aboutPanel-1kp1fs5{min-width:0}
+.portfolio-aboutPanel-jd0uqc{margin-block:1.25rem}
+.portfolio-aboutPanel-1t71ya8{padding:clamp(1.25rem,3vw,2.75rem)}
+.portfolio-aboutPanel-v3nhzo{border:1px solid rgba(244,237,242,.19)}
+.portfolio-aboutPanel-6lsfem{border-radius:0.85rem}
+.portfolio-aboutPanel-1p6tg68{background:linear-gradient(125deg, rgba(75,43,66,.70), rgba(35,29,40,.78) 58%, rgba(25,53,50,.65))}
+.portfolio-aboutPanel-1sxmt3y{backdrop-filter:blur(16px)}
+.portfolio-aboutPanel-1rvwbe1{box-shadow:0 12px 36px rgba(0,0,0,.15)}
+.portfolio-aboutHeading-tuo7q{display:block}
+.portfolio-aboutHeading-udohbh{font-family:Parisienne, 'Segoe Script', cursive}
+.portfolio-aboutHeading-1h6cysx{--_size:clamp(3rem,5vw,5rem)}
+.portfolio-aboutHeading-1pjogn5{--_line:1.15}
+.portfolio-aboutHeading-1ax1zud{--_color:#ef91bd}
+.portfolio-aboutHeading-18c8vr6{--_weight:400}
+.portfolio-aboutHeading-14b51u0{font-weight:400}
+.portfolio-aboutHeading-1ow1e0x{line-height:1.15}
+.portfolio-aboutBody-tuo7q{display:block}
+.portfolio-aboutBody-1ona6wm{--_size:clamp(1.1rem,1.5vw,1.3rem)}
+.portfolio-aboutBody-3a3cso{--_line:1.7}
+.portfolio-aboutBody-xopsld{--_color:#f4edf2}
+.portfolio-aboutBody-1jmbd0i{overflow-wrap:anywhere}
+.portfolio-glassText-tuo7q{display:block}
+.portfolio-glassText-14yxvqb{padding:clamp(.85rem,1.6vw,1.3rem)}
+.portfolio-glassText-19p0nwl{border:1px solid rgba(244,237,242,.14)}
+.portfolio-glassText-c4r9l8{border-radius:.65rem}
+.portfolio-glassText-1cw04xp{background:linear-gradient(125deg, rgba(75,43,66,.42), rgba(29,49,48,.35))}
+.portfolio-glassText-maf94a{backdrop-filter:blur(12px)}
 .portfolio-root-1wfc4ud[data-portfolio-route=portfolio]{background:#120f13}
 .portfolio-root-1rh5ttu[data-portfolio-route=portfolio]{color:#f4edf2}
 .portfolio-root-1t8wrkt[data-portfolio-route=portfolio] body{margin:0}

@@ -2,6 +2,42 @@
 import { createServerStyleCollector } from "../vendor/styler/server.js";
 
 export const portfolioStyles = {
+  "aboutPanel": {
+    "display": "block",
+    "minWidth": 0,
+    "marginBlock": "1.25rem",
+    "padding": "clamp(1.25rem,3vw,2.75rem)",
+    "border": "1px solid rgba(244,237,242,.19)",
+    "borderRadius": "0.85rem",
+    "background": "linear-gradient(125deg, rgba(75,43,66,.70), rgba(35,29,40,.78) 58%, rgba(25,53,50,.65))",
+    "backdropFilter": "blur(16px)",
+    "boxShadow": "0 12px 36px rgba(0,0,0,.15)"
+  },
+  "aboutHeading": {
+    "display": "block",
+    "fontFamily": "Parisienne, 'Segoe Script', cursive",
+    "--_size": "clamp(3rem,5vw,5rem)",
+    "--_line": 1.15,
+    "--_color": "#ef91bd",
+    "--_weight": 400,
+    "fontWeight": 400,
+    "lineHeight": 1.15
+  },
+  "aboutBody": {
+    "display": "block",
+    "--_size": "clamp(1.1rem,1.5vw,1.3rem)",
+    "--_line": 1.7,
+    "--_color": "#f4edf2",
+    "overflowWrap": "anywhere"
+  },
+  "glassText": {
+    "display": "block",
+    "padding": "clamp(.85rem,1.6vw,1.3rem)",
+    "border": "1px solid rgba(244,237,242,.14)",
+    "borderRadius": ".65rem",
+    "background": "linear-gradient(125deg, rgba(75,43,66,.42), rgba(29,49,48,.35))",
+    "backdropFilter": "blur(12px)"
+  },
   "root": {
     "&[data-portfolio-route=portfolio]": {
       "background": "#120f13",
