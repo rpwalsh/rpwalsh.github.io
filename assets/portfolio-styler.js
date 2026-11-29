@@ -22,6 +22,9 @@ export const portfolioStyles = {
     },
     "& #risklab-app[hidden]": {
       "display": "none !important"
+    },
+    "&[data-portfolio-ready=pending] #welcome": {
+      "visibility": "hidden"
     }
   },
   "page": {
@@ -61,6 +64,27 @@ export const portfolioStyles = {
     },
     "& [hidden]": {
       "display": "none !important"
+    },
+    "& ui-typography:not(:defined)": {
+      "display": "block",
+      "fontSize": "var(--_size, 1rem)",
+      "lineHeight": "var(--_line, 1.5)",
+      "color": "var(--_color, inherit)"
+    },
+    "& ui-stack:not(:defined)": {
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "0.5rem"
+    },
+    "& ui-stack[direction=row]:not(:defined)": {
+      "flexDirection": "row",
+      "flexWrap": "wrap"
+    },
+    "& ui-card:not(:defined)": {
+      "display": "block",
+      "border": "1px solid var(--ui-color-border)",
+      "borderRadius": "0.65rem",
+      "padding": "0.9rem"
     }
   },
   "greeting": {
@@ -114,7 +138,16 @@ export const portfolioStyles = {
     "@container (max-width: 650px)": {
       "&::part(grid)": {
         "gridTemplateColumns": "minmax(0,1fr) !important"
+      },
+      "&:not(:defined)": {
+        "gridTemplateColumns": "minmax(0,1fr)"
       }
+    },
+    "&:not(:defined)": {
+      "display": "grid",
+      "gridTemplateColumns": "minmax(0,1.22fr) minmax(0,.78fr)",
+      "gap": "1rem",
+      "alignItems": "center"
     }
   },
   "stack": {
@@ -140,30 +173,30 @@ export const portfolioStyles = {
   },
   "h3": {
     "display": "block",
-    "--_size": "1.13rem",
+    "--_size": "1.2rem",
     "--_line": 1.35,
     "letterSpacing": "normal",
     "overflowWrap": "anywhere"
   },
   "body": {
     "display": "block",
-    "--_size": "0.95rem",
-    "--_line": 1.65,
+    "--_size": "1rem",
+    "--_line": 1.6,
     "--_color": "#f4edf2",
     "letterSpacing": "normal",
     "overflowWrap": "anywhere"
   },
   "muted": {
     "display": "block",
-    "--_size": "0.9rem",
-    "--_line": 1.6,
+    "--_size": "1rem",
+    "--_line": 1.55,
     "--_color": "#c7bac4",
     "letterSpacing": "normal",
     "overflowWrap": "anywhere"
   },
   "caption": {
     "display": "block",
-    "--_size": "0.77rem",
+    "--_size": "0.9rem",
     "--_line": 1.45,
     "--_color": "#c7bac4",
     "letterSpacing": "normal",
@@ -197,7 +230,7 @@ export const portfolioStyles = {
   "link": {
     "display": "inline-flex",
     "alignItems": "center",
-    "fontSize": "0.875rem",
+    "fontSize": "0.95rem",
     "fontWeight": 550,
     "lineHeight": 1.55,
     "color": "#ef91bd",
@@ -242,13 +275,21 @@ export const portfolioStyles = {
     "minWidth": 0,
     "marginBlockStart": "1rem",
     "&::part(grid)": {
-      "alignItems": "start",
+      "alignItems": "stretch",
       "gridTemplateColumns": "repeat(2,minmax(0,1fr)) !important"
     },
     "@container (max-width: 640px)": {
       "&::part(grid)": {
         "gridTemplateColumns": "minmax(0,1fr) !important"
+      },
+      "&:not(:defined)": {
+        "gridTemplateColumns": "minmax(0,1fr)"
       }
+    },
+    "&:not(:defined)": {
+      "display": "grid",
+      "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+      "gap": "14px"
     }
   },
   "card": {
@@ -258,7 +299,10 @@ export const portfolioStyles = {
       "border": "1px solid rgba(244, 237, 242, 0.15)",
       "borderRadius": "0.65rem",
       "boxShadow": "none",
-      "background": "#1b171d"
+      "background": "#1b171d",
+      "height": "100%",
+      "display": "flex",
+      "flexDirection": "column"
     },
     "&::part(header)": {
       "display": "none"
@@ -268,8 +312,13 @@ export const portfolioStyles = {
     },
     "&::part(body)": {
       "padding": 0,
-      "minWidth": 0
-    }
+      "minWidth": 0,
+      "flex": "1 1 auto",
+      "display": "flex",
+      "flexDirection": "column",
+      "minHeight": 0
+    },
+    "height": "100%"
   },
   "lead": {
     "gridColumn": "1 / -1"
@@ -278,7 +327,8 @@ export const portfolioStyles = {
     "display": "block",
     "minWidth": 0,
     "background": "#100e12",
-    "borderBottom": "1px solid rgba(244, 237, 242, 0.15)"
+    "borderBottom": "1px solid rgba(244, 237, 242, 0.15)",
+    "flexShrink": 0
   },
   "mediaGrid": {
     "display": "block",
@@ -293,22 +343,27 @@ export const portfolioStyles = {
       "&::part(grid)": {
         "gridTemplateColumns": "minmax(0,1fr) !important"
       }
-    }
+    },
+    "flexShrink": 0
   },
   "screenshot": {
     "display": "block",
     "width": "100%",
     "height": "auto",
-    "objectFit": "contain"
+    "objectFit": "contain",
+    "aspectRatio": "16/10"
   },
   "copy": {
-    "display": "block",
+    "display": "flex",
     "minWidth": 0,
-    "padding": "0.9rem 1rem",
+    "padding": "1rem",
     "&::part(stack)": {
       "width": "100%",
-      "minWidth": 0
-    }
+      "minWidth": 0,
+      "flex": "1 1 auto",
+      "flexDirection": "column"
+    },
+    "flex": "1 1 auto"
   },
   "packages": {
     "display": "block",
@@ -378,13 +433,155 @@ export const portfolioStyles = {
   "resumeAction": {
     "display": "inline-flex",
     "alignItems": "center",
+    "justifyContent": "center",
+    "boxSizing": "border-box",
+    "width": "100%",
+    "minHeight": "42px",
     "background": "rgba(244,237,242,.06)",
     "border": "1px solid rgba(244,237,242,.26)",
     "borderRadius": "0.4rem",
-    "padding": "0.6rem 0.9rem",
+    "padding": "0.55rem 0.8rem",
     "color": "#f4edf2",
-    "fontSize": "0.875rem",
-    "fontWeight": 600
+    "fontSize": "0.95rem",
+    "fontWeight": 600,
+    "lineHeight": 1.2,
+    "textAlign": "center",
+    "whiteSpace": "nowrap"
+  },
+  "cardFooter": {
+    "display": "block",
+    "marginBlockStart": "auto",
+    "paddingBlockStart": "0.6rem",
+    "minWidth": 0,
+    "&::part(stack)": {
+      "width": "100%",
+      "minWidth": 0
+    }
+  },
+  "heroActions": {
+    "display": "block",
+    "minWidth": 0,
+    "&::part(stack)": {
+      "width": "100%",
+      "alignItems": "stretch",
+      "flexWrap": "wrap"
+    }
+  },
+  "heroActionLink": {
+    "display": "block",
+    "flex": "1 1 7.5rem",
+    "minWidth": 0,
+    "&:hover": {
+      "opacity": 0.9
+    },
+    "&:focus-within": {
+      "outline": "2px solid #67c8bd",
+      "outlineOffset": 3,
+      "borderRadius": "0.4rem"
+    }
+  },
+  "heroButton": {
+    "display": "flex",
+    "flex": "1 1 7.5rem",
+    "minWidth": 0,
+    "&::part(button)": {
+      "display": "inline-flex",
+      "alignItems": "center",
+      "justifyContent": "center",
+      "boxSizing": "border-box",
+      "width": "100%",
+      "minHeight": "42px",
+      "background": "rgba(244,237,242,.06)",
+      "border": "1px solid rgba(244,237,242,.26)",
+      "borderRadius": "0.4rem",
+      "padding": "0.55rem 0.8rem",
+      "color": "#f4edf2",
+      "fontSize": "0.95rem",
+      "fontWeight": 600,
+      "lineHeight": 1.2,
+      "textAlign": "center",
+      "whiteSpace": "nowrap"
+    },
+    "&::part(button):hover": {
+      "background": "rgba(244,237,242,.12)"
+    }
+  },
+  "publicationDialog": {
+    "--ui-color-surface": "#1c181e",
+    "&::part(dialog)": {
+      "width": "min(90vw, 1160px) !important",
+      "maxHeight": "88dvh",
+      "border": "1px solid rgba(244,237,242,.26)",
+      "color": "#f4edf2"
+    },
+    "&::part(header)": {
+      "position": "sticky",
+      "top": 0,
+      "zIndex": 1,
+      "background": "#1c181e",
+      "padding": "0.8rem 1rem"
+    },
+    "&::part(body)": {
+      "padding": "1rem"
+    },
+    "&::part(footer)": {
+      "display": "none"
+    },
+    "& ui-grid[data-publication-grid]": {
+      "display": "block",
+      "marginBlockStart": "1rem"
+    },
+    "& ui-grid[data-publication-grid]::part(grid)": {
+      "gridTemplateColumns": "repeat(4,minmax(0,1fr)) !important",
+      "alignItems": "stretch"
+    },
+    "& ui-card[data-publication-card]": {
+      "minWidth": 0
+    },
+    "& ui-card[data-publication-card]::part(card)": {
+      "height": "100%",
+      "boxShadow": "none",
+      "background": "#211d23",
+      "border": "1px solid rgba(244,237,242,.15)"
+    },
+    "& ui-card[data-publication-card]::part(header)": {
+      "display": "none"
+    },
+    "& ui-card[data-publication-card]::part(footer)": {
+      "display": "none"
+    },
+    "& ui-card[data-publication-card]::part(body)": {
+      "padding": "0.65rem",
+      "minWidth": 0,
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "0.45rem"
+    },
+    "& [data-publication-cover]": {
+      "display": "block",
+      "width": "100%",
+      "height": "auto",
+      "aspectRatio": "2/3",
+      "objectFit": "contain",
+      "background": "#161219"
+    },
+    "& [data-publication-title]": {
+      "display": "block",
+      "fontSize": "1rem",
+      "lineHeight": 1.4,
+      "fontWeight": 600,
+      "overflowWrap": "anywhere"
+    },
+    "& [data-publication-meta]": {
+      "--_size": "0.9rem",
+      "--_line": 1.4,
+      "--_color": "#c7bac4"
+    },
+    "@media (max-width: 740px)": {
+      "& ui-grid[data-publication-grid]::part(grid)": {
+        "gridTemplateColumns": "repeat(2,minmax(0,1fr)) !important"
+      }
+    }
   }
 };
 
