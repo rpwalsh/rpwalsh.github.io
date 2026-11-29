@@ -31,7 +31,7 @@ export const portfolioStyles = {
     "fontStyle": "italic",
     "--_size": "clamp(1.2rem,1.65vw,1.5rem)",
     "--_line": 1.65,
-    "--_color": "#ef91bd",
+    "--_color": "#f5efe6",
     "--_weight": 400,
     "fontWeight": 400,
     "overflowWrap": "anywhere"
