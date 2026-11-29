@@ -1,0 +1,2 @@
+const input=document.getElementById("book-filter"), count=document.getElementById("book-count"), items=Array.from(document.querySelectorAll(".bibliography li"));
+if(input&&count){input.closest(".book-search").hidden=false;const update=()=>{const query=input.value.trim().toLocaleLowerCase();let n=0;for(const li of items){li.hidden=!li.textContent.toLocaleLowerCase().includes(query);if(!li.hidden)n++;}count.textContent=n===items.length?items.length+" titles":n+" of "+items.length+" titles";};input.addEventListener("input",update);update();}

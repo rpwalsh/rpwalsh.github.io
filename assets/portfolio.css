@@ -1,0 +1,56 @@
+/* Portfolio-only styles; RiskLab application styles and routes remain independent. */
+*,*::before,*::after{box-sizing:border-box}
+body.portfolio-page,body.welcome-mode:has(> .portfolio:not([hidden])){margin:0;background:#faf9f7;color:#24242b;overflow:auto;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+body.portfolio-page{--welcome-ink:#24242b;--welcome-muted:#555863;--welcome-paper:#faf9f7;--welcome-line:#d9d8d4;--welcome-plum:#694457;--welcome-teal:#694457}
+body.portfolio-page.welcome-mode{background:#faf9f7;color:#24242b}
+.portfolio{--ink:#24242b;--muted:#555863;--line:#d9d8d4;--accent:#694457;display:block!important;width:min(1100px,calc(100% - 64px));max-width:none;min-height:100vh;margin:0 auto;padding:0;background:transparent;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+.portfolio[hidden]{display:none!important}
+.portfolio-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 32px;min-height:76px;padding:16px 0;border-bottom:1px solid #d9d8d4;color:#24242b;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.portfolio-nav .portfolio-name{font-size:16px;font-weight:650;letter-spacing:-.025em;color:#24242b;text-decoration:none}
+.portfolio-menu{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}
+.portfolio-menu a{font-size:14px;font-weight:500;color:#555863;text-decoration:none;line-height:1.65;padding:4px 0;border-bottom:2px solid transparent}
+.portfolio-menu a[aria-current="page"]{color:#24242b;border-bottom-color:#694457;font-weight:650}
+.portfolio-menu a:hover,.portfolio-name:hover{color:#694457}
+.portfolio a:focus-visible,.portfolio-nav a:focus-visible,.portfolio input:focus-visible{outline:2px solid #694457;outline-offset:4px}
+.portfolio-content{padding:48px 0 60px}
+.portfolio-heading,.portfolio-intro{max-width:800px;margin-bottom:38px}
+.portfolio h1,.portfolio h2,.portfolio p,.portfolio ul{margin:0}
+.portfolio h1{font-weight:650;font-size:clamp(32px,4vw,46px);letter-spacing:-.04em;line-height:1.18;margin-bottom:12px}
+.portfolio-heading>p,.portfolio-role{font-size:19px;color:var(--muted);line-height:1.5}
+.portfolio .portfolio-role{margin-bottom:18px}
+.portfolio .portfolio-lede{max-width:760px;font-size:17px;line-height:1.75;margin:0 0 20px;color:var(--muted)}
+.portfolio a{color:var(--accent);text-underline-offset:3px}
+.portfolio-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px;margin-top:16px;font-size:15px}
+.portfolio-links a{font-weight:550}
+.portfolio h2{font-size:22px;font-weight:650;letter-spacing:-.02em;line-height:1.35}
+.overview-list,.project-list{border-top:1px solid var(--line)}
+.overview-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,270px);align-items:center;gap:20px 36px;padding:24px 0;border-bottom:1px solid var(--line)}
+.overview-item h2 a{color:var(--ink);text-decoration:none}
+.overview-item h2 a:hover{text-decoration:underline;color:var(--accent)}
+.overview-item p,.project p{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.7}
+.overview-item img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#ebe9e6;border:1px solid var(--line)}
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:22px 36px;padding:30px 0;border-bottom:1px solid var(--line)}
+.project:has(.project-copy:only-child){grid-template-columns:1fr}
+.project-copy{max-width:720px}
+.project .project-stack{font-size:13px;color:var(--muted);margin-top:12px}
+.project-media{display:grid;gap:12px;align-content:start}
+.project-media img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;background:#ebe9e6;border:1px solid var(--line)}
+.bibliography-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:40px 0 14px}
+.bibliography-heading span{font-size:14px;color:var(--muted)}
+.book-search{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px;font-size:14px}
+.book-search[hidden],.bibliography li[hidden]{display:none!important}
+.book-search input{padding:10px 12px;border:1px solid #a9a7a4;background:#fff;color:#24242b;font:inherit;border-radius:3px;width:min(360px,100%)}
+.portfolio .bibliography{list-style:none;padding:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.bibliography li{padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55}
+.portfolio-contact p{display:flex;flex-wrap:wrap;gap:8px 18px;padding:13px 0;border-bottom:1px solid var(--line);max-width:700px}
+.portfolio-contact strong{min-width:110px}
+.portfolio-footer{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;padding:20px 0 28px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.portfolio-footer a{margin-left:14px}
+body.portfolio-page .welcome{color:#24242b}
+body.portfolio-page .welcome .career-page-intro,body.portfolio-page .welcome .career-meta{color:#555863}
+body.portfolio-page .welcome .portfolio-nav{width:min(1100px,calc(100% - 64px));margin:0 auto}
+body.portfolio-page .welcome .welcome-button{border:1px solid #a9a7a4;background:transparent;color:#24242b;box-shadow:none;border-radius:4px}
+body.portfolio-page .welcome .welcome-button-primary{background:#694457;color:white;border-color:#694457}
+body.portfolio-page .welcome .welcome-footer{color:#555863}
+@media(max-width:700px){.portfolio,body.portfolio-page .welcome .portfolio-nav{width:calc(100% - 36px)}.portfolio-nav{min-height:0;gap:12px;padding:18px 0}.portfolio-menu{gap:8px 16px}.portfolio-content{padding:32px 0 44px}.overview-item,.project{grid-template-columns:1fr;gap:16px}.overview-item img{max-width:360px}.portfolio .bibliography{grid-template-columns:1fr}.portfolio-footer a{margin:0 14px 0 0}}
+@media print{.portfolio-nav,.portfolio-footer{display:none!important}}
