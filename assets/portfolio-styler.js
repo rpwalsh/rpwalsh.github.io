@@ -43,9 +43,12 @@ export const portfolioStyles = {
   },
   "aboutBody": {
     "display": "block",
-    "--_size": "clamp(1.1rem,1.5vw,1.3rem)",
-    "--_line": 1.7,
-    "--_color": "#f4edf2",
+    "fontFamily": "Parisienne, 'Segoe Script', cursive",
+    "--_size": "clamp(1.65rem,2.3vw,2.25rem)",
+    "--_line": 1.5,
+    "--_color": "#ef91bd",
+    "--_weight": 400,
+    "fontWeight": 400,
     "overflowWrap": "anywhere"
   },
   "glassText": {
