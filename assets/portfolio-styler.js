@@ -48,6 +48,10 @@ export const portfolioStyles = {
     "boxShadow": "0 24px 64px -24px rgba(0,0,0,.55)",
     "padding": "clamp(.85rem,1.6vw,1.3rem)"
   },
+  "heroWhiteText": {
+    "--_color": "#ffffff",
+    "color": "#ffffff"
+  },
   "root": {
     "&[data-portfolio-route=portfolio]": {
       "background": "#120f13",
