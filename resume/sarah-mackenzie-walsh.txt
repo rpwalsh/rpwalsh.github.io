@@ -1,0 +1,91 @@
+Sarah Mackenzie Walsh (she/her)
+Senior Software Engineer | Frontend Architecture & Full-Stack Platforms
+Oak Harbor, WA | Remote
+https://devgrrl.github.io/ | https://www.linkedin.com/in/uiarchitect/
+
+Independent Engineering and Publishing
+April 2026–present · Castlehale Press
+- Authored manuscripts for a 148-title engineering textbook catalog undergoing preproduction editing and review. Topics include SQL performance, transactional command processing, event replay and session recovery.
+- Automated distribution of Johna Walsh’s six novels in two trilogies. Managed ISBN metadata in Bowker, print-on-demand and wholesale via IngramSpark, and ebooks via Draft2Digital and Amazon KDP, including retail and library distribution.
+- Built a React and TypeScript storefront with Material UI and StyleX; shipped Node.js catalog snapshots and Vite builds through GitHub to Cloudflare Pages. Validated 12 EPUBs with zero EPUBCheck errors or warnings and verified 36 private uploads with SHA-256. Pages Functions verify Stripe webhook signatures before delivering EPUBs from Cloudflare R2.
+- Built StayPracticed, a coding platform with 20 subjects, 400 curriculum units and 17 security labs. Implemented Web Workers, WebAssembly, offline native compilation, passkeys, subscriptions and private content delivery.
+- Shipped RiskLab’s TypeScript chart engine and seven npm adapters for React, Vue, Svelte, Angular, Lit, Solid and vanilla JavaScript. Built 2D/3D charts, SVG/Canvas renderers and a styling compiler; tested releases in browsers and consumer applications.
+
+Meta Reality Labs
+Senior Platform Engineer (SDE V contract) · Sep 2024–Apr 2026 · Bellevue, WA
+- Sole engineer for the hardware power-planning platform, on contract through SPECTRAFORCE. Codified spreadsheet design rules and trained engineers; the pilot became a daily workflow for 12 teams.
+- Cut complex power-budget analysis time by 75%, from days to hours, using a directed acyclic graph to model component and workload changes.
+- Validated design rules with electrical engineers; built a typed ingestion pipeline tracing estimates to source measurements. Standardized models for components, operating modes and dependencies.
+- Defined Protobuf contracts and built React, Relay and GraphQL interfaces with interactive SVG dependency and budget graphs.
+- Built pixel-level OLED analysis tools for HorizonOS; in compared interfaces, dark mode used nearly 65% less OLED emissive power. Exposed the same engineering calculations via MCP. Owned validation, deployment and production support for Hack/Ent, Python and Rust on sharded SQL.
+
+Twinify Technologies
+Frontend Engineer & Solutions Architect · Oct 2023–May 2024 · Kansas City, KS
+- Designed the engineering console for the Black & Veatch and ASME digital-twin venture on a TriCom contract. Led development across time zones; spent about 70% of time writing and testing code.
+- Improved targeted telemetry chart rendering approximately 15× through profiling and rewrites with React, TypeScript, Canvas, D3 and Highcharts.
+- Migrated Angular workflows incrementally using React/Redux feature flags, preserved API compatibility during .NET Core 3 to .NET 6 migration, profiled C# services, and wrote integration tests.
+- Deployed distributed applications on AWS and Azure with Azure DevOps, Docker and Git. Built MUI micro-frontends with webpack.
+
+BlueScope Buildings (Butler Steel)
+Full-Stack Engineer · Mar 2023–Oct 2023 · Kansas City, MO
+- Built Three.js models and React Three Fiber controls in TypeScript for a 3D configurator; integrated C# services via GraphQL, gRPC and SQL.
+- Reduced 3D model data size by 50% and rendering time by 30%; built accessible MUI controls and automated builds, tests and deployment with Azure DevOps, Docker, Kubernetes and LaunchDarkly.
+
+Northern Trust Corporation
+User Interface Architect · Aug 2022–Feb 2023 · Chicago, IL
+- Led 14 engineers, splitting time 60/40 between management and hands-on development. Architected a financial risk-management platform with Go APIs and React/TypeScript micro-frontends on AWS.
+- Standardized contracts and reusable components for independent delivery, migrated Angular and ASP.NET functionality, and mentored engineers.
+
+T-Mobile
+User Interface Architect · Aug 2021–Aug 2022 · Bellevue, WA
+- Led 12 developers through launch of a centralized remote hardware QA lab on contract through TCS.
+- Cut device-video streaming latency 25% with Go, Apple VideoToolbox and FFmpeg; built React/Redux/TypeScript controls and GraphQL integration. Implemented ASP.NET Core APIs, SignalR, SQL Server, RabbitMQ and Redis.
+- Migrated drivers for Apple Silicon, developed Swift and Kotlin features, and designed CI/CD with Azure DevOps, Docker and Kubernetes.
+
+Tata Consultancy Services
+Solutions Architect · Oct 2019–Aug 2021 · Redmond, WA
+- Led a machine-learning-enhanced public utility customer application; built React, Node.js, Python and GraphQL services, set data contract and delivery standards, and mentored developers.
+
+U.S. Patent and Trademark Office
+UI Architect & Agile Product Owner · Jul 2017–Oct 2019 · Fairfax, VA
+- Led a 16-person multinational team responsible for public search on USPTO.gov on a Vedicsoft contract; built React/Redux components, Node.js integrations and tuned Apache Solr relevance.
+- Owned backlog and cross-team delivery, documented architecture and API contracts, presented releases to stakeholders and mentored engineers.
+
+Ball Data Fusion Systems
+Founding Technical Architect & 3D UI Engineer · Oct 2014–Jul 2017 · Santa Monica, CA
+- Designed REST APIs and a Three.js interface for a relational-data product that reached 25,000 paying users. Built models, animations, shaders and post-processing effects; led remote development and testing.
+
+Honda Powersports
+Retail B2C E-commerce Specialist · Nov 2012–Oct 2014 · Springfield, MO
+- Ran e-commerce, web development, networking and store IT; supported sales and service staff and produced advertising.
+
+Walsh Consulting
+Senior Software Engineer · 2010–2012 · Springfield, MO
+- Built websites with PHP/MySQL backends and JavaScript, HTML and CSS interfaces.
+
+Doug Pitt’s Service World Computer Center
+Field Engineer · 2009–2010 · Springfield, MO
+- Serviced hardware and software, repaired servers and workstations, recovered data and designed retail networks.
+
+The Marlin Company
+Senior Developer · 2008–2009 · Springfield, MO
+- Designed databases and C#/ASP.NET software for recipe nutrition, scaling and conversion; built reusable web controls and frontend/backend modules.
+
+KapLogic Corporation
+Software QA Engineer · 2007–2008 · Ozark, MO
+- Tested access-control systems, sensor suites, IP cameras, NFC/RFID readers and hardware keys; verified network integrations.
+
+Bryan University
+Computer Science Professor · 2005–2006 · Springfield, MO
+- Taught computer science, networking, programming, systems architecture and hardware repair. Wrote 3D programming and robotics curricula.
+
+TECHNICAL SKILLS
+Frontend: React, TypeScript, Redux, Relay, Next.js, Three.js, WebGL, D3, SVG, Canvas, MUI, Highcharts
+Backend: Go, C#/.NET, Node.js, Python, Rust, Hack/Ent, REST, GraphQL, gRPC, PostgreSQL, SQL Server
+Delivery: AWS, Azure DevOps, Docker, Kubernetes, CI/CD, webpack, Jest, Enzyme, Playwright, Vitest
+
+EDUCATION
+Western Governors University — MBA, Computer Information Systems, expected August 2027
+North Arkansas College — Associate of Arts, Computer Science, 2004
+University of Arkansas — Computer Engineering coursework, 2000–2004
+Missouri State University — Psychology coursework, 2006–2008
