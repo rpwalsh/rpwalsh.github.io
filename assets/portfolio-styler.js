@@ -43,9 +43,10 @@ export const portfolioStyles = {
   },
   "aboutBody": {
     "display": "block",
-    "fontFamily": "Parisienne, 'Segoe Script', cursive",
-    "--_size": "clamp(1.65rem,2.3vw,2.25rem)",
-    "--_line": 1.5,
+    "fontFamily": "Georgia, Cambria, serif",
+    "fontStyle": "italic",
+    "--_size": "clamp(1.2rem,1.65vw,1.5rem)",
+    "--_line": 1.65,
     "--_color": "#ef91bd",
     "--_weight": 400,
     "fontWeight": 400,
