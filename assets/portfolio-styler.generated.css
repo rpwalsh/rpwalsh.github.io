@@ -37,11 +37,11 @@
 .portfolio-glassText-hlkrak{box-shadow:0 24px 64px -24px rgba(0,0,0,.55)}
 .portfolio-glassText-14yxvqb{padding:clamp(.85rem,1.6vw,1.3rem)}
 .portfolio-root-1wfc4ud[data-portfolio-route=portfolio]{background:#120f13}
-.portfolio-root-1rh5ttu[data-portfolio-route=portfolio]{color:#f4edf2}
+.portfolio-root-isxzsy[data-portfolio-route=portfolio]{color:#d9c5a7}
 .portfolio-root-1t8wrkt[data-portfolio-route=portfolio] body{margin:0}
 .portfolio-root-14zqd21[data-portfolio-route=portfolio] body{min-height:100vh}
 .portfolio-root-jb40vc[data-portfolio-route=portfolio] body{background:radial-gradient(ellipse at 8% 0%, rgba(150,62,105,.12), transparent 35rem), radial-gradient(ellipse at 94% 12%, rgba(48,126,120,.10), transparent 38rem), #120f13}
-.portfolio-root-1ww9n6q[data-portfolio-route=portfolio] body{color:#f4edf2}
+.portfolio-root-m45wte[data-portfolio-route=portfolio] body{color:#d9c5a7}
 .portfolio-root-1i0178e[data-portfolio-route=portfolio] body{font-family:'Inter', 'Segoe UI', sans-serif}
 .portfolio-root-19tbvft[data-portfolio-route=portfolio] #risklab-app{display:none !important}
 .portfolio-root-xd6jyi[data-portfolio-route=demo] #welcome{display:none !important}
@@ -53,12 +53,12 @@
 .portfolio-page-za0m4r{margin-inline:auto}
 .portfolio-page-17elk3s{padding-block:clamp(3rem,4.2vw,4.5rem) 1.5rem}
 .portfolio-page-h1t450{font-family:'Inter', 'Segoe UI', sans-serif}
-.portfolio-page-suur1c{color:#f4edf2}
+.portfolio-page-fgp19c{color:#d9c5a7}
 .portfolio-page-1kp1fs5{min-width:0}
 .portfolio-page-m59i28{--ui-font-family:'Inter', 'Segoe UI', sans-serif}
 .portfolio-page-1wle51v{--ui-color-surface:#1c181e}
 .portfolio-page-13r4g0z{--ui-color-surface-variant:#211d23}
-.portfolio-page-1gkahah{--ui-color-text:#f4edf2}
+.portfolio-page-er0l05{--ui-color-text:#d9c5a7}
 .portfolio-page-n17cgp{--ui-color-text-secondary:#c7bac4}
 .portfolio-page-11uuoxa{--ui-color-text-inverse:#120f13}
 .portfolio-page-f80j3y{--ui-color-primary:#ef91bd}
@@ -147,7 +147,7 @@
 .portfolio-body-tuo7q{display:block}
 .portfolio-body-1fsl2b2{--_size:1rem}
 .portfolio-body-3hxohl{--_line:1.6}
-.portfolio-body-xopsld{--_color:#f4edf2}
+.portfolio-body-1jfryrh{--_color:#d9c5a7}
 .portfolio-body-xwksxl{letter-spacing:normal}
 .portfolio-body-1jmbd0i{overflow-wrap:anywhere}
 .portfolio-muted-tuo7q{display:block}
@@ -302,7 +302,7 @@
 .portfolio-resumeAction-vl1fuu{border:1px solid rgba(244,237,242,.26)}
 .portfolio-resumeAction-c2ec1f{border-radius:0.4rem}
 .portfolio-resumeAction-z7zyw{padding:0.55rem 0.8rem}
-.portfolio-resumeAction-suur1c{color:#f4edf2}
+.portfolio-resumeAction-fgp19c{color:#d9c5a7}
 .portfolio-resumeAction-1d2249{font-size:0.95rem}
 .portfolio-resumeAction-1zhy5q{font-weight:600}
 .portfolio-resumeAction-x12w9x{line-height:1.2}
@@ -339,7 +339,7 @@
 .portfolio-heroButton-i7n1eq::part(button){border:1px solid rgba(244,237,242,.26)}
 .portfolio-heroButton-gyrzwd::part(button){border-radius:0.4rem}
 .portfolio-heroButton-d4qsj8::part(button){padding:0.55rem 0.8rem}
-.portfolio-heroButton-1j99prg::part(button){color:#f4edf2}
+.portfolio-heroButton-1d8d94c::part(button){color:#d9c5a7}
 .portfolio-heroButton-1sgj9oz::part(button){font-size:0.95rem}
 .portfolio-heroButton-6n6g8q::part(button){font-weight:600}
 .portfolio-heroButton-u0wfjz::part(button){line-height:1.2}
@@ -350,7 +350,7 @@
 .portfolio-publicationDialog-5d1ju7::part(dialog){width:min(90vw, 1160px) !important}
 .portfolio-publicationDialog-q0z61q::part(dialog){max-height:88dvh}
 .portfolio-publicationDialog-ib7due::part(dialog){border:1px solid rgba(244,237,242,.26)}
-.portfolio-publicationDialog-1w8463o::part(dialog){color:#f4edf2}
+.portfolio-publicationDialog-1tae0mc::part(dialog){color:#d9c5a7}
 .portfolio-publicationDialog-zqfc3s::part(header){position:sticky}
 .portfolio-publicationDialog-ue7pof::part(header){top:0}
 .portfolio-publicationDialog-1uw7u2n::part(header){z-index:1}

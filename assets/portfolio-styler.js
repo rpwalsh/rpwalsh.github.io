@@ -51,13 +51,13 @@ export const portfolioStyles = {
   "root": {
     "&[data-portfolio-route=portfolio]": {
       "background": "#120f13",
-      "color": "#f4edf2"
+      "color": "#d9c5a7"
     },
     "&[data-portfolio-route=portfolio] body": {
       "margin": 0,
       "minHeight": "100vh",
       "background": "radial-gradient(ellipse at 8% 0%, rgba(150,62,105,.12), transparent 35rem), radial-gradient(ellipse at 94% 12%, rgba(48,126,120,.10), transparent 38rem), #120f13",
-      "color": "#f4edf2",
+      "color": "#d9c5a7",
       "fontFamily": "'Inter', 'Segoe UI', sans-serif"
     },
     "&[data-portfolio-route=portfolio] #risklab-app": {
@@ -80,12 +80,12 @@ export const portfolioStyles = {
     "marginInline": "auto",
     "paddingBlock": "clamp(3rem,4.2vw,4.5rem) 1.5rem",
     "fontFamily": "'Inter', 'Segoe UI', sans-serif",
-    "color": "#f4edf2",
+    "color": "#d9c5a7",
     "minWidth": 0,
     "--ui-font-family": "'Inter', 'Segoe UI', sans-serif",
     "--ui-color-surface": "#1c181e",
     "--ui-color-surface-variant": "#211d23",
-    "--ui-color-text": "#f4edf2",
+    "--ui-color-text": "#d9c5a7",
     "--ui-color-text-secondary": "#c7bac4",
     "--ui-color-text-inverse": "#120f13",
     "--ui-color-primary": "#ef91bd",
@@ -228,7 +228,7 @@ export const portfolioStyles = {
     "display": "block",
     "--_size": "1rem",
     "--_line": 1.6,
-    "--_color": "#f4edf2",
+    "--_color": "#d9c5a7",
     "letterSpacing": "normal",
     "overflowWrap": "anywhere"
   },
@@ -487,7 +487,7 @@ export const portfolioStyles = {
     "border": "1px solid rgba(244,237,242,.26)",
     "borderRadius": "0.4rem",
     "padding": "0.55rem 0.8rem",
-    "color": "#f4edf2",
+    "color": "#d9c5a7",
     "fontSize": "0.95rem",
     "fontWeight": 600,
     "lineHeight": 1.2,
@@ -541,7 +541,7 @@ export const portfolioStyles = {
       "border": "1px solid rgba(244,237,242,.26)",
       "borderRadius": "0.4rem",
       "padding": "0.55rem 0.8rem",
-      "color": "#f4edf2",
+      "color": "#d9c5a7",
       "fontSize": "0.95rem",
       "fontWeight": 600,
       "lineHeight": 1.2,
@@ -558,7 +558,7 @@ export const portfolioStyles = {
       "width": "min(90vw, 1160px) !important",
       "maxHeight": "88dvh",
       "border": "1px solid rgba(244,237,242,.26)",
-      "color": "#f4edf2"
+      "color": "#d9c5a7"
     },
     "&::part(header)": {
       "position": "sticky",
