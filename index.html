@@ -2234,7 +2234,15 @@
         const h = container.clientHeight || 1;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
+        // The 4D vertices have norm 2. Their perspective projection at wDist=3.2
+        // is bounded by this sphere, independent of either rotation.
+        const projectedRadius = 2 * 3.2 / Math.sqrt(3.2 ** 2 - 2 ** 2);
+        const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
+        const frameTangent = Math.tan(halfFov) * Math.min(1, camera.aspect) * 0.82;
+        const fittedRadius = camera.position.length() * frameTangent / Math.hypot(1, frameTangent);
+        group.scale.setScalar(Math.min(0.85, fittedRadius / projectedRadius));
         camera.updateProjectionMatrix();
+        renderer.render(scene, camera);
       };
       new ResizeObserver(resize).observe(container);
       resize();
