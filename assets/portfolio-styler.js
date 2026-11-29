@@ -209,6 +209,8 @@ export const portfolioStyles = {
     }
   },
   "h1": {
+    "--_color": "#ffffff",
+    "color": "#ffffff",
     "display": "block",
     "--_size": "clamp(1.45rem,2vw,1.9rem)",
     "--_line": 1.28,
@@ -216,12 +218,16 @@ export const portfolioStyles = {
     "overflowWrap": "anywhere"
   },
   "h2": {
+    "--_color": "#ffffff",
+    "color": "#ffffff",
     "display": "block",
     "--_size": "1.5rem",
     "--_line": 1.3,
     "letterSpacing": "normal"
   },
   "h3": {
+    "--_color": "#ffffff",
+    "color": "#ffffff",
     "display": "block",
     "--_size": "1.2rem",
     "--_line": 1.35,
@@ -616,6 +622,8 @@ export const portfolioStyles = {
       "background": "#161219"
     },
     "& [data-publication-title]": {
+      "color": "#ffffff",
+      "--_color": "#ffffff",
       "display": "block",
       "fontSize": "1rem",
       "lineHeight": 1.4,
