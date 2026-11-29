@@ -81,3 +81,13 @@
  .welcome a{color:#111!important;text-decoration:none}
  @page{size:letter;margin:14mm}
 }
+
+/* Portfolio homepage width. Keep the existing small-screen margins. */
+@media (min-width: 681px) {
+  #welcome > .welcome-hero,
+  #welcome > .welcome-section,
+  #welcome > .welcome-cta,
+  #welcome > .welcome-footer {
+    width: 85%;
+  }
+}
