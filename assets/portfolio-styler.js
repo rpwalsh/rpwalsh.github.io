@@ -4,7 +4,7 @@ const welcome = document.getElementById("welcome");
 if (welcome) {
   const heading = { letterSpacing: "normal", lineHeight: 1.25, fontWeight: 600 };
   const desktop = "@media (min-width: 681px)";
-  const width = { [desktop]: { width: "85%" } };
+  const width = { [desktop]: { width: "70%" } };
   const styles = create({
     portfolio: {
       "&#welcome > #portfolio-greeting": {
