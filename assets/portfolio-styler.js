@@ -10,9 +10,9 @@ if (welcome) {
       "&#welcome > #portfolio-greeting": {
         width: "calc(100% - 1.5rem)",
         marginInline: "auto",
-        marginBlock: "0.8rem 0.4rem",
+        marginBlock: "2rem 0.75rem",
         fontFamily: "Parisienne, 'Segoe Script', cursive",
-        fontSize: "clamp(2.5rem, 4vw, 3.75rem)",
+        fontSize: "clamp(3rem, 7.5vw, 7.5rem)",
         fontWeight: 400,
         lineHeight: 1.1,
         letterSpacing: "normal",
