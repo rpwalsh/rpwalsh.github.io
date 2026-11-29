@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { compilePortfolioStyles } from "../assets/portfolio-styler.js";
+import { fitProjection } from "../assets/tesseract-fit.js";
+const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const { classes, css } = compilePortfolioStyles();
+assert.equal(css, await readFile(new URL("../assets/portfolio-styler.generated.css", import.meta.url), "utf8"));
+const main = html.match(/<main[^>]+id="welcome">[\s\S]*?<\/main>/)[0];
+assert(!/<style\b|\sstyle=/.test(main));
+assert(!/<nav\b/.test(main));
+assert(main.includes("tesseract-canvas"));
+assert.equal((main.match(/<img\b/g) || []).length, 10);
+assert.equal((main.match(/role="article"/g) || []).length, 16);
+assert(main.includes("stay-practiced-desktop.jpg") && main.includes("stay-practiced-stats.jpg"));
+for (const [, names, assigned] of html.matchAll(/data-rs-style="([^"]+)" class="([^"]*)"/g)) assert.equal(assigned, names.split(/\s+/).map(k => classes[k]).join(" "));
+const tangent = Math.tan(25 * Math.PI / 180);
+for (const aspect of [0.25,0.5,1,1.5,2,4]) for (let n=0;n<500;n++) {
+  const angle=n*0.1, vertices=Array.from({length:16}, (_,i)=>[Math.cos(angle+i)*2,Math.sin(angle+i)*2,Math.cos(i*0.7+angle)]);
+  const scale=fitProjection(vertices,aspect,5.2,tangent);
+  for (const [x,y,z] of vertices) { const depth=5.2-scale*z; assert(Math.max(Math.abs(scale*x)/(depth*tangent*aspect),Math.abs(scale*y)/(depth*tangent)) <= 0.910001); }
+}
+console.log("Portfolio RiskLab classes, preserved media and tesseract framing verified.");
