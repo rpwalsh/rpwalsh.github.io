@@ -1891,10 +1891,241 @@
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-Dp1pzeXC.js">
   <link rel="stylesheet" crossorigin href="./assets/main-0aHqbMNI.css">
   <link rel="stylesheet" href="./assets/portfolio-editorial.css">
-<link rel="stylesheet" href="/assets/portfolio.css">
 </head>
 <body>
-  <main class="portfolio" id="welcome"><nav class="portfolio-nav" aria-label="Main navigation"><a class="portfolio-name" href="/">Sarah Mackenzie Walsh</a><div class="portfolio-menu"><a href="/" aria-current="page">Home</a><a href="/products/">Products</a><a href="/research/">Research</a><a href="/risklab/">RiskLab</a><a href="/books/">Books</a><a href="/resume/">Résumé</a><a href="/contact/">Contact</a></div></nav><div class="portfolio-content"><div class="portfolio-intro"><h1>Sarah Mackenzie Walsh</h1><p class="portfolio-role">Software engineer, systems architect and technical author</p><p class="portfolio-lede">25 years of experience developing software systems, engineering platforms and technical interfaces. I build commercial applications, independent research software and developer tools, and have authored 148 engineering textbooks.</p><div class="portfolio-links"><a href="/resume/">View résumé</a><a href="/resume/Sarah_Mackenzie_Walsh_Resume_Public.pdf">Download résumé (PDF)</a><a href="/contact/">Contact</a></div></div><div class="overview-list"><article class="overview-item"><div><h2><a href="/products/">Products</a></h2><p>StayPracticed, Castlehale Press, Encounter Lab and Onboard Diagnostics Tool.</p></div><img src="/assets/portfolio/stay-practiced-desktop.jpg" alt="StayPracticed development workspace" loading="lazy"></article><article class="overview-item"><div><h2><a href="/research/">Research</a></h2><p>SCCE, LaplacianOS, DispatchLayer, radio configuration and cryptographic systems.</p></div><img src="/assets/portfolio/dispatchlayer-dashboard.jpg" alt="DispatchLayer forecasting interface" loading="lazy"></article><article class="overview-item"><div><h2><a href="/risklab/">RiskLab</a></h2><p>TypeScript libraries for analytical interfaces and data visualization. Interactive catalogs and npm packages.</p></div><img src="/assets/portfolio/risklab-mission.jpg" alt="RiskLab Mission visualization" loading="lazy"></article><article class="overview-item"><div><h2><a href="/books/">Books</a></h2><p>Bibliography of 148 engineering textbooks authored for Castlehale Press.</p></div></article></div></div><div class="portfolio-footer"><span>Sarah Mackenzie Walsh · Washington State</span><div><a href="https://github.com/devgrrl">GitHub</a> <a href="https://www.linkedin.com/in/uiarchitect/">LinkedIn</a></div></div></main>
+  <main class="welcome" id="welcome">
+    <nav class="welcome-nav" aria-label="Primary navigation">
+      <a class="welcome-brand" href="/" aria-label="Sarah Mackenzie Walsh home"><span class="welcome-brand-mark" aria-hidden="true">S</span><span>Sarah Mackenzie Walsh</span></a>
+      <div class="welcome-nav-links career-nav"><a href="/products/">Products</a><a href="/research/">Research</a><a href="/risklab/">RiskLab</a><a href="/books/">Books</a><a href="/resume/">Résumé</a><a href="/contact/">Contact</a></div>
+    </nav>
+
+    <section class="welcome-hero career-hero" aria-labelledby="welcome-title">
+      <div class="welcome-hero-copy">
+        <p class="welcome-kicker">Sarah Mackenzie Walsh</p>
+        <h1 id="welcome-title">Software engineering and systems architecture</h1>
+        <p class="welcome-lede">I am a software engineer and architect with 25 years of experience in engineering platforms, full-stack development, technical visualization and software systems. I have led engineering teams, owned production platforms and authored 148 engineering textbooks currently in prepublication editing and review.</p>
+        <div class="welcome-actions">
+          <a class="welcome-button welcome-button-primary" href="./resume/Sarah_Mackenzie_Walsh_Resume_Public.pdf">Résumé (PDF)</a>
+          <a class="welcome-button" href="/books/">Engineering books</a>
+          
+        </div>
+        <p class="welcome-proof">Available for remote senior, staff and principal engineering work · Washington State</p>
+      </div>
+      <div class="welcome-hero-tesseract">
+        <canvas id="tesseract-canvas" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    
+ <section class="welcome-section welcome-work career-section" id="work" aria-labelledby="work-title">
+ <div class="welcome-section-heading"><h2 id="work-title">Independent products</h2><p>Commercial software, public repositories and working demonstrations.</p></div>
+ <div class="work-grid"><div class="work-card work-card--lead">
+          <div class="work-card-media">
+            <img src="./assets/portfolio/stay-practiced-stats.jpg" alt="Stay Practiced Personal Stats showing real coding results, checked answers, topic results and activity" loading="lazy" />
+            <img src="./assets/portfolio/stay-practiced-desktop.jpg" alt="Stay Practiced desktop JavaScript workspace with code, passing tests, feedback and spaced review" loading="lazy" />
+          </div>
+          <div class="work-card-body">
+            <p class="work-card-eyebrow">Flagship product</p>
+            <h3>StayPracticed</h3>
+            <p>I built StayPracticed for developers who want to keep their coding skills sharp. The curriculum spans 20 subjects, from programming languages and frameworks to architecture, integration and security. The exercises cover language fundamentals, algorithms, and the work engineers actually do: debugging stale caches, managing asynchronous work, and reasoning through service failures.</p>
+            <p>Coding exercises run against real tests in the browser or through local toolchains, with progressive hints and explanations for when you get stuck. A personal skill map shows what needs practice. Pro adds offline practice for a bus ride, a flight, or any time away from a connection. The public Daily Challenge lets you try an exercise without creating an account.</p>
+            <div class="work-tags">
+              <span class="work-tag">TypeScript</span><span class="work-tag">WebAssembly</span><span class="work-tag">Electron</span><span class="work-tag">React</span><span class="work-tag">Playwright</span>
+            </div>
+            <div class="work-card-links">
+              <a href="https://staypracticed.com/">Visit staypracticed.com &rarr;</a>
+              
+            </div>
+          </div>
+        </div>
+<div class="work-card">
+          <div class="work-card-media"><img src="./assets/portfolio/encounter-lab-app.jpg" alt="Encounter Lab 3D battlefield showing the Player fighter facing the Fire Demon, with HP engine and dice controls" loading="lazy" /></div>
+          <div class="work-card-body">
+            <p class="work-card-eyebrow">Full-stack systems</p>
+            <h3>Encounter Lab</h3>
+            <p>A server-authoritative combat engine for tabletop-style encounters. The backend owns every state transition — hit points, resistance, dice rolls, command versioning, full event history. The React/Three.js client never computes outcomes; it only sends intent and renders what the server already committed. Every action is replayable from the event log, not just the current state snapshot. Built with ASP.NET Core, GraphQL, and SignalR for real-time state sync.</p>
+            <div class="work-tags">
+              <span class="work-tag">React</span><span class="work-tag">TypeScript</span><span class="work-tag">ASP.NET Core</span><span class="work-tag">GraphQL</span><span class="work-tag">SignalR</span><span class="work-tag">SQLite</span>
+            </div>
+            <div class="work-card-links">
+              <a href="https://github.com/devgrrl/encounter-lab">Source →</a>
+              <a href="https://github.com/devgrrl/encounter-lab/blob/main/TLDR_5_Minute_Review.md">5-minute review →</a>
+            </div>
+          </div>
+        </div>
+<div class="work-card">
+          <div class="work-card-media"><img src="./assets/portfolio/onboarddiagnostics-dashboard.jpg" alt="Onboard Diagnostics Tool dashboard showing live RPM, speed, coolant temp, fuel level, engine load, throttle position, and MAF readings" loading="lazy" /></div>
+          <div class="work-card-body">
+            <p class="work-card-eyebrow">Hardware / browser</p>
+            <h3>Onboard Diagnostics Tool</h3>
+            <p>A React app that talks directly to ELM327 Bluetooth OBD2 adapters from inside the browser. Web Bluetooth replaces the native app or dongle software most OBD2 tools require. Live PID charting streams RPM, speed, coolant temp, fuel level, engine load, and more in real time. DTC codes can be read and cleared directly from the same interface. A raw hex command console exposes the underlying protocol for anyone who wants to go lower-level.</p>
+            <div class="work-tags">
+              <span class="work-tag">React</span><span class="work-tag">Web Bluetooth</span><span class="work-tag">Vite</span>
+            </div>
+            <div class="work-card-links">
+              <a href="https://github.com/devgrrl/onboarddiagnosticstool">Source →</a>
+            </div>
+          </div>
+        </div></div>
+ <div class="career-list"><article class="career-entry"><div><h3>Castlehale Press</h3><p class="career-meta">Independent publishing</p></div><div class="career-entry-copy"><p>Commercial storefront, editorial catalog, payment and ebook fulfillment, and international distribution. Six novels are in distribution; my 148 engineering textbooks are in prepublication editing and review.</p><p class="career-inline-links"><a href="https://castlehalepress.com/">Visit Castlehale Press</a><a href="https://castlehalepress.com/tech">Engineering textbook catalog</a></p></div></article></div>
+</section>
+ <section class="welcome-section welcome-risklab" id="risklab" aria-labelledby="risklab-title">
+      <div class="welcome-risklab-intro">
+        <div class="welcome-section-heading">
+          <p class="welcome-eyebrow">Software libraries</p>
+          <h2 id="risklab-title">RiskLab: analytical visualization and interface libraries</h2>
+          <p>Four TypeScript packages for analytical software and engineering interfaces. Explore the live component catalog, charting primitives, styling tools and icons.</p>
+        </div>
+        
+      </div>
+      <div class="risklab-proof-strip" aria-label="RiskLab package compatibility">
+        <a href="https://www.npmjs.com/org/risklab">Published on npm</a>
+        <span>Apache 2.0</span>
+        <span>React, Vue, Svelte, Angular, Lit and Solid</span>
+      </div>
+      <div class="package-grid" id="packages">
+        <a class="package-card package-card-ui" href="./ui/">
+          <h3>risklab-ui</h3>
+          <p>Composable React components for dashboards, tools, inspectors, panels, forms, and technical workflows.</p>
+          <span class="package-link">Live demo <b>→</b></span>
+        </a>
+        <a class="package-card package-card-charts" href="./?view=all">
+          <h3>risklab-charts</h3>
+          <p>Reusable charting primitives for analytical interfaces, operational views, and data-heavy product surfaces.</p>
+          <span class="package-link">Live demo <b>→</b></span>
+        </a>
+        <a class="package-card package-card-styler" href="./styler/">
+          <h3>risklab-styler</h3>
+          <p>A typed styling compiler and runtime for consistent visual language across components, charts, and production applications.</p>
+          <span class="package-link">Live demo <b>→</b></span>
+        </a>
+        <a class="package-card package-card-icons" href="./icons/">
+          <h3>risklab-icons</h3>
+          <p>A small icon set for technical interfaces: clean, readable, and built to sit quietly inside real tools.</p>
+          <span class="package-link">Live demo <b>→</b></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="welcome-section welcome-work career-section career-research" id="research" aria-labelledby="research-title">
+ <div class="welcome-section-heading"><h2 id="research-title">Independent research and software</h2><p>Original projects in forecasting, operating systems, cognitive systems, visualization and cryptography.</p></div>
+ <div class="work-grid"><div class="work-card">
+          <div class="work-card-media"><img src="./assets/portfolio/dispatchlayer-dashboard.jpg" alt="DispatchLayer forecasting dashboard showing confidence bands and error diagnostics" loading="lazy" /></div>
+          <div class="work-card-body">
+            <p class="work-card-eyebrow">Forecasting research</p>
+            <h3>DispatchLayer</h3>
+            <p>Independent forecasting and decision-support software for grid assets, using physics-informed generation models. Every forecast ships with P10/P50/P90 uncertainty bands, not a single point estimate. The project includes holdout validation over hourly data from demo sites. Built in Python/FastAPI on the backend, Vue on the front end, Postgres underneath.</p>
+            <div class="work-tags">
+              <span class="work-tag">Python</span><span class="work-tag">FastAPI</span><span class="work-tag">Vue</span><span class="work-tag">PostgreSQL</span><span class="work-tag">Forecasting</span>
+            </div>
+            <div class="work-card-links">
+              <a href="https://github.com/devgrrl/DispatchLayer">Source →</a>
+            </div>
+          </div>
+        </div>
+<div class="work-card">
+          <div class="work-card-media"><img src="./assets/portfolio/scce-graph.jpg" alt="Conceptual diagram of SCCE's temporal graph state, alpha-Laplacian fabric, predictive powerwalks, and spectral surfaces" loading="lazy" /></div>
+          <div class="work-card-body">
+            <p class="work-card-eyebrow">Systems research</p>
+            <h3>SCCE</h3>
+            <p>I developed SCCE independently over three months after April 2026. The graph-native cognitive engine runs on CPU hardware and uses a PostgreSQL store. It includes document ingestion, evidence-linked graph operations, candidate evaluation, and a React/Relay workbench, CLI, local API and VS Code integration.</p>
+            <div class="work-tags">
+              <span class="work-tag">Graph systems</span><span class="work-tag">Reasoning</span><span class="work-tag">Local runtimes</span><span class="work-tag">CLI</span>
+            </div>
+            <div class="work-card-links">
+              <a href="https://github.com/devgrrl/SCCE">Source →</a>
+            </div>
+          </div>
+        </div>
+<div class="work-card">
+          <div class="work-card-media"><img src="./assets/portfolio/laplacianos-graph.jpg" alt="Abstract render of LaplacianOS's graph runtime as a glowing node sphere" loading="lazy" /></div>
+          <div class="work-card-body">
+            <p class="work-card-eyebrow">Operating systems research</p>
+            <h3>LaplacianOS</h3>
+            <p>An operating system written in Rust that boots on x86-64 and AArch64 through my UEFI loader. It has a capability-oriented kernel, protected native services, graphical desktop, native applications and SDKs. Its typed temporal graph and fixed-point predictive operators have their own implementation and verification contracts.</p>
+            <div class="work-tags">
+              <span class="work-tag">Rust</span><span class="work-tag">Kernel</span><span class="work-tag">UEFI</span><span class="work-tag">Graph runtime</span>
+            </div>
+            <div class="work-card-links">
+              <a href="https://github.com/devgrrl/LaplacianOS">Source →</a>
+            </div>
+          </div>
+        </div>
+<div class="work-card">
+          <div class="work-card-media"><img src="./assets/portfolio/bao1702-desktop.jpg" alt="Bao1702 Desktop safety-first codeplug programmer and reverse-engineering workstation" loading="lazy" /></div>
+          <div class="work-card-body">
+            <p class="work-card-eyebrow">Reverse engineering</p>
+            <h3>Bao1702</h3>
+            <p>An independently written Windows configuration toolkit for DM-1702-series radios. The binary codeplug format was reverse-engineered entirely from protocol captures — no vendor SDK, no leaked source. Every device write is treated as destructive until proven otherwise, with staged confirmation before anything touches the radio. A safety-first workflow separates read, validate, and write into distinct, reversible steps. Built in C# and WPF as a real desktop application, not a wrapper around someone else's tool.</p>
+            <div class="work-tags">
+              <span class="work-tag">C#</span><span class="work-tag">WPF</span><span class="work-tag">Binary protocols</span><span class="work-tag">Reverse engineering</span>
+            </div>
+            <div class="work-card-links">
+              <a href="https://github.com/devgrrl/dm-1702b-configurator">Source →</a>
+            </div>
+          </div>
+        </div>
+<div class="work-card">
+          <div class="work-card-media"><img src="./assets/portfolio/risklab-mission.jpg" alt="RiskLab Mission live console showing 3D terrain, UAS orbits, signal zones, and fused track data" loading="lazy" /></div>
+          <div class="work-card-body">
+            <p class="work-card-eyebrow">Interactive visualization demo</p>
+            <h3>RiskLab Mission</h3>
+            <p>A real-time 3D command surface built entirely on RiskLab's own component packages. Terrain rendering, live track fusion, and signal-zone overlays run together in one composable scene graph. Multi-view drone feeds stream alongside the 3D view for simultaneous situational awareness. Every visual primitive is typed and composable — there's no game engine underneath, just TypeScript, Three.js, and WebGL. The public demonstration uses synthetic scenario data and is available to explore interactively.</p>
+            <div class="work-tags">
+              <span class="work-tag">TypeScript</span><span class="work-tag">Three.js</span><span class="work-tag">WebGL</span><span class="work-tag">Real-time</span>
+            </div>
+            <div class="work-card-links">
+              <a href="./?view=mission">Live demo →</a>
+            </div>
+          </div>
+        </div>
+<div class="work-card">
+          <div class="work-card-media"><img src="./assets/portfolio/blockchain-voting-verify.jpg" alt="Election integrity dashboard showing ballots cast over time, candidate standings, and a cryptographic tally verification table with all checks passing" loading="lazy" /></div>
+          <div class="work-card-body">
+            <p class="work-card-eyebrow">Cryptography</p>
+            <h3>Blockchain Voting System</h3>
+            <p>A cryptographic voting research project exploring Groth16 proofs, Poseidon commitments, challenge-bound nullifiers, Shamir secret sharing and signed administrative actions. It is a technical demonstration, not a claim of certification or suitability for public elections.</p>
+            <div class="work-tags">
+              <span class="work-tag">TypeScript</span><span class="work-tag">Node.js</span><span class="work-tag">Prisma</span><span class="work-tag">zk-SNARKs</span><span class="work-tag">React</span>
+            </div>
+            <div class="work-card-links">
+              <a href="https://github.com/devgrrl/blockchain-voting-system">Source →</a>
+            </div>
+          </div>
+        </div></div>
+ 
+ <p class="welcome-eyebrow" style="margin-top:2.75rem">More on GitHub</p>
+      <div class="work-more">
+        <a class="work-more-item" href="https://github.com/devgrrl/slopblocker">
+          <strong>SlopBlocker</strong>
+          <span>Local-first Chrome extension that flags likely AI-generated content, with on-device detection and optional crowd-learning.</span>
+        </a>
+        <a class="work-more-item" href="https://github.com/devgrrl/receipt_wrangler_android">
+          <strong>Receipt Wrangler (Android)</strong>
+          <span>Offline-first receipt manager with on-device OCR, duplicate detection, and zero cloud sync.</span>
+        </a>
+        <a class="work-more-item" href="https://github.com/devgrrl?tab=repositories">
+          <strong>All repositories →</strong>
+          <span>Additional source repositories.</span>
+        </a>
+      </div>
+    
+ </section>
+ <section class="welcome-cta">
+      <p class="welcome-eyebrow">Hiring for Staff/Principal engineering?</p>
+      <h2>Get in touch</h2>
+      <p>I’m available for remote senior, staff and principal engineering roles, including contract work. I’m particularly interested in frontend architecture, engineering platforms, developer tooling and data-intensive products.</p>
+      <div class="welcome-actions">
+        <a class="welcome-button welcome-button-primary" href="https://www.linkedin.com/in/uiarchitect/">Contact on LinkedIn</a>
+        <a class="welcome-button" href="https://github.com/devgrrl" rel="me">GitHub</a>
+      </div>
+    </section>
+
+    <footer class="welcome-footer">
+      <span>Sarah Mackenzie Walsh · Oak Harbor, Washington · Remote</span>
+      <span><a href="https://github.com/devgrrl" rel="me">GitHub</a> · <a href="https://castlehalepress.com/">Castlehale Press</a></span>
+    </footer>
+  </main>
 
   <div id="risklab-app" hidden>
   <header>
@@ -1917,6 +2148,119 @@
     <p><a href="https://github.com/devgrrl/devgrrl.github.io">RiskLab Command Demo</a> | Copyright (c) 2026 Sarah M Walsh. All rights reserved.</p>
   </footer>
   </div>
-  
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+    const container = document.querySelector('.welcome-hero-tesseract');
+    const canvas = document.getElementById('tesseract-canvas');
+    if (container && canvas && window.WebGLRenderingContext) {
+      const VERTS4 = [];
+      for (let i = 0; i < 16; i++) {
+        VERTS4.push([
+          (i & 1) ? 1 : -1,
+          (i & 2) ? 1 : -1,
+          (i & 4) ? 1 : -1,
+          (i & 8) ? 1 : -1,
+        ]);
+      }
+      const EDGES = [];
+      for (let i = 0; i < 16; i++) {
+        for (let j = i + 1; j < 16; j++) {
+          const diff = i ^ j;
+          if (diff && (diff & (diff - 1)) === 0) EDGES.push([i, j]);
+        }
+      }
+
+      const rotate4D = (v, aXY, aZW, aXW) => {
+        let [x, y, z, w] = v;
+        let x1 = x * Math.cos(aXY) - y * Math.sin(aXY);
+        let y1 = x * Math.sin(aXY) + y * Math.cos(aXY);
+        x = x1; y = y1;
+        let z1 = z * Math.cos(aZW) - w * Math.sin(aZW);
+        let w1 = z * Math.sin(aZW) + w * Math.cos(aZW);
+        z = z1; w = w1;
+        let x2 = x * Math.cos(aXW) - w * Math.sin(aXW);
+        let w2 = x * Math.sin(aXW) + w * Math.cos(aXW);
+        x = x2; w = w2;
+        return [x, y, z, w];
+      };
+      const project4Dto3D = (v, wDist = 3.2) => {
+        const [x, y, z, w] = v;
+        const s = wDist / (wDist - w);
+        return [x * s, y * s, z * s];
+      };
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+      camera.position.set(0, 0, 5.2);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const positions = new Float32Array(EDGES.length * 2 * 3);
+      const colors = new Float32Array(EDGES.length * 2 * 3);
+      const pink = new THREE.Color('#ef91bd');
+      const teal = new THREE.Color('#67c8bd');
+      EDGES.forEach(([a, b], i) => {
+        const colorA = VERTS4[a][3] > 0 ? pink : teal;
+        const colorB = VERTS4[b][3] > 0 ? pink : teal;
+        colors.set([colorA.r, colorA.g, colorA.b], i * 6);
+        colors.set([colorB.r, colorB.g, colorB.b], i * 6 + 3);
+      });
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      const material = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 });
+      const lines = new THREE.LineSegments(geometry, material);
+      group.add(lines);
+
+      const pointsGeometry = new THREE.BufferGeometry();
+      const pointPositions = new Float32Array(16 * 3);
+      pointsGeometry.setAttribute('position', new THREE.BufferAttribute(pointPositions, 3));
+      const pointsMaterial = new THREE.PointsMaterial({ color: '#fff7fb', size: 0.05, transparent: true, opacity: 0.9 });
+      const points = new THREE.Points(pointsGeometry, pointsMaterial);
+      group.add(points);
+
+      const resize = () => {
+        const w = container.clientWidth || 1;
+        const h = container.clientHeight || 1;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      new ResizeObserver(resize).observe(container);
+      resize();
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let t = 0;
+      const renderFrame = () => {
+        t += 0.006;
+        const projected = VERTS4.map((v) => project4Dto3D(rotate4D(v, t * 0.6, t * 0.42, t * 0.31)));
+        const posAttr = geometry.attributes.position.array;
+        EDGES.forEach(([a, b], i) => {
+          posAttr.set(projected[a], i * 6);
+          posAttr.set(projected[b], i * 6 + 3);
+        });
+        geometry.attributes.position.needsUpdate = true;
+        const ptAttr = pointsGeometry.attributes.position.array;
+        projected.forEach((p, i) => ptAttr.set(p, i * 3));
+        pointsGeometry.attributes.position.needsUpdate = true;
+        group.rotation.y += 0.0015;
+        group.rotation.x += 0.0007;
+        renderer.render(scene, camera);
+      };
+
+      if (reduceMotion) {
+        renderFrame();
+      } else {
+        const loop = () => { renderFrame(); requestAnimationFrame(loop); };
+        requestAnimationFrame(loop);
+      }
+    }
+  </script>
 </body>
 </html>

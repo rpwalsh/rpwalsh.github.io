@@ -1,0 +1,152 @@
+*,*::before,*::after{box-sizing:border-box}body{margin:0;font-family:Inter,'Segoe UI',sans-serif}h1,h2,h3,p,figure{margin:0}
+    /* Selected work: curated project grid + compact secondary list */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 900px) {
+      .work-grid { grid-template-columns: 1fr; }
+    }
+    /* The lead runs across both columns. Above the breakpoint it puts the
+       media beside the text rather than above it — a full-width 16:9 image
+       at this width would be taller than everything under it. */
+    /* The lead runs across both columns, so it gets two screenshots side by
+       side above the text rather than one beside it. Both classes on the
+       selector: these rules sit above .work-card in the file, and at equal
+       specificity the later rule would win. */
+    .work-card.work-card--lead { grid-column: 1 / -1; }
+    .work-card.work-card--lead .work-card-media {
+      aspect-ratio: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--welcome-line);
+    }
+    .work-card.work-card--lead .work-card-media img { aspect-ratio: 16 / 10; }
+    @media (max-width: 700px) {
+      .work-card.work-card--lead .work-card-media { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 901px) {
+      .work-card.work-card--lead .work-card-body { padding: 1.5rem 1.6rem 1.6rem; }
+      .work-card.work-card--lead .work-card-body h3 { font-size: 1.35rem; }
+      .work-card.work-card--lead .work-card-body p { max-width: 92ch; }
+    }
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--welcome-line);
+      border-radius: 1rem;
+      background: #ffffff09;
+      overflow: hidden;
+    }
+    .work-card-media {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-bottom: 1px solid var(--welcome-line);
+      background: #00000030;
+    }
+    .work-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .work-card-body {
+      padding: 1.15rem 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .work-card-eyebrow {
+      color: var(--welcome-teal);
+      font: 750 .72rem/1.2 'JetBrains Mono', monospace;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin: 0 0 .35rem;
+    }
+    .work-card-body h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: -.02em;
+    }
+    .work-card-body p {
+      margin-top: .6rem;
+      color: var(--welcome-muted);
+      line-height: 1.6;
+      font-size: .92rem;
+    }
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: .9rem;
+    }
+    .work-tag {
+      padding: .2rem .55rem;
+      border-radius: .5rem;
+      background: #ffffff0f;
+      border: 1px solid var(--welcome-line);
+      color: var(--welcome-muted);
+      font: 600 .7rem/1.4 'JetBrains Mono', monospace;
+      letter-spacing: .02em;
+    }
+    .work-card-links {
+      margin-top: auto;
+      padding-top: 1.1rem;
+      display: flex;
+      gap: 1.1rem;
+    }
+    .work-card-links a {
+      color: var(--welcome-plum);
+      font-weight: 720;
+      font-size: .92rem;
+      text-decoration: none;
+    }
+    .work-card-links a:hover { text-decoration: underline; }
+    .work-more {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+    }
+    @media (max-width: 900px) {
+      .work-more { grid-template-columns: 1fr; }
+    }
+    .work-more-item {
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--welcome-line);
+      border-radius: .82rem;
+      background: #ffffff06;
+      text-decoration: none;
+    }
+    .work-more-item strong {
+      color: var(--welcome-ink);
+      font-size: .95rem;
+    }
+    .work-more-item span {
+      color: var(--welcome-muted);
+      font-size: .85rem;
+      line-height: 1.5;
+    }
+    .work-more-link {
+      margin-top: 1.25rem;
+      display: inline-block;
+      color: var(--welcome-plum);
+      font-weight: 720;
+      text-decoration: none;
+    }
+    .work-more-link:hover { text-decoration: underline; }
+  
+.welcome .book-count{margin-top:.6rem;color:var(--welcome-muted);font-size:.9rem}
+.welcome .book-search{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;margin:1rem 0}
+.welcome .book-search input{width:min(100%,22rem);padding:.65rem .8rem;background:var(--welcome-paper);color:var(--welcome-ink);border:1px solid var(--welcome-line);border-radius:.45rem;font:inherit}
+.welcome .book-search[hidden],.welcome .bibliography li[hidden]{display:none!important}
+.welcome .career-page .bibliography{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.8rem;border-top:1px solid var(--welcome-line)}
+.welcome .career-page .bibliography li{padding:.7rem 0;margin:0;border-bottom:1px solid var(--welcome-line);font-size:.92rem;line-height:1.55}
+@media(max-width:680px){.welcome .career-page .bibliography{grid-template-columns:1fr}}
