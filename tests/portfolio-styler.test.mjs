@@ -9,6 +9,8 @@ const main = html.match(/<main[^>]+id="welcome">[\s\S]*?<\/main>/)[0];
 assert(!/<style\b|\sstyle=/.test(main));
 assert(!/<nav\b/.test(main));
 assert(main.includes("tesseract-canvas"));
+assert(!main.includes("tesseract-toggle"));
+assert(!/<ui-icon-button\b/.test(main));
 assert.equal((main.match(/<img\b/g) || []).length, 10);
 assert.equal((main.match(/role="article"/g) || []).length, 16);
 assert(main.includes("stay-practiced-desktop.jpg") && main.includes("stay-practiced-stats.jpg"));

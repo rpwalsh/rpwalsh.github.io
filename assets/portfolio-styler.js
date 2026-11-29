@@ -29,7 +29,7 @@ export const portfolioStyles = {
     "boxSizing": "border-box",
     "width": "calc(100% - 2rem)",
     "marginInline": "auto",
-    "paddingBlock": "clamp(2rem,3.6vw,3.75rem) 1.5rem",
+    "paddingBlock": "clamp(3rem,4.2vw,4.5rem) 1.5rem",
     "fontFamily": "'Inter', 'Segoe UI', sans-serif",
     "color": "#f4edf2",
     "minWidth": 0,
@@ -222,36 +222,20 @@ export const portfolioStyles = {
     "display": "block",
     "position": "relative",
     "minWidth": 0,
-    "height": "clamp(260px,22vw,350px)",
+    "height": "clamp(235px,17vw,270px)",
     "&::part(box)": {
       "width": "100%",
       "height": "100%",
       "position": "relative"
     },
     "@container (max-width: 650px)": {
-      "height": "clamp(230px,55vw,300px)"
+      "height": "clamp(220px,52vw,285px)"
     }
   },
   "canvas": {
     "display": "block",
     "width": "100%",
     "height": "100%"
-  },
-  "pause": {
-    "display": "inline-flex",
-    "position": "absolute",
-    "right": 0,
-    "bottom": 0,
-    "color": "#c7bac4",
-    "--ui-color-text": "#c7bac4",
-    "& svg": {
-      "width": "1rem",
-      "height": "1rem",
-      "fill": "none",
-      "stroke": "currentColor",
-      "strokeWidth": 1.8,
-      "strokeLinecap": "round"
-    }
   },
   "projects": {
     "display": "block",
@@ -315,9 +299,7 @@ export const portfolioStyles = {
     "display": "block",
     "width": "100%",
     "height": "auto",
-    "aspectRatio": "16/9",
-    "objectFit": "contain",
-    "maxHeight": "300px"
+    "objectFit": "contain"
   },
   "copy": {
     "display": "block",
@@ -392,6 +374,17 @@ export const portfolioStyles = {
     "marginBlockStart": "1rem",
     "paddingBlockStart": "0.65rem",
     "borderTop": "1px solid rgba(244, 237, 242, 0.15)"
+  },
+  "resumeAction": {
+    "display": "inline-flex",
+    "alignItems": "center",
+    "background": "rgba(244,237,242,.06)",
+    "border": "1px solid rgba(244,237,242,.26)",
+    "borderRadius": "0.4rem",
+    "padding": "0.6rem 0.9rem",
+    "color": "#f4edf2",
+    "fontSize": "0.875rem",
+    "fontWeight": 600
   }
 };
 

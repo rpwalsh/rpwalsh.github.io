@@ -14,5 +14,5 @@ if (isRiskLabRoute(new URLSearchParams(location.search))) {
 } else {
   document.documentElement.dataset.portfolioRoute = "portfolio";
   await import("./ui-runtime-C2Z4G-P4.js");
-  try { await import("./portfolio-animation.js"); } catch (error) { console.warn("Tesseract renderer unavailable", error); }
+  try { await import("./portfolio-animation.js?v=2"); } catch (error) { console.warn("Tesseract renderer unavailable", error); }
 }

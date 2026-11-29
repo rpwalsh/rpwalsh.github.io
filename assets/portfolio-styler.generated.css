@@ -12,7 +12,7 @@
 .portfolio-page-17meewu{box-sizing:border-box}
 .portfolio-page-1507c6i{width:calc(100% - 2rem)}
 .portfolio-page-za0m4r{margin-inline:auto}
-.portfolio-page-15rw5ca{padding-block:clamp(2rem,3.6vw,3.75rem) 1.5rem}
+.portfolio-page-17elk3s{padding-block:clamp(3rem,4.2vw,4.5rem) 1.5rem}
 .portfolio-page-h1t450{font-family:'Inter', 'Segoe UI', sans-serif}
 .portfolio-page-suur1c{color:#f4edf2}
 .portfolio-page-1kp1fs5{min-width:0}
@@ -143,26 +143,14 @@
 .portfolio-animation-tuo7q{display:block}
 .portfolio-animation-zcv8dw{position:relative}
 .portfolio-animation-1kp1fs5{min-width:0}
-.portfolio-animation-lcfoav{height:clamp(260px,22vw,350px)}
+.portfolio-animation-1u4hcl2{height:clamp(235px,17vw,270px)}
 .portfolio-animation-x9z1lg::part(box){width:100%}
 .portfolio-animation-qnwakp::part(box){height:100%}
 .portfolio-animation-12e33cv::part(box){position:relative}
-@container (max-width: 650px){.portfolio-animation-ixdmdb{height:clamp(230px,55vw,300px)}}
+@container (max-width: 650px){.portfolio-animation-1fb0btx{height:clamp(220px,52vw,285px)}}
 .portfolio-canvas-tuo7q{display:block}
 .portfolio-canvas-1duwhd3{width:100%}
 .portfolio-canvas-1t2imkm{height:100%}
-.portfolio-pause-1mxai44{display:inline-flex}
-.portfolio-pause-1jncced{position:absolute}
-.portfolio-pause-qr9mt7{right:0}
-.portfolio-pause-b7qma{bottom:0}
-.portfolio-pause-1a2t8xz{color:#c7bac4}
-.portfolio-pause-129ptz2{--ui-color-text:#c7bac4}
-.portfolio-pause-1xjyzd8 svg{width:1rem}
-.portfolio-pause-ps3psv svg{height:1rem}
-.portfolio-pause-12c7p00 svg{fill:none}
-.portfolio-pause-4hawc7 svg{stroke:currentColor}
-.portfolio-pause-a6b0ze svg{stroke-width:1.8}
-.portfolio-pause-pxizo5 svg{stroke-linecap:round}
 .portfolio-projects-tuo7q{display:block}
 .portfolio-projects-1kp1fs5{min-width:0}
 .portfolio-projects-1ys0heb{margin-block-start:1rem}
@@ -194,9 +182,7 @@
 .portfolio-screenshot-tuo7q{display:block}
 .portfolio-screenshot-1duwhd3{width:100%}
 .portfolio-screenshot-f2rdxn{height:auto}
-.portfolio-screenshot-24d97{aspect-ratio:16/9}
 .portfolio-screenshot-gv5i53{object-fit:contain}
-.portfolio-screenshot-cmrbvt{max-height:300px}
 .portfolio-copy-tuo7q{display:block}
 .portfolio-copy-1kp1fs5{min-width:0}
 .portfolio-copy-1q74fos{padding:0.9rem 1rem}
@@ -231,3 +217,12 @@
 .portfolio-divider-1ys0heb{margin-block-start:1rem}
 .portfolio-divider-bb9pne{padding-block-start:0.65rem}
 .portfolio-divider-14mmrmf{border-top:1px solid rgba(244, 237, 242, 0.15)}
+.portfolio-resumeAction-1mxai44{display:inline-flex}
+.portfolio-resumeAction-ys4vqx{align-items:center}
+.portfolio-resumeAction-so1946{background:rgba(244,237,242,.06)}
+.portfolio-resumeAction-vl1fuu{border:1px solid rgba(244,237,242,.26)}
+.portfolio-resumeAction-c2ec1f{border-radius:0.4rem}
+.portfolio-resumeAction-1t2jhtf{padding:0.6rem 0.9rem}
+.portfolio-resumeAction-suur1c{color:#f4edf2}
+.portfolio-resumeAction-y805kz{font-size:0.875rem}
+.portfolio-resumeAction-1zhy5q{font-weight:600}

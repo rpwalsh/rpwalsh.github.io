@@ -1,6 +1,6 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 import { fitProjection } from "./tesseract-fit.js";
-const container = document.getElementById("portfolio-animation"), canvas = document.getElementById("tesseract-canvas"), toggle = document.getElementById("tesseract-toggle");
+const container = document.getElementById("portfolio-animation"), canvas = document.getElementById("tesseract-canvas");
 if (container && canvas && window.WebGLRenderingContext) {
   const vertices = Array.from({length:16}, (_,i) => [1,2,4,8].map(bit => i & bit ? 1 : -1));
   const edges = [];
@@ -28,7 +28,6 @@ if (container && canvas && window.WebGLRenderingContext) {
     projected.forEach((v,i)=>pointsGeometry.attributes.position.array.set(v,i*3));pointsGeometry.attributes.position.needsUpdate=true;renderer.render(scene,camera);}
   function resize(){const width=container.clientWidth,height=container.clientHeight;if(!width||!height)return;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();scale=0;render();}
   function loop(now){frame=0;if(paused||document.hidden){previous=0;return;}if(previous)time+=Math.min(now-previous,50)*.00036;previous=now;render();frame=requestAnimationFrame(loop);}
-  function updateControl(){if(!toggle)return;toggle.hidden=false;toggle.setAttribute("label",paused?"Play tesseract animation":"Pause tesseract animation");toggle.querySelector("use").setAttribute("href","./icons/risklab-icons.svg#risklab-"+(paused?"play":"pause"));}
   function schedule(){if(frame)cancelAnimationFrame(frame);frame=0;previous=0;if(!paused&&!document.hidden)frame=requestAnimationFrame(loop);}
-  toggle?.addEventListener("click",()=>{paused=!paused;updateControl();schedule();});motion.addEventListener("change",event=>{paused=event.matches;updateControl();schedule();});document.addEventListener("visibilitychange",schedule);new ResizeObserver(resize).observe(container);resize();updateControl();schedule();
+  motion.addEventListener("change",event=>{paused=event.matches;schedule();});document.addEventListener("visibilitychange",schedule);new ResizeObserver(resize).observe(container);resize();schedule();
 }
