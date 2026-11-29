@@ -3,28 +3,16 @@ import { createServerStyleCollector } from "../vendor/styler/server.js";
 
 export const portfolioStyles = {
   "aboutPanel": {
-    "position": "relative",
-    "isolation": "isolate",
-    "&::before": {
-      "content": "\"\"",
-      "position": "absolute",
-      "inset": "-1px",
-      "borderRadius": "inherit",
-      "pointerEvents": "none",
-      "zIndex": -1,
-      "background": "radial-gradient(ellipse at 10% 15%, rgba(239,145,189,.20), transparent 48%), radial-gradient(ellipse at 92% 85%, rgba(103,200,189,.17), transparent 48%)",
-      "filter": "blur(24px)"
-    },
     "display": "block",
     "minWidth": 0,
-    "marginBlock": "1.25rem",
-    "padding": "clamp(1.25rem,3vw,2.75rem)",
-    "border": "1px solid rgba(255,231,246,.20)",
+    "background": "rgba(255,255,255,0.065)",
+    "backdropFilter": "blur(20px)",
+    "WebkitBackdropFilter": "blur(20px)",
+    "border": "1px solid rgba(255,255,255,0.18)",
     "borderRadius": "0.85rem",
-    "background": "linear-gradient(135deg, rgba(255,219,240,.115), rgba(255,255,255,.025) 42%, rgba(120,231,219,.065)), radial-gradient(ellipse at 0% 0%, rgba(239,145,189,.10), transparent 65%)",
-    "backdropFilter": "blur(26px) saturate(155%)",
-    "WebkitBackdropFilter": "blur(26px) saturate(155%)",
-    "boxShadow": "inset 0 1px 0 rgba(255,255,255,.24), inset 1px 0 0 rgba(255,219,240,.09), inset 0 -1px 0 rgba(103,200,189,.10), 0 14px 38px rgba(0,0,0,.22)"
+    "boxShadow": "inset 0 1px 0 rgba(255,255,255,0.10), 0 8px 24px rgba(0,0,0,0.12)",
+    "marginBlock": "1.25rem",
+    "padding": "clamp(1.25rem,3vw,2.75rem)"
   },
   "aboutHeading": {
     "display": "block",
@@ -44,26 +32,15 @@ export const portfolioStyles = {
     "overflowWrap": "anywhere"
   },
   "glassText": {
-    "position": "relative",
-    "isolation": "isolate",
-    "&::before": {
-      "content": "\"\"",
-      "position": "absolute",
-      "inset": "-1px",
-      "borderRadius": "inherit",
-      "pointerEvents": "none",
-      "zIndex": -1,
-      "background": "radial-gradient(ellipse at 10% 15%, rgba(239,145,189,.20), transparent 48%), radial-gradient(ellipse at 92% 85%, rgba(103,200,189,.17), transparent 48%)",
-      "filter": "blur(24px)"
-    },
     "display": "block",
-    "padding": "clamp(.85rem,1.6vw,1.3rem)",
-    "border": "1px solid rgba(244,237,242,.14)",
-    "borderRadius": ".65rem",
-    "background": "linear-gradient(135deg, rgba(255,219,240,.085), rgba(255,255,255,.018) 52%, rgba(120,231,219,.055))",
-    "backdropFilter": "blur(22px) saturate(150%)",
-    "WebkitBackdropFilter": "blur(22px) saturate(150%)",
-    "boxShadow": "inset 0 1px 0 rgba(255,255,255,.20), 0 10px 30px rgba(0,0,0,.17)"
+    "minWidth": 0,
+    "background": "rgba(255,255,255,0.065)",
+    "backdropFilter": "blur(20px)",
+    "WebkitBackdropFilter": "blur(20px)",
+    "border": "1px solid rgba(255,255,255,0.18)",
+    "borderRadius": "0.85rem",
+    "boxShadow": "inset 0 1px 0 rgba(255,255,255,0.10), 0 8px 24px rgba(0,0,0,0.12)",
+    "padding": "clamp(.85rem,1.6vw,1.3rem)"
   },
   "root": {
     "&[data-portfolio-route=portfolio]": {
