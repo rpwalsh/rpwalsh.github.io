@@ -1,0 +1,481 @@
+{
+  "title": "Castlehale Press",
+  "subtitle": "Five days to build a publishing house for my mother",
+  "author": "Sarah Mackenzie Walsh",
+  "pages": [
+    {
+      "kicker": "The beginning",
+      "title": "Five days to build\na publishing house",
+      "deck": "My mother had written six novels. I built the publishing infrastructure that would let her put them into readers’ hands.",
+      "paragraphs": [
+        "My mother, Johna Walsh, was 77 and had completed two Western trilogies. She had written all six novels herself. The work existed: the characters, the places, the long arcs across three books. What stood between those manuscripts and readers was the business of publishing them.",
+        "She was encountering misleading offers, vanity-publishing pitches and services that made it difficult to tell a useful professional relationship from an expensive detour. I had spent my career building software and running production systems. I could see a practical way to help. I would build the operation that her books needed.",
+        "I founded Castlehale Press and spent five days building its initial publishing infrastructure. That meant giving the books a public home, establishing their editions and commercial records, organizing production assets, and making distribution and purchasing part of an operation I could run. The publishing house had to keep working after its first release.",
+        "The six novels are now in distribution through IngramSpark, Draft2Digital and Amazon Kindle Direct Publishing, alongside our direct channels. This case study follows the decisions behind that result: how a family publishing problem became a catalog, a storefront, a set of controlled delivery paths and a durable record of the work. My mother wrote the books. I built the means to publish them."
+      ],
+      "source_ids": [
+        "S16"
+      ],
+      "figure_theme": "Cover plate: hand-drafted engineering section of the publishing operation, with catalog identity, public release, commerce and private delivery as distinct assemblies. One actual cover may ground the system in the book it publishes. Keep the human origin in the headline and prose."
+    },
+    {
+      "kicker": "The problem",
+      "title": "The books already existed",
+      "deck": "The engineering assignment began with an author’s finished work and the practical steps required to publish it.",
+      "paragraphs": [
+        "There is an enormous amount of effort inside a completed novel that a product catalog cannot show. In my mother’s case, that effort extended across six books and two distinct story worlds. Windy Hill and the Stanton family each needed a coherent series presentation, an intelligible reading order and individual editions that readers could find. Those needs came from the books themselves. I treated them as requirements from the start.",
+        "The immediate problem was control over the publishing process. An author needed to know what she had, which version was approved, where it was available and whom to contact when something changed. A pitch from a publishing service could bundle all of those decisions into one opaque offer. Building the press meant making them explicit: the work, the edition, the production files, the distribution channel and the commercial arrangement each needed a place in the operation.",
+        "I also needed a public presentation that respected the novels. A reader should be able to meet the author, understand a series, inspect a book and choose an available format. A bookseller or a rights buyer arrives with different questions. They may need identifiers, edition information, a synopsis or a route to request review material. I built those views around a shared catalog so the press could speak to different audiences without maintaining several competing accounts of the same books.",
+        "Publisher operations needed their own set of tools. Orders had to remain connected to the edition sold. Reports from outside channels had to be attributable to a title. Private manuscripts and purchased EPUBs needed controlled delivery. Changes to a cover or description had to reach the public site without disturbing an earlier purchase. These were ordinary publishing tasks with consequences for the author, the reader and the person responsible for resolving mistakes.",
+        "My advantage was that I could own the whole path from those requirements to the running system. I could make the data model agree with the storefront and make the storefront agree with the operational workflow. The five-day constraint kept the work close to its purpose. Every useful piece had to help me publish my mother’s books, maintain their records or serve someone trying to read them."
+      ],
+      "source_ids": [
+        "S1",
+        "S2",
+        "S14",
+        "S16"
+      ],
+      "figure_theme": "Requirements-to-record anatomy: a detailed hand-drafted book record with edition, series and channel attachment points. Use precise callouts to show how the author’s actual publishing needs become durable relationships. Avoid a generic requirements flowchart."
+    },
+    {
+      "kicker": "The operating model",
+      "title": "The operating model",
+      "deck": "A public storefront, a publisher workspace and a reader account serve different parts of the same business.",
+      "paragraphs": [
+        "I gave Castlehale two connected jobs. The public side presents the books and helps people act on their interest. The operational side maintains the catalog, publishing work, author access and commercial records. That distinction made the initial build manageable. It gave each feature a clear user and a clear reason to exist, while allowing the same book information to support both sides.",
+        "The storefront is a React and TypeScript application served through Cloudflare Pages. Pages Functions handle requests that need server authority. D1 holds relational publishing and commerce records, and R2 holds objects that include publication assets and private deliverables. Those choices let me keep the site, its application code and its operating data within one deployment model. The architecture has a small number of responsibilities that I can inspect and maintain as the person running the press.",
+        "I used outside providers where they perform a defined part of the job. The current public paperback path uses Lulu-hosted checkout and print fulfillment. Direct EPUB purchases use Stripe-hosted Checkout, followed by access through the Castlehale reader account. Distribution channels have their own publication and reporting procedures. Castlehale keeps the book and edition records that connect those activities, along with the publisher’s view of what needs attention.",
+        "The internal model includes publication packages, channel-specific jobs, asset records and publisher conversations. A package can identify the author, the requested channels and the materials involved. Each channel job carries its own status and preparation checklist. That gives me a usable record of a release even when a partner requires a manual handoff. It also avoids making the website’s interface the only place where the meaning of a task exists.",
+        "I also made approved artwork part of the release. Finished covers are committed assets that the build checks and copies unchanged. A replacement gets a new path or revision reference, so the public catalog can identify the approved image. Authoring tools remain separate from deployment. This gave the initial publishing work a maintainable shape: a public presentation I could release deliberately, private tools for operating the press and stable records that would survive the next revision."
+      ],
+      "source_ids": [
+        "S1",
+        "S3",
+        "S6",
+        "S10",
+        "S11",
+        "S14",
+        "S17"
+      ],
+      "figure_theme": "Exploded deployment section: React storefront on Pages, server authority in Pages Functions, relational D1 operations, R2 public snapshots and private objects, and hosted commerce interfaces. Distinguish what each layer owns through a technical section drawing with measured spacing and disciplined callouts."
+    },
+    {
+      "kicker": "Catalog design",
+      "title": "Give each edition an identity",
+      "deck": "A novel can keep its identity while its formats, artwork and routes to market change.",
+      "paragraphs": [
+        "A title is a useful label for a reader, but it is a poor foundation for a publishing database. The same novel can have a paperback and an EPUB, several retailer listings, revised artwork and different dates for different releases. I modeled the work as a book and gave each edition its own record. That lets the operational details change at the level where they belong.",
+        "The book record holds the author, title, description, publication status and other information about the work. Series membership is a separate relationship with a reading order. The edition holds its format, price, currency, page count, trim and release state. ISBN and ASIN records can point to a particular edition. Purchase links connect an edition or book to a sales channel. Together, these relationships give a public book page enough information to present its choices without turning every format into an unrelated title.",
+        "Consider what happens when I revise a book’s cover. The cover asset belongs to the book; the paperback and EPUB keep their separate edition records. The approved image changes, and the catalog selects the current public asset. A purchase already recorded against an edition still refers to that edition. Keeping these identities separate means a routine visual revision can preserve the work, its place in the trilogy and the account of what a reader bought.",
+        "Release status also belongs to the edition. The public catalog selects active editions for its available formats and prices, while planned formats remain distinguishable. This allows the press to describe a title whose publication work is still underway without offering an unavailable file for purchase. Checkout then reads the server’s edition data again, including the price and whether the digital file is ready. The public description and the sale serve different moments in the reader’s experience, with an explicit check between them.",
+        "I used the same approach for rights and assets. Rights records can identify the work, author, medium, territory and term without changing a retail edition. A cover, manuscript and reader deliverable have different uses and visibility. This model gave me room to handle the actual variety of publishing work. When a new format, channel or licensing inquiry arrives, I can connect it to an existing work instead of duplicating the work and hoping the copies stay consistent."
+      ],
+      "source_ids": [
+        "S1",
+        "S2",
+        "S6",
+        "S10"
+      ],
+      "figure_theme": "Edition identity plate: a book record with separate paperback and EPUB edition assemblies, edition-specific identifiers, price, publication state and digital-file references. Attach the public cover to the book, not to one edition. Show the approved cover asset changing while existing order items continue to reference their edition."
+    },
+    {
+      "kicker": "Public availability",
+      "title": "A catalog that stays available",
+      "deck": "Readers should be able to browse the books without depending on an administrative database request.",
+      "paragraphs": [
+        "A visitor looking for a novel needs its published information. I made the catalog a deliberate public projection: selected author, series and book information, available editions, prices, artwork and purchase links. Private accounts, financial records and manuscripts stay outside that document. The visitor can read the catalog without acquiring a publisher or reader session.",
+        "The production handler reads the published version from R2. An ETag condition lets it reuse the parsed object when the content is unchanged; the normalized catalog is memoized against that object. If R2 cannot supply a readable snapshot, the handler loads the copy packaged with the deployed site. Catalog rendering therefore continues from published data when the operational database cannot answer a request.",
+        "The fallback has a reproducible build path. A script loads the committed migrations into an isolated database and runs the application’s public catalog and settings loaders. It refuses to emit an empty catalog and checks verified paperback product records before including them. The resulting document travels with the site as a release artifact.",
+        "After a successful administrative or author mutation, the handler schedules a new snapshot with ctx.waitUntil. The editing response returns while publication continues. A failed write leaves the prior readable R2 version in place and logs the failure; the packaged copy remains the fallback when R2 cannot be read. Editing the database and publishing its public representation are separate operations, so a completed edit can precede its appearance in the public catalog.",
+        "On the client, the storefront shares a snapshot request and caches its promise for thirty seconds. Fetch omits account credentials. Failed responses clear the promise so a later attempt can recover. Checkout, account actions and database-backed media retain their own server requirements. The catalog has a deliberately narrower dependency: readers can browse the published information about my mother’s books without asking the private operational database to assemble it for every visit."
+      ],
+      "source_ids": [
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "figure_theme": "Publication cutaway: operational D1 records feed a selected public representation; the serving side has an R2 revision and a deployed fallback asset. Show private fields excluded, the ETag cache and credential-free client fetch. Make the fallback relationship precise without suggesting checkout survives D1 loss."
+    },
+    {
+      "kicker": "The reader’s purchase",
+      "title": "From purchase to private delivery",
+      "deck": "The purchase must stay connected to the reader, the edition and the file it promises.",
+      "paragraphs": [
+        "For direct EPUB sales, the reader chooses a book, pays through hosted checkout and finds the download in a Castlehale account. The browser submits edition choices and quantities. The server checks availability, obtains prices from the database, and saves the order and its line items before requesting a Checkout Session. That record fixes what was offered before the payment handoff.",
+        "The Stripe request uses an idempotency key based on the saved order. The integration also records the expected environment and tax-handling mode. A Managed Payments request requires the returned session to confirm that configuration. Subsequent events are matched against the order and session, keeping the provider’s result attached to the publisher’s transaction.",
+        "Returning from checkout shows the reader the current status. Delivery follows a verified payment event. The handler validates the signed payload, matches the stored session and checks the amount, currency, environment and expected mode. A delayed payment stays in processing until confirmation arrives. Repeated paid events converge on one entitlement for each purchased edition. A full refund revokes that entitlement. These rules give the reader library a dependable answer to the question of which files the account may download.",
+        "An unfinished checkout’s visibility is separate from its financial record. A reader can dismiss a processing attempt. If verified payment arrives later, the completed purchase appears in the account. A guarded update prevents dismissal from overwriting an order that has already become paid. Regression cases cover these competing actions.",
+        "Each download checks the entitlement again. The requesting reader must own it, the entitlement must be active, the order must be paid in the live environment, and the edition file must be available. Only then does the server stream the private R2 object as an EPUB attachment with private, no-store caching. The purchased file is DRM-free; the authorization check controls delivery rather than restricting how the reader opens a legitimately downloaded book."
+      ],
+      "source_ids": [
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "figure_theme": "Private delivery engineering section: reader session, active entitlement, paid live order and available edition form the checked access path to an R2 EPUB object. Show each relational join as a precise attachment to the requested file, with the signed payment confirmation as the authority for creating the entitlement."
+    },
+    {
+      "kicker": "Routes to readers",
+      "title": "Distribution and reconciliation",
+      "deck": "Each channel has its own procedures. The press needs a consistent way to keep track of the books and their activity.",
+      "paragraphs": [
+        "The six novels entered distribution through IngramSpark, Draft2Digital and Amazon Kindle Direct Publishing, with direct purchasing alongside those channels. That gave the books several routes to readers. It also gave me several kinds of information to maintain: edition metadata, listings, production requirements, order records and exported reports. I needed Castlehale to preserve the relationship between those pieces as the channels changed.",
+        "The current direct paperback path hands payment and print fulfillment to Lulu’s hosted checkout. Before a product is marked ready, the setup handler checks the buy-button record, its title, format, active status, price, currency and seller account. Proof approval is recorded as part of that setup. The EPUB path stays with the publisher’s checkout and reader library. Each route has an explicit responsibility for delivering the format the customer selected.",
+        "For outside reports, I built an import process around the files the channels provide. Preview parses the uploaded data, normalizes column names, suggests mappings and returns sample rows with a count and file hash. That gives the operator a chance to inspect the interpretation before committing it. A spreadsheet can be converted into the same CSV path, keeping one server-side process for normalization and review.",
+        "Committed imports retain the source row alongside normalized fields. The administrative path tries an ISBN, an ASIN or a title to resolve the book, leaving unmatched rows unassigned. Imported format and identifier fields remain available for reconciliation; the edition reference is left unset. File hashes identify batches. Administrative row hashes identify normalized content across batches, while author imports include the batch identity. That distinction keeps the implementation’s duplicate handling explicit. Each batch also records who submitted it and when.",
+        "Publication work has its own project records. A package names the author, requesting user, title and requested channels, then creates a job for each recognized destination. The package identifier connects its files, jobs and conversation. Each job retains the channel’s automation level and a checklist covering files, metadata, rights and handoff readiness. This gives me a useful progress record even when the final handoff takes place in a partner’s interface, without pretending that every channel offers the same integration."
+      ],
+      "source_ids": [
+        "S1",
+        "S11",
+        "S12",
+        "S14",
+        "S16"
+      ],
+      "figure_theme": "Reconciliation plate: imported raw row and normalized fields, book match by ISBN, ASIN or title, nullable book match and explicitly unset edition reference. Distinguish file hash, admin normalized-row hash and author batch-plus-row hash. Alongside it, publication packages connect through package ID to files, channel jobs and conversations, with author/user/title fields but no book or edition foreign key."
+    },
+    {
+      "kicker": "The publishing workspace",
+      "title": "The publishing workspace",
+      "deck": "Authors and staff can maintain publications, manage projects and administer access through dedicated tools.",
+      "paragraphs": [
+        "Helping my mother publish required somewhere to do the work after the launch. A biography changes, a cover needs replacing, a title gains another format or a distributor needs revised metadata. I built author and administrative workspaces around those jobs. Their purpose is to let the press maintain its publications through ordinary actions with persistent results, rather than making each correction a separate software-development task.",
+        "An assigned author can update her biography and presentation, edit book descriptions and channel metadata, create editions and ISBN records, and register or upload assets. The server checks the author assignment before applying those changes. A publication package holds its own title, requesting user and author association; files, channel jobs and conversations attach to the package identifier. An author can prepare material, discuss it with staff and inspect progress within that project. Read-only accounts can inspect their assigned work without gaining those mutation permissions.",
+        "The administrative editor covers the broader operation: authors, books, series, editions, identifiers, assets, publishing jobs, rights and accounts. Its fields are declared with types, required values and references. The server uses those declarations to select accepted fields and construct parameterized updates. A permitted change receives a timestamp and audit entry. This gives routine catalog administration a consistent implementation while leaving specialized operations, such as checkout and cover upload, in dedicated handlers with their own checks.",
+        "The management views also bring together inquiries, publication tasks, imports and order information. Author financial views use explicit financial assignments and summarize qualifying paid EPUB orders with the associated books. They can include recorded royalty statements without handing the author a general customer database. Account management controls invitations, roles and author relationships. Owner privileges have separate restrictions: an administrator cannot promote an account to owner or alter an existing owner through the generic editor.",
+        "Rights work uses the same public literary catalog for its presentation, with separate records for medium, territory, term and contact. Review-copy requests and rights inquiries become publisher conversations with useful context. These tools let me maintain my mother’s books and respond to the people interested in them. They also give each action a place to land: an updated publication record, a saved file reference, a job, an inquiry or an auditable account change."
+      ],
+      "source_ids": [
+        "S1",
+        "S13",
+        "S14",
+        "S15",
+        "S18",
+        "S19"
+      ],
+      "figure_theme": "Hand-drafted workspace section with two real sets of operations: author-scoped catalog and project work, and publisher-wide administration. Show typed field definitions feeding validated parameterized mutations and an audit record. Keep package linkage separate from book/edition linkage. Financial visibility is its own permission, not implied by authorship."
+    },
+    {
+      "kicker": "Identity and authority",
+      "title": "Identity, sessions and authority",
+      "deck": "OAuth establishes identity. Publisher records determine authority.",
+      "paragraphs": [
+        "Publisher sign-in uses invitations, with adapters for GitHub, Amazon, Google, Microsoft and Apple enabled by configuration. Castlehale retains its own accounts, roles and author assignments. The provider establishes identity; the press determines the permitted account. A configured owner identity can establish the initial owner account.",
+        "Each attempt saves a ten-minute state record and sets a provider-scoped browser cookie. The callback must match both the state and the browser that started the attempt. Where configured, PKCE keeps the verifier server-side and sends its challenge at authorization. The callback consumes the saved state; cancelled, expired or unbound attempts return controlled errors and clear the temporary cookie.",
+        "For Google, the adapter verifies the signed identity token against provider keys, checking issuer, audience, expiry and nonce, then matches its subject to the returned profile. GitHub uses a verified primary email. These checks establish the provider identity before the application links a local account.",
+        "Account linking checks the invited email and the provider’s subject identifier. A subject already linked to one Castlehale account cannot move to another account because its email appears different. Disabled accounts remain disabled. An accepted invitation activates the existing account with its assigned role. The role also governs the return destination: requesting an administrative page during sign-in does not make an author a member of staff.",
+        "Publisher sessions use random tokens with a fourteen-day expiry. The database stores a keyed hash when a session secret is configured, with a plain hash fallback. The browser receives an HttpOnly cookie, marked Secure on HTTPS. Each authenticated request looks up the current account status, role and author assignments. Logout removes the session record. Reader accounts use a separate cookie and session table, keeping a customer’s book purchases separate from authority to operate the press.",
+        "Regression cases cover invitations, disabled accounts, changed subjects, expired sessions, owner escalation and reader cookies submitted to staff endpoints. They exercise changes in responsibility as well as the initial sign-in."
+      ],
+      "source_ids": [
+        "S13",
+        "S18",
+        "S19"
+      ],
+      "figure_theme": "Precise hand-drafted identity assembly: provider identity evidence, browser-bound OAuth attempt, invited local account, immutable provider-subject link, active role and author assignments, then expiring hashed publisher session. Draw the reader identity store separately. Show owner-account controls and current status lookup; avoid claiming identical token validation for every provider."
+    },
+    {
+      "kicker": "The result",
+      "title": "A publishing house I could run",
+      "deck": "The sprint established the means to publish. The platform gave me a way to keep doing the work.",
+      "paragraphs": [
+        "The result of founding Castlehale Press was a practical change in my mother’s situation. Her six completed novels became a published catalog with editions, distribution routes and direct purchasing. There was a place to introduce her work, explain the trilogies, maintain their records and receive inquiries. I could take responsibility for the publishing operation instead of leaving each new problem attached to a different vendor’s promise.",
+        "The software decisions support that responsibility in concrete ways. Stable work and edition identities keep revisions from breaking the account of a purchase. Published snapshots separate anonymous catalog reads from the operational database. Provider-confirmed payments control private delivery. Report imports preserve the evidence behind normalized figures. Author and administrative workspaces turn that structure into manageable tasks, while invitation and session controls determine who may act. Each mechanism removes a particular source of ambiguity from the person doing the work.",
+        "The project also required editorial and commercial judgment. I had to decide what belonged on a book page, which information a rights inquiry needed, how to present two series and where an outside provider could take responsibility for part of a transaction. Those decisions were reflected in the schema, the interfaces and the release process. Working across those layers let me keep the implementation aligned with the press rather than treating each screen or integration as a separate project.",
+        "The five-day sprint established the means to publish. The platform continued to develop as the press acquired more operational needs. Its structure gives me a way to make those changes while retaining the author, work, edition and order relationships already in place. That is what I wanted to leave behind after the first launch: an operation I could maintain, with enough clarity to understand a problem and enough control to fix it. My mother can continue writing. I have a publishing house to run for the work she creates.",
+        "Source note: the founding story and distribution milestones in this account come from my experience building Castlehale Press. The technical discussion examines the private repository at revision f44cb202, dated November 27, 2026, after the initial five-day sprint. File and function references identify the implementation behind each section. They describe the platform at that revision; they do not assign every later capability to the founding sprint. This is independently owned work, developed for Castlehale Press."
+      ],
+      "source_ids": [
+        "S1",
+        "S3",
+        "S8",
+        "S10",
+        "S12",
+        "S13",
+        "S16",
+        "S18",
+        "S19"
+      ],
+      "figure_theme": "Closing engineering plate: a compact, accurately labeled section of the completed publishing operation showing shared work and edition identity across published catalog, channel records, orders and authorized private delivery. Hand-drafted vector style with restrained color and no fictional metrics."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Publishing data model",
+      "files": [
+        "migrations/0001_initial_schema.sql",
+        "migrations/0014_reader_commerce.sql"
+      ],
+      "symbols": [
+        "books",
+        "editions",
+        "isbns",
+        "asin_links",
+        "author_users",
+        "rights_records",
+        "digital_entitlements"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S2",
+      "label": "Public catalog projection",
+      "files": [
+        "functions/api/[[path]].ts"
+      ],
+      "symbols": [
+        "loadPublicCatalog",
+        "loadCatalog"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S3",
+      "label": "Published snapshot read path",
+      "files": [
+        "functions/[[path]].ts"
+      ],
+      "symbols": [
+        "readPublicSnapshot",
+        "projectPublicSnapshot",
+        "normalizedCatalog"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S4",
+      "label": "Snapshot publication and build",
+      "files": [
+        "functions/[[path]].ts",
+        "scripts/build-public-snapshot.mjs"
+      ],
+      "symbols": [
+        "publishPublicSnapshot",
+        "onRequest"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S5",
+      "label": "Anonymous client catalog loading",
+      "files": [
+        "src/lib/publishedSnapshot.ts"
+      ],
+      "symbols": [
+        "loadPublishedSnapshot"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S6",
+      "label": "Authoritative edition pricing and checkout",
+      "files": [
+        "functions/lib/stripe-commerce.ts"
+      ],
+      "symbols": [
+        "loadStripeLines",
+        "createStripeCheckout"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S7",
+      "label": "Payment and tax-handling mode",
+      "files": [
+        "functions/lib/stripe-commerce.ts",
+        "README_PAYMENTS.md"
+      ],
+      "symbols": [
+        "createStripeCheckout",
+        "processStripeEvent"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S8",
+      "label": "Verified payment processing",
+      "files": [
+        "functions/lib/stripe-commerce.ts"
+      ],
+      "symbols": [
+        "stripeWebhook",
+        "processStripeEvent"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S9",
+      "label": "Checkout dismissal and late payment",
+      "files": [
+        "functions/lib/stripe-commerce.ts",
+        "scripts/checkout-lifecycle.test.mjs"
+      ],
+      "symbols": [
+        "abandonStripeCheckout",
+        "processStripeEvent"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S10",
+      "label": "Reader accounts and private delivery",
+      "files": [
+        "functions/lib/readers.ts",
+        "migrations/0014_reader_commerce.sql"
+      ],
+      "symbols": [
+        "readerForRequest",
+        "createReaderSession",
+        "handleReaders"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S11",
+      "label": "Hosted paperback fulfillment",
+      "files": [
+        "functions/lib/lulu-direct.ts",
+        "README_PAYMENTS.md"
+      ],
+      "symbols": [
+        "luluButtonId",
+        "saveLuluProduct"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S12",
+      "label": "Report preview and reconciliation",
+      "files": [
+        "functions/api/[[path]].ts",
+        "migrations/0001_initial_schema.sql",
+        "README_IMPORTS.md"
+      ],
+      "symbols": [
+        "handleAdmin",
+        "normalizeSalesRow",
+        "matchBookId",
+        "sales_imports",
+        "sales_rows"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S13",
+      "label": "Author assignments and permissions",
+      "files": [
+        "functions/api/[[path]].ts",
+        "README_AUTHOR_PORTAL.md",
+        "scripts/portal-auth.test.mjs"
+      ],
+      "symbols": [
+        "authorScopeSql",
+        "packageScopeSql",
+        "accessibleBook",
+        "getFinancialAuthorIds",
+        "loadPlatformWorkspace"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S14",
+      "label": "Publication packages and channel work",
+      "files": [
+        "functions/api/[[path]].ts",
+        "migrations/0004_platform_operating_system.sql"
+      ],
+      "symbols": [
+        "createPublicationPackage",
+        "registerPublicationFile",
+        "publication_jobs"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S15",
+      "label": "Rights presentation and international discovery",
+      "files": [
+        "src/components/RightsCatalogPage.tsx",
+        "shared/rights-taxonomy.ts",
+        "shared/locales.ts",
+        "functions/[[path]].ts"
+      ],
+      "symbols": [
+        "RightsCatalogPage",
+        "PropertyDossier",
+        "localizedCatalog",
+        "seoHead",
+        "sitemapEntries"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S16",
+      "label": "Author’s account of the founding sprint",
+      "basis": "Sarah Mackenzie Walsh’s supplied account: Johna Walsh, 77, wrote six Western novels in two trilogies; publishing difficulties prompted the five-day founding sprint; the novels entered distribution through IngramSpark, Draft2Digital and Amazon Kindle Direct Publishing alongside direct channels."
+    },
+    {
+      "id": "S17",
+      "label": "Approved artwork and asset revisions",
+      "files": [
+        "README.md",
+        "scripts/check-static-covers.mjs",
+        "functions/api/[[path]].ts"
+      ],
+      "symbols": [
+        "uploadScopedBookAsset"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S18",
+      "label": "Provider identity, invitations and publisher sessions",
+      "files": [
+        "functions/api/[[path]].ts",
+        "functions/lib/reader-redirects.ts",
+        "scripts/portal-auth.test.mjs"
+      ],
+      "symbols": [
+        "startOAuth",
+        "finishOAuth",
+        "fetchProviderProfile",
+        "fetchGoogleProfile",
+        "verifyJwt",
+        "upsertOAuthUser",
+        "createSession",
+        "currentUser",
+        "hashSessionToken",
+        "matchesOAuthBrowser"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    },
+    {
+      "id": "S19",
+      "label": "Author and administrative management",
+      "files": [
+        "functions/api/[[path]].ts",
+        "scripts/portal-auth.test.mjs",
+        "README_AUTHOR_PORTAL.md"
+      ],
+      "symbols": [
+        "adminEditorEntities",
+        "handleAdmin",
+        "handleAuthor",
+        "loadAdminEditor",
+        "createAdminEditorRecord",
+        "updateAdminEditorRecord",
+        "changesOwnerAccount",
+        "updateScopedAuthor",
+        "updateScopedBook",
+        "createScopedEdition",
+        "createScopedIsbn",
+        "audit"
+      ],
+      "revision": "f44cb202bb4f8bec6c04093863f9288473ea408d"
+    }
+  ]
+}

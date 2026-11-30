@@ -76,6 +76,9 @@ export const portfolioStyles = {
     "--portfolio-action-rgb": "217,182,111"
   },
   "root": {
+    "&[data-case-study-open]": {
+      "overflow": "hidden"
+    },
     "&[data-portfolio-route=portfolio]": {
       "background": "#120f13",
       "color": "#d9c5a7"
@@ -751,6 +754,88 @@ export const portfolioStyles = {
     "border": "0",
     "borderRadius": "0.35rem",
     "background": "#211d23"
+  },
+  "caseStudyDialog": {
+    "--ui-color-surface": "#1c181e",
+    "&::part(dialog)": {
+      "width": "min(96vw, 1320px) !important",
+      "height": "96dvh",
+      "maxHeight": "96dvh",
+      "overflow": "hidden",
+      "border": "1px solid rgba(244,237,242,.26)",
+      "color": "#d9c5a7"
+    },
+    "&::part(header)": {
+      "background": "#1c181e",
+      "padding": ".75rem 1rem",
+      "flexShrink": 0,
+      "gap": "1rem"
+    },
+    "&::part(close)": {
+      "color": "#ffffff",
+      "minWidth": "2rem",
+      "minHeight": "2rem",
+      "display": "grid",
+      "placeItems": "center"
+    },
+    "&::part(close):focus-visible": {
+      "outline": "2px solid #67c8bd",
+      "outlineOffset": "2px"
+    },
+    "&::part(body)": {
+      "display": "flex",
+      "flexDirection": "column",
+      "padding": ".75rem",
+      "minHeight": 0
+    },
+    "&::part(footer)": {
+      "display": "none"
+    },
+    "@media (max-width: 600px)": {
+      "&::part(dialog)": {
+        "width": "100vw !important",
+        "height": "100dvh",
+        "maxHeight": "100dvh",
+        "borderRadius": 0,
+        "border": 0
+      },
+      "&::part(body)": {
+        "padding": ".5rem"
+      }
+    }
+  },
+  "caseStudyTitle": {
+    "display": "block",
+    "--_size": "clamp(1.125rem, 2vw, 1.5rem)",
+    "--_line": 1.3,
+    "--_color": "#ffffff",
+    "fontWeight": 600
+  },
+  "caseStudyContent": {
+    "display": "flex",
+    "flex": "1 1 auto",
+    "minHeight": 0,
+    "&::part(stack)": {
+      "width": "100%",
+      "height": "100%",
+      "minHeight": 0
+    }
+  },
+  "caseStudyActions": {
+    "display": "block",
+    "flexShrink": 0,
+    "&::part(stack)": {
+      "alignItems": "center"
+    }
+  },
+  "caseStudyReader": {
+    "display": "block",
+    "width": "100%",
+    "flex": "1 1 auto",
+    "minHeight": 0,
+    "border": 0,
+    "borderRadius": ".25rem",
+    "background": "#e8e6e2"
   },
   "deepButton": {
     "display": "inline-flex",
