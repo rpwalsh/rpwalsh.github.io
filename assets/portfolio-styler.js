@@ -751,6 +751,134 @@ export const portfolioStyles = {
     "border": "0",
     "borderRadius": "0.35rem",
     "background": "#211d23"
+  },
+  "deepButton": {
+    "display": "inline-flex",
+    "flexShrink": 0,
+    "&::part(button)": {
+      "border": "1px solid #67c8bd",
+      "color": "#ffffff",
+      "background": "rgba(103,200,189,.04)",
+      "minHeight": "32px",
+      "padding": "0.35rem 0.65rem",
+      "transition": "background 180ms ease, box-shadow 180ms ease"
+    },
+    "&::part(button):hover": {
+      "background": "rgba(103,200,189,.14)",
+      "boxShadow": "0 0 12px rgba(103,200,189,.15)"
+    },
+    "&::part(button):focus-visible": {
+      "outline": "2px solid #67c8bd",
+      "outlineOffset": "2px"
+    }
+  },
+  "deepDialog": {
+    "--ui-color-surface": "#1c181e",
+    "&::part(dialog)": {
+      "width": "min(94vw, 1120px) !important",
+      "maxHeight": "92dvh",
+      "border": "1px solid rgba(244,237,242,.26)",
+      "color": "#d9c5a7"
+    },
+    "&::part(header)": {
+      "background": "#1c181e",
+      "padding": "0.75rem 1rem"
+    },
+    "&::part(body)": {
+      "padding": "clamp(1rem,2.4vw,2rem)",
+      "minHeight": 0
+    },
+    "&::part(footer)": {
+      "display": "none"
+    }
+  },
+  "deepContent": {
+    "display": "block",
+    "minWidth": 0,
+    "&::part(stack)": {
+      "minWidth": 0,
+      "width": "100%"
+    },
+    "& [data-dive-heading]": {
+      "--_color": "#ffffff",
+      "--_size": "1.25rem",
+      "--_line": 1.35,
+      "display": "block",
+      "fontWeight": 600
+    },
+    "& [data-dive-body]": {
+      "--_color": "#d9c5a7",
+      "--_size": "1rem",
+      "--_line": 1.65,
+      "display": "block"
+    },
+    "& [data-dive-caption]": {
+      "--_color": "#c7bac4",
+      "--_size": ".85rem",
+      "--_line": 1.45,
+      "display": "block"
+    },
+    "& [data-dive-figure]": {
+      "display": "block",
+      "margin": 0,
+      "border": "1px solid rgba(244,237,242,.15)",
+      "borderRadius": ".65rem",
+      "overflow": "hidden",
+      "background": "#141217"
+    },
+    "& [data-dive-image]": {
+      "display": "block",
+      "width": "100%",
+      "height": "auto",
+      "maxHeight": "65dvh",
+      "objectFit": "contain"
+    },
+    "& [data-dive-diagram]": {
+      "display": "block",
+      "width": "100%",
+      "height": "auto"
+    },
+    "& [data-dive-link]": {
+      "display": "block",
+      "color": "#ef91bd",
+      "overflowWrap": "anywhere"
+    }
+  },
+  "publicationShelves": {
+    "display": "block",
+    "& [data-publication-series]": {
+      "display": "block",
+      "marginBlockEnd": "1.75rem"
+    },
+    "& [data-publication-series-title]": {
+      "display": "block",
+      "--_color": "#ffffff",
+      "--_size": "1.25rem",
+      "--_line": 1.35,
+      "marginBlockEnd": ".65rem"
+    }
+  },
+  "slotMediaGrid": {
+    "display": "block",
+    "minWidth": 0,
+    "background": "#100e12",
+    "borderBottom": "1px solid rgba(244,237,242,.15)",
+    "&::part(grid)": {
+      "gridTemplateColumns": "repeat(3,minmax(0,1fr)) !important",
+      "gap": "8px !important",
+      "alignItems": "center"
+    },
+    "& img": {
+      "width": "100%",
+      "height": "auto",
+      "objectFit": "contain",
+      "aspectRatio": "16/10"
+    },
+    "@container (max-width: 640px)": {
+      "&::part(grid)": {
+        "gridTemplateColumns": "minmax(0,1fr) !important"
+      }
+    }
   }
 };
 

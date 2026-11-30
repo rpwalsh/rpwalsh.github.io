@@ -41,12 +41,23 @@ export async function openPublications() {
   if (!loading) {
     const status = byId("publications-status");
     status.textContent = "Loading catalog…";
-    loading = fetch(new URL("./portfolio-publications.json", import.meta.url)).then(response => {
+    loading = fetch(new URL("./portfolio-publications.json?v=2", import.meta.url)).then(response => {
       if (!response.ok) throw Error("Catalog unavailable");
       return response.json();
     }).then(books => {
       if (!Array.isArray(books) || books.length !== 148) throw Error("Incomplete catalog");
-      byId("publications-grid").replaceChildren(...books.map(renderBook));
+      const shelves = [];
+      for (const book of books) {
+        let shelf=shelves[shelves.length-1];
+        if(!shelf||shelf.title!==book.seriesTitle){shelf={title:book.seriesTitle,books:[]};shelves.push(shelf);}
+        shelf.books.push(book);
+      }
+      byId("publications-grid").replaceChildren(...shelves.map(shelf=>{
+        const section=el("section",{"data-publication-series":"","aria-label":shelf.title});
+        const heading=el("ui-typography",{"data-publication-series-title":"",variant:"h3",weight:600},shelf.title);
+        const grid=el("ui-grid",{"data-publication-grid":"",columns:"repeat(4,minmax(0,1fr))",gap:"12px"});
+        grid.append(...shelf.books.map(renderBook));section.append(heading,grid);return section;
+      }));
       status.textContent = "";
     }).catch(() => {
       loading = undefined;
