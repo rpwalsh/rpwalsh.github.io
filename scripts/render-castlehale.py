@@ -202,7 +202,7 @@ def source_register(c,top,sources):
       'S13':'Operations router. Author scope; portal-auth.test.mjs.',
       'S14':'Operations router. Publication packages; migration 0004.',
       'S15':'RightsCatalogPage.tsx; locales.ts; rights-taxonomy.ts.',
-      'S16':'Founding sprint and distribution: author’s account.',
+      'S16':'Five-day build and publishing outcome: Sarah Mackenzie Walsh.',
       'S17':'README.md; check-static-covers.mjs; cover upload handler.',
     }
     for source in sources:
@@ -223,7 +223,7 @@ def source_register(c,top,sources):
 def compose():
     data=json.loads((SOURCE/'manuscript.json').read_text())
     c=canvas.Canvas(str(TMP/'typeset.pdf'),pagesize=(W,H),pageCompression=1,invariant=1)
-    c.setTitle('Castlehale Press - Five days to build a publishing house')
+    c.setTitle('Castlehale Press - Five days to build a publishing system')
     c.setAuthor('Sarah Mackenzie Walsh')
     c.setSubject('An illustrated engineering case study of the Castlehale Press publishing platform')
     c.setCreator('Castlehale Press')
@@ -267,7 +267,7 @@ def compose():
               ('Publication package','Requesting user, allowed author association, title and requested channels'),
               ('Channel job','Package identity, destination, automation level and preparation checklist'),
               ('Imported report','File identity, submitter, source rows and normalized values'),
-              ('Unresolved sale','Source identifiers remain available; a book or edition match is not invented'),
+              ('Unresolved sale','Source identifiers remain available for later reconciliation'),
             ])
         elif i==7:
             t=table(c,t,['Access decision','Server behavior'],[
@@ -284,13 +284,9 @@ def compose():
         else:
             t+=18
         if i==9:
-            # Keep the source method and concrete references on the same final page.
-            method=paragraphs.pop() if paragraphs[-1].startswith('Source note:') else ''
+            # Keep concise engineering references beside the final architecture assessment.
             body_bottom=columns(c,paragraphs,t,bottom=493)
             refs_bottom=source_register(c,max(body_bottom+12,500),data['sources'])
-            if method:
-                method='Technical scope: source revision f44cb202, November 27, 2026, including development after the founding sprint. Source filenames and symbols identify the reviewed implementation. Public captures: November 29, 2026. Independently owned Castlehale Press work.'
-                refs_bottom=pdraw(c,method,M,refs_bottom+7,CW,'note',False)
             if refs_bottom>731:raise ValueError(f'Source register overflow: {refs_bottom}')
             end=refs_bottom
         else:
@@ -307,7 +303,7 @@ def compose():
         with fitz.open(o['file']) as fig:
             doc[o['page']].show_pdf_page(fitz.Rect(o['rect']),fig,0,keep_proportion=True,overlay=True)
     metadata=doc.metadata
-    metadata.update({'title':'Castlehale Press - Five days to build a publishing house','author':'Sarah Mackenzie Walsh','creator':'Castlehale Press','producer':'Castlehale Press','creationDate':'','modDate':''})
+    metadata.update({'title':'Castlehale Press - Five days to build a publishing system','author':'Sarah Mackenzie Walsh','creator':'Castlehale Press','producer':'Castlehale Press','creationDate':'','modDate':''})
     doc.set_metadata(metadata)
     doc.save(OUTPUT,garbage=4,deflate=True)
     (TMP/'layout.json').write_text(json.dumps(report,indent=2))

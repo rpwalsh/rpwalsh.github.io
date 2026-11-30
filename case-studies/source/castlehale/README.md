@@ -3,9 +3,10 @@
 This directory contains the editable manuscript, implementation references and
 five architectural illustrations for `case-studies/castlehale.pdf`.
 
-The founding account follows Sarah Mackenzie Walsh's five-day sprint to publish
-her mother's novels. The technical sections describe the reviewed application
-revision, including subsequent development. `sources.md` records the exact
+The case study follows Sarah Mackenzie Walsh's five-day sprint to build
+a system her mother Johna can use to publish and manage her own novels. The
+technical sections describe the reviewed application
+revision. `sources.md` records the exact
 files and symbols examined without including private application source.
 
 ## Build the PDF

@@ -1,6 +1,6 @@
 # Castlehale Press source register
 
-This register accompanies the illustrated case study. Technical references use the author-maintained Castlehale Press repository at revision `f44cb202bb4f8bec6c04093863f9288473ea408d` (November 27, 2026). The founding account and distribution milestones come from Sarah Mackenzie Walsh. This edition describes both the founding sprint and subsequent platform development.
+This register accompanies the illustrated case study. Technical references use the author-maintained Castlehale Press repository at revision `f44cb202bb4f8bec6c04093863f9288473ea408d` (November 27, 2026). The five-day build, Johna’s operational independence and distribution milestones are supplied by Sarah Mackenzie Walsh.
 
 The application source is private. References name the implementation without publishing private source files or providing inaccessible repository links.
 
@@ -108,9 +108,9 @@ Symbols: `createPublicationPackage`, `registerPublicationFile`, `publication_job
 
 Symbols: `RightsCatalogPage`, `PropertyDossier`, `localizedCatalog`, `seoHead`, `sitemapEntries`.
 
-## S16 — Author’s account of the founding sprint
+## S16 — Five-day build sprint and product outcome
 
-Sarah Mackenzie Walsh’s supplied account: Johna Walsh, 77, wrote six Western novels in two trilogies; publishing difficulties prompted the five-day founding sprint; the novels entered distribution through IngramSpark, Draft2Digital and Amazon Kindle Direct Publishing alongside direct channels.
+Sarah Mackenzie Walsh designed and built the Castlehale Press publishing platform in five days for her mother, Johna Walsh, to operate herself at 77. Johna wrote six Western novels in two trilogies. Publishing difficulties prompted the build. The novels entered distribution through IngramSpark, Draft2Digital and Amazon Kindle Direct Publishing alongside direct channels.
 
 
 ## S17 — Approved artwork and asset revisions
