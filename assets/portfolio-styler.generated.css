@@ -7,8 +7,8 @@
 .portfolio-aboutPanel-12x08p3{border-top-color:rgba(255,255,255,.34)}
 .portfolio-aboutPanel-j6rj3j{border-radius:1.5rem}
 .portfolio-aboutPanel-hlkrak{box-shadow:0 24px 64px -24px rgba(0,0,0,.55)}
-.portfolio-aboutPanel-jd0uqc{margin-block:1.25rem}
-.portfolio-aboutPanel-1t71ya8{padding:clamp(1.25rem,3vw,2.75rem)}
+.portfolio-aboutPanel-1k15ff6{margin-block:0}
+.portfolio-aboutPanel-ox0cb7{padding:clamp(1.25rem,2.4vw,2rem)}
 .portfolio-aboutHeading-tuo7q{display:block}
 .portfolio-aboutHeading-udohbh{font-family:Parisienne, 'Segoe Script', cursive}
 .portfolio-aboutHeading-1h6cysx{--_size:clamp(3rem,5vw,5rem)}
@@ -36,12 +36,14 @@
 .portfolio-glassText-j6rj3j{border-radius:1.5rem}
 .portfolio-glassText-hlkrak{box-shadow:0 24px 64px -24px rgba(0,0,0,.55)}
 .portfolio-glassText-14yxvqb{padding:clamp(.85rem,1.6vw,1.3rem)}
-.portfolio-heroWhiteText-1mh041y{--_color:#ffffff}
-.portfolio-heroWhiteText-nxtfg7{color:#ffffff}
-.portfolio-risklabIvoryHeadin-1jfryrh{--_color:#d9c5a7}
-.portfolio-risklabIvoryHeadin-fgp19c{color:#d9c5a7}
-.portfolio-risklabWhiteText-1mh041y{--_color:#ffffff}
-.portfolio-risklabWhiteText-nxtfg7{color:#ffffff}
+.portfolio-heroWhiteText-lfuwxf{--_color:#ffffff !important}
+.portfolio-heroWhiteText-gc82do{color:#ffffff !important}
+.portfolio-risklabIvoryHeadin-1rmyq0a{--_color:#d9c5a7 !important}
+.portfolio-risklabIvoryHeadin-1atwy05{color:#d9c5a7 !important}
+.portfolio-risklabWhiteText-lfuwxf{--_color:#ffffff !important}
+.portfolio-risklabWhiteText-gc82do{color:#ffffff !important}
+.portfolio-contactSpacing-uakmla{padding-block:clamp(1rem,1.7vw,1.5rem) !important}
+.portfolio-contactSpacing-1kubg63{padding-inline:clamp(1rem,1.7vw,1.5rem)}
 .portfolio-root-1wfc4ud[data-portfolio-route=portfolio]{background:#120f13}
 .portfolio-root-isxzsy[data-portfolio-route=portfolio]{color:#d9c5a7}
 .portfolio-root-1t8wrkt[data-portfolio-route=portfolio] body{margin:0}
@@ -53,11 +55,13 @@
 .portfolio-root-xd6jyi[data-portfolio-route=demo] #welcome{display:none !important}
 .portfolio-root-1r7h2qh #risklab-app[hidden]{display:none !important}
 .portfolio-root-1gdwgk9[data-portfolio-ready=pending] #welcome{visibility:hidden}
-.portfolio-page-tuo7q{display:block}
+.portfolio-page-24kze8{display:flex}
+.portfolio-page-hxscpf{flex-direction:column}
+.portfolio-page-1uj67y5{gap:clamp(1.25rem,2vw,1.75rem)}
 .portfolio-page-17meewu{box-sizing:border-box}
 .portfolio-page-1507c6i{width:calc(100% - 2rem)}
 .portfolio-page-za0m4r{margin-inline:auto}
-.portfolio-page-17elk3s{padding-block:clamp(3rem,4.2vw,4.5rem) 1.5rem}
+.portfolio-page-fngvh0{padding-block:clamp(2rem,4vw,4rem) 1.5rem}
 .portfolio-page-h1t450{font-family:'Inter', 'Segoe UI', sans-serif}
 .portfolio-page-fgp19c{color:#d9c5a7}
 .portfolio-page-1kp1fs5{min-width:0}
@@ -96,7 +100,7 @@
 .portfolio-page-1gvjclw ui-card:not(:defined){border-radius:0.65rem}
 .portfolio-page-1dwjss3 ui-card:not(:defined){padding:0.9rem}
 .portfolio-greeting-tuo7q{display:block}
-.portfolio-greeting-1ef74mc{margin:0 0 0.85rem}
+.portfolio-greeting-8879xj{margin:0}
 .portfolio-greeting-udohbh{font-family:Parisienne, 'Segoe Script', cursive}
 .portfolio-greeting-18ui9ds{--_size:clamp(3.5rem,6.2vw,7.25rem)}
 .portfolio-greeting-eccs9u{--_line:1.12}
@@ -107,12 +111,11 @@
 .portfolio-greeting-xwksxl{letter-spacing:normal}
 .portfolio-section-tuo7q{display:block}
 .portfolio-section-1kp1fs5{min-width:0}
-.portfolio-section-1rgt73u{padding-block:1.35rem}
-.portfolio-section-oczayz{border-bottom:1px solid rgba(244, 237, 242, 0.15)}
+.portfolio-section-1geomln{padding-block:0}
 .portfolio-section-zql6a3{container-type:inline-size}
 .portfolio-hero-tuo7q{display:block}
 .portfolio-hero-1kp1fs5{min-width:0}
-.portfolio-hero-11rbgf0{margin-block-end:0.25rem}
+.portfolio-hero-17v5idx{margin-block-end:0}
 .portfolio-hero-zql6a3{container-type:inline-size}
 .portfolio-hero-1vjrnko::part(card){background:linear-gradient(125deg, #362332, #211c25 56%, #19302e)}
 .portfolio-hero-7gthva::part(card){border:1px solid rgba(244, 237, 242, 0.15)}
@@ -222,8 +225,9 @@
 .portfolio-canvas-1t2imkm{height:100%}
 .portfolio-projects-tuo7q{display:block}
 .portfolio-projects-1kp1fs5{min-width:0}
-.portfolio-projects-1ys0heb{margin-block-start:1rem}
+.portfolio-projects-1r63102{margin-block-start:1.25rem}
 .portfolio-projects-ei696x::part(grid){align-items:stretch}
+.portfolio-projects-ppjdua::part(grid){gap:clamp(1rem,1.5vw,1.5rem) !important}
 .portfolio-projects-1pfv1nb::part(grid){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 @container (max-width: 640px){.portfolio-projects-2o0y2i::part(grid){grid-template-columns:minmax(0,1fr) !important}}
 @container (max-width: 640px){.portfolio-projects-17zp0f6:not(:defined){grid-template-columns:minmax(0,1fr)}}
@@ -269,7 +273,7 @@
 .portfolio-screenshot-fgebzb{aspect-ratio:16/10}
 .portfolio-copy-24kze8{display:flex}
 .portfolio-copy-1kp1fs5{min-width:0}
-.portfolio-copy-1yaptef{padding:1rem}
+.portfolio-copy-1fs3oug{padding:clamp(1rem,1.7vw,1.5rem)}
 .portfolio-copy-1it77th::part(stack){width:100%}
 .portfolio-copy-1b9schb::part(stack){min-width:0}
 .portfolio-copy-d9n4d1::part(stack){flex:1 1 auto}
@@ -297,12 +301,13 @@
 .portfolio-more-1xayqo2::part(grid){grid-template-columns:repeat(3,minmax(0,1fr)) !important}
 @container (max-width: 640px){.portfolio-more-2o0y2i::part(grid){grid-template-columns:minmax(0,1fr) !important}}
 .portfolio-footer-tuo7q{display:block}
-.portfolio-footer-az53nj{padding-block:1rem 0.25rem}
+.portfolio-footer-17nfmu{padding-block:0 0.25rem}
 .portfolio-footer-1it77th::part(stack){width:100%}
 .portfolio-footer-t43ylq::part(stack){flex-wrap:wrap}
+.portfolio-footer-gs7dyj::part(stack){align-items:center}
 .portfolio-footer-12uh9up::part(stack){justify-content:space-between}
-.portfolio-divider-1ys0heb{margin-block-start:1rem}
-.portfolio-divider-bb9pne{padding-block-start:0.65rem}
+.portfolio-divider-1r63102{margin-block-start:1.25rem}
+.portfolio-divider-9rgbls{padding-block-start:0.85rem}
 .portfolio-divider-14mmrmf{border-top:1px solid rgba(244, 237, 242, 0.15)}
 .portfolio-resumeAction-1mxai44{display:inline-flex}
 .portfolio-resumeAction-ys4vqx{align-items:center}

@@ -12,8 +12,8 @@ export const portfolioStyles = {
     "borderTopColor": "rgba(255,255,255,.34)",
     "borderRadius": "1.5rem",
     "boxShadow": "0 24px 64px -24px rgba(0,0,0,.55)",
-    "marginBlock": "1.25rem",
-    "padding": "clamp(1.25rem,3vw,2.75rem)"
+    "marginBlock": "0",
+    "padding": "clamp(1.25rem,2.4vw,2rem)"
   },
   "aboutHeading": {
     "display": "block",
@@ -49,16 +49,20 @@ export const portfolioStyles = {
     "padding": "clamp(.85rem,1.6vw,1.3rem)"
   },
   "heroWhiteText": {
-    "--_color": "#ffffff",
-    "color": "#ffffff"
+    "--_color": "#ffffff !important",
+    "color": "#ffffff !important"
   },
   "risklabIvoryHeading": {
-    "--_color": "#d9c5a7",
-    "color": "#d9c5a7"
+    "--_color": "#d9c5a7 !important",
+    "color": "#d9c5a7 !important"
   },
   "risklabWhiteText": {
-    "--_color": "#ffffff",
-    "color": "#ffffff"
+    "--_color": "#ffffff !important",
+    "color": "#ffffff !important"
+  },
+  "contactSpacing": {
+    "paddingBlock": "clamp(1rem,1.7vw,1.5rem) !important",
+    "paddingInline": "clamp(1rem,1.7vw,1.5rem)"
   },
   "root": {
     "&[data-portfolio-route=portfolio]": {
@@ -86,11 +90,13 @@ export const portfolioStyles = {
     }
   },
   "page": {
-    "display": "block",
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": "clamp(1.25rem,2vw,1.75rem)",
     "boxSizing": "border-box",
     "width": "calc(100% - 2rem)",
     "marginInline": "auto",
-    "paddingBlock": "clamp(3rem,4.2vw,4.5rem) 1.5rem",
+    "paddingBlock": "clamp(2rem,4vw,4rem) 1.5rem",
     "fontFamily": "'Inter', 'Segoe UI', sans-serif",
     "color": "#d9c5a7",
     "minWidth": 0,
@@ -147,7 +153,7 @@ export const portfolioStyles = {
   },
   "greeting": {
     "display": "block",
-    "margin": "0 0 0.85rem",
+    "margin": "0",
     "fontFamily": "Parisienne, 'Segoe Script', cursive",
     "--_size": "clamp(3.5rem,6.2vw,7.25rem)",
     "--_line": 1.12,
@@ -160,14 +166,13 @@ export const portfolioStyles = {
   "section": {
     "display": "block",
     "minWidth": 0,
-    "paddingBlock": "1.35rem",
-    "borderBottom": "1px solid rgba(244, 237, 242, 0.15)",
+    "paddingBlock": "0",
     "containerType": "inline-size"
   },
   "hero": {
     "display": "block",
     "minWidth": 0,
-    "marginBlockEnd": "0.25rem",
+    "marginBlockEnd": "0",
     "containerType": "inline-size",
     "&::part(card)": {
       "background": "linear-gradient(125deg, #362332, #211c25 56%, #19302e)",
@@ -337,9 +342,10 @@ export const portfolioStyles = {
   "projects": {
     "display": "block",
     "minWidth": 0,
-    "marginBlockStart": "1rem",
+    "marginBlockStart": "1.25rem",
     "&::part(grid)": {
       "alignItems": "stretch",
+      "gap": "clamp(1rem,1.5vw,1.5rem) !important",
       "gridTemplateColumns": "repeat(2,minmax(0,1fr)) !important"
     },
     "@container (max-width: 640px)": {
@@ -420,7 +426,7 @@ export const portfolioStyles = {
   "copy": {
     "display": "flex",
     "minWidth": 0,
-    "padding": "1rem",
+    "padding": "clamp(1rem,1.7vw,1.5rem)",
     "&::part(stack)": {
       "width": "100%",
       "minWidth": 0,
@@ -482,16 +488,17 @@ export const portfolioStyles = {
   },
   "footer": {
     "display": "block",
-    "paddingBlock": "1rem 0.25rem",
+    "paddingBlock": "0 0.25rem",
     "&::part(stack)": {
       "width": "100%",
       "flexWrap": "wrap",
+      "alignItems": "center",
       "justifyContent": "space-between"
     }
   },
   "divider": {
-    "marginBlockStart": "1rem",
-    "paddingBlockStart": "0.65rem",
+    "marginBlockStart": "1.25rem",
+    "paddingBlockStart": "0.85rem",
     "borderTop": "1px solid rgba(244, 237, 242, 0.15)"
   },
   "resumeAction": {
