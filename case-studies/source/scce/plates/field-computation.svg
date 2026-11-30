@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img">
+<title>Directed activation and symmetric potential</title>
+<desc>The left operator performs personalized random-walk activation on directed A to B to C, returning dangling C mass to seed A. The right operator is a distinct symmetric damped-Laplacian potential calculation with conductance 0.8 and damping 0.08.</desc>
+<rect width="1064" height="450" fill="#FCFBF8"/>
+<text x="34" y="38" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#2D3043" opacity="1">Local computation over an admitted neighborhood</text>
+<line x1="34" y1="56" x2="1030" y2="56" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="34" y="90" font-family="DejaVu Sans" font-size="24" font-weight="600" text-anchor="start" fill="#76548C" opacity="1">Directed query activation</text>
+<text x="555" y="90" font-family="DejaVu Sans" font-size="24" font-weight="600" text-anchor="start" fill="#357C80" opacity="1">Symmetric potential</text>
+<line x1="526" y1="75" x2="526" y2="430" stroke="#D9DCE3" stroke-width="1.5"/>
+<circle cx="75" cy="135" r="18" fill="#FCFBF8" stroke="#76548C" stroke-width="2"/>
+<text x="75" y="143" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="middle" fill="#76548C" opacity="1">A</text>
+<circle cx="192" cy="135" r="18" fill="#FCFBF8" stroke="#2D3043" stroke-width="2"/>
+<text x="192" y="143" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="middle" fill="#2D3043" opacity="1">B</text>
+<circle cx="309" cy="135" r="18" fill="#FCFBF8" stroke="#2D3043" stroke-width="2"/>
+<text x="309" y="143" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="middle" fill="#2D3043" opacity="1">C</text>
+<line x1="96" y1="135" x2="160" y2="135" stroke="#2D3043" stroke-width="2"/>
+<path d="M 158 130 L 168 135 L 158 140" stroke="#2D3043" stroke-width="1.5" fill="#2D3043"/>
+<line x1="213" y1="135" x2="277" y2="135" stroke="#2D3043" stroke-width="2"/>
+<path d="M 275 130 L 285 135 L 275 140" stroke="#2D3043" stroke-width="1.5" fill="#2D3043"/>
+<text x="355" y="129" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">Seed</text>
+<text x="355" y="157" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">v = [1,0,0]</text>
+<text x="34" y="190" font-family="DejaVu Sans Mono" font-size="23" font-weight="600" text-anchor="start" fill="#76548C" opacity="1">P</text>
+<text x="99.0" y="240.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle" fill="#2D3043" opacity="0.48">0</text>
+<rect x="129" y="216" width="44" height="33" rx="4" fill="#76548C" opacity="0.13"/>
+<text x="151.0" y="240.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="middle" fill="#2D3043" opacity="1">1</text>
+<text x="203.0" y="240.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle" fill="#2D3043" opacity="0.48">0</text>
+<text x="99.0" y="279.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle" fill="#2D3043" opacity="0.48">0</text>
+<text x="151.0" y="279.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle" fill="#2D3043" opacity="0.48">0</text>
+<rect x="181" y="255" width="44" height="33" rx="4" fill="#76548C" opacity="0.13"/>
+<text x="203.0" y="279.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="middle" fill="#2D3043" opacity="1">1</text>
+<rect x="77" y="294" width="44" height="33" rx="4" fill="#A44C70" opacity="0.13"/>
+<text x="99.0" y="318.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="middle" fill="#2D3043" opacity="1">1</text>
+<text x="151.0" y="318.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle" fill="#2D3043" opacity="0.48">0</text>
+<text x="203.0" y="318.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle" fill="#2D3043" opacity="0.48">0</text>
+<path d="M 72 213 H 65 V 330 H 72" stroke="#2D3043" stroke-width="1.7" fill="none"/>
+<path d="M 230 213 H 237 V 330 H 230" stroke="#2D3043" stroke-width="1.7" fill="none"/>
+<text x="276" y="190" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">Mass at equilibrium</text>
+<text x="279" y="238" font-family="DejaVu Sans" font-size="22" font-weight="500" text-anchor="start" fill="#2D3043" opacity="1">A</text>
+<rect x="310" y="220" width="108" height="18" rx="1" fill="#D9DCE3" opacity="0.6"/>
+<rect x="310" y="220" width="104.95626822157435" height="18" rx="1" fill="#76548C" opacity="1"/>
+<text x="429" y="238" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">0.3887</text>
+<text x="279" y="279" font-family="DejaVu Sans" font-size="22" font-weight="500" text-anchor="start" fill="#2D3043" opacity="1">B</text>
+<rect x="310" y="261" width="108" height="18" rx="1" fill="#D9DCE3" opacity="0.6"/>
+<rect x="310" y="261" width="89.21282798833818" height="18" rx="1" fill="#76548C" opacity="1"/>
+<text x="429" y="279" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">0.3304</text>
+<text x="279" y="320" font-family="DejaVu Sans" font-size="22" font-weight="500" text-anchor="start" fill="#2D3043" opacity="1">C</text>
+<rect x="310" y="302" width="108" height="18" rx="1" fill="#D9DCE3" opacity="0.6"/>
+<rect x="310" y="302" width="75.83090379008745" height="18" rx="1" fill="#76548C" opacity="1"/>
+<text x="429" y="320" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">0.2809</text>
+<text x="34" y="369" font-family="DejaVu Sans Mono" font-size="23" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">r = 0.15v + 0.85Pᵀr</text>
+<text x="34" y="410" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#A44C70" opacity="1">Dangling C returns mass to v</text>
+<text x="34" y="437" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">Stored edges remain A→B and B→C</text>
+<circle cx="606" cy="135" r="18" fill="#FCFBF8" stroke="#357C80" stroke-width="2"/>
+<text x="606" y="143" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="middle" fill="#357C80" opacity="1">A</text>
+<circle cx="790" cy="135" r="18" fill="#FCFBF8" stroke="#357C80" stroke-width="2"/>
+<text x="790" y="143" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="middle" fill="#357C80" opacity="1">B</text>
+<circle cx="974" cy="135" r="18" fill="#FCFBF8" stroke="#357C80" stroke-width="2"/>
+<text x="974" y="143" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="middle" fill="#357C80" opacity="1">C</text>
+<line x1="627" y1="135" x2="769" y2="135" stroke="#357C80" stroke-width="2.4"/>
+<line x1="811" y1="135" x2="953" y2="135" stroke="#357C80" stroke-width="2.4"/>
+<text x="698" y="126" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="middle" fill="#357C80" opacity="1">0.8</text>
+<text x="882" y="126" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="middle" fill="#357C80" opacity="1">0.8</text>
+<text x="555" y="190" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="start" fill="#357C80" opacity="1">L꜀ + 0.08I</text>
+<rect x="712" y="210" width="84" height="33" rx="4" fill="#357C80" opacity="0.13"/>
+<text x="754.0" y="234.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="middle" fill="#2D3043" opacity="1">0.88</text>
+<text x="846.0" y="234.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="middle" fill="#2D3043" opacity="1">−0.8</text>
+<text x="938.0" y="234.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle" fill="#2D3043" opacity="0.48">0</text>
+<text x="754.0" y="273.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="middle" fill="#2D3043" opacity="1">−0.8</text>
+<rect x="804" y="249" width="84" height="33" rx="4" fill="#357C80" opacity="0.13"/>
+<text x="846.0" y="273.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="middle" fill="#2D3043" opacity="1">1.68</text>
+<text x="938.0" y="273.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="middle" fill="#2D3043" opacity="1">−0.8</text>
+<text x="754.0" y="312.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle" fill="#2D3043" opacity="0.48">0</text>
+<text x="846.0" y="312.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="middle" fill="#2D3043" opacity="1">−0.8</text>
+<rect x="896" y="288" width="84" height="33" rx="4" fill="#357C80" opacity="0.13"/>
+<text x="938.0" y="312.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="middle" fill="#2D3043" opacity="1">0.88</text>
+<path d="M 707 207 H 700 V 324 H 707" stroke="#2D3043" stroke-width="1.7" fill="none"/>
+<path d="M 985 207 H 992 V 324 H 985" stroke="#2D3043" stroke-width="1.7" fill="none"/>
+<text x="555" y="369" font-family="DejaVu Sans Mono" font-size="23" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">(L꜀ + 0.08I)u = b</text>
+<text x="555" y="410" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">Support and contradiction solve separately</text>
+<text x="555" y="437" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">96 nodes · 256 edges · 24 iterations</text>
+</svg>

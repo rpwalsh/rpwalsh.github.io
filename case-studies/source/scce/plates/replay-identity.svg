@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img" aria-labelledby="title">
+<title id="title">SCCE: canonical replay identity preserves unordered material</title>
+<rect x="0" y="0" width="1064" height="450" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#2D3043" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start">CANONICAL REPLAY · A STABLE NAME FOR THE SAME MATERIAL</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="91" fill="#76548C" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start">MANIFEST MATERIAL</text>
+<text x="26" y="132" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Corpus manifest / code commit</text>
+<text x="26" y="167" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Normalization contract</text>
+<text x="26" y="202" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Configuration hash</text>
+<text x="26" y="237" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Random seed</text>
+<text x="26" y="272" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Surface / segmentation IDs</text>
+<text x="26" y="307" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Boundary / candidate IDs</text>
+<text x="26" y="342" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Admitted graph hash</text>
+<line x1="384" y1="76" x2="384" y2="378" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="420" y="91" fill="#357C80" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start">REORDERED RECORD FIELDS</text>
+<text x="420" y="125" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Same node.1 · all other material held fixed</text>
+<text x="420" y="161" fill="#76548C" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start">INPUT A</text>
+<text x="420" y="196" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">features: [&quot;z&quot;, &quot;a&quot;]</text>
+<text x="420" y="235" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">evidenceIds:</text>
+<text x="420" y="263" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">[&quot;evidence.b&quot;,</text>
+<text x="420" y="291" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start"> &quot;evidence.a&quot;]</text>
+<text x="740" y="161" fill="#76548C" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start">INPUT B</text>
+<text x="740" y="196" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">features: [&quot;a&quot;, &quot;z&quot;]</text>
+<text x="740" y="235" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">evidenceIds:</text>
+<text x="740" y="263" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">[&quot;evidence.a&quot;,</text>
+<text x="740" y="291" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start"> &quot;evidence.b&quot;]</text>
+<line x1="420" y1="309" x2="1038" y2="309" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="729" y="344" fill="#357C80" font-family="DejaVu Sans Mono" font-size="25" font-weight="400" text-anchor="middle">canonical(A) = canonical(B)</text>
+<text x="729" y="375" fill="#357C80" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Same canonical bytes, hash and manifest ID</text>
+<line x1="26" y1="402" x2="1038" y2="402" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="435" fill="#76548C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">seed.1 → seed.2: different identity</text>
+<text x="611" y="435" fill="#A44C70" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Conflicting node.1: refused</text>
+</svg>

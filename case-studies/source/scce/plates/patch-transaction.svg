@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="460" viewBox="0 0 1064 460" role="img" aria-labelledby="title">
+<title id="title">SCCE: hash-bound patch application, staged validation and verified rollback</title>
+<rect x="0" y="0" width="1064" height="460" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#2D3043" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start">PATCH TRANSACTION · APPROVAL, STAGE AND COMMIT</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="87" fill="#76548C" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start">APPROVED IDENTITY</text>
+<text x="272" y="87" fill="#2D3043" font-family="DejaVu Sans" font-size="22" font-weight="400" text-anchor="start">workspace + plan hash + policy/provider binding</text>
+<line x1="26" y1="108" x2="1038" y2="108" stroke="#76548C" stroke-width="1.8"/>
+<text x="26" y="139" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start">Phase</text>
+<text x="185" y="139" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start">Check / action</text>
+<text x="590" y="139" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start">Target state</text>
+<text x="838" y="139" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start">Record</text>
+<line x1="26" y1="152" x2="1038" y2="152" stroke="#D9DCE3" stroke-width="1.4"/>
+<rect x="26" y="167" width="4" height="20" fill="#76548C" stroke="none" stroke-width="1"/>
+<text x="41" y="183" fill="#76548C" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start">Approved</text>
+<text x="185" y="183" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Bind plan, policy and provider</text>
+<text x="590" y="183" fill="#76548C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Unchanged</text>
+<text x="838" y="183" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Approval input</text>
+<line x1="26" y1="198" x2="1038" y2="198" stroke="#D9DCE3" stroke-width="1.4"/>
+<rect x="26" y="213" width="4" height="20" fill="#76548C" stroke="none" stroke-width="1"/>
+<text x="41" y="229" fill="#76548C" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start">Staged</text>
+<text x="185" y="229" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Run policy against proposed bytes</text>
+<text x="590" y="229" fill="#76548C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Unchanged</text>
+<text x="838" y="229" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Evidence hash</text>
+<line x1="26" y1="244" x2="1038" y2="244" stroke="#D9DCE3" stroke-width="1.4"/>
+<rect x="26" y="259" width="4" height="20" fill="#357C80" stroke="none" stroke-width="1"/>
+<text x="41" y="275" fill="#357C80" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start">Commit</text>
+<text x="185" y="275" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Recheck base before each write</text>
+<text x="590" y="275" fill="#357C80" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Per-path atomic</text>
+<text x="838" y="275" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Mutation hashes</text>
+<line x1="26" y1="290" x2="1038" y2="290" stroke="#D9DCE3" stroke-width="1.4"/>
+<rect x="26" y="305" width="4" height="20" fill="#357C80" stroke="none" stroke-width="1"/>
+<text x="41" y="321" fill="#357C80" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start">Verified</text>
+<text x="185" y="321" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Check final hashes and absences</text>
+<text x="590" y="321" fill="#357C80" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Committed</text>
+<text x="838" y="321" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Receipt hash</text>
+<line x1="26" y1="336" x2="1038" y2="336" stroke="#D9DCE3" stroke-width="1.4"/>
+<rect x="26" y="337" width="1012" height="45" fill="#F4EAF0" stroke="none" stroke-width="1"/>
+<rect x="26" y="351" width="4" height="20" fill="#A44C70" stroke="none" stroke-width="1"/>
+<text x="41" y="367" fill="#A44C70" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start">Rollback</text>
+<text x="185" y="367" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Reverse writes; verify original bytes</text>
+<text x="590" y="367" fill="#A44C70" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Restored / failure</text>
+<text x="838" y="367" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Rollback report</text>
+<line x1="26" y1="382" x2="1038" y2="382" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="414" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Default validation: trusted-host process · shell:false · server process authority</text>
+<text x="26" y="447" fill="#357C80" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Commit scope: atomic per file, with verified transaction rollback in reverse order.</text>
+</svg>

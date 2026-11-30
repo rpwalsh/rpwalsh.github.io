@@ -1,0 +1,487 @@
+{
+  "title": "SCCE: Offline cognition on a CPU",
+  "author": "Sarah Mackenzie Walsh",
+  "pages": [
+    {
+      "page": 1,
+      "kicker": "System architecture",
+      "title": "SCCE\nOffline cognition on a CPU",
+      "deck": "Persistent knowledge, learned language and bounded reasoning. No GPU. No LLM. A local engine with inspectable decisions and controlled effects.",
+      "body_first": true,
+      "table": {
+        "headers": [
+          "Inside the system",
+          "Architectural responsibility"
+        ],
+        "widths": [
+          126,
+          402
+        ],
+        "row_padding": 20,
+        "rows": [
+          [
+            "Knowledge · 4-8",
+            "Exact source versions, typed relations, sparse graph computation and bounded memory"
+          ],
+          [
+            "Cognition · 9-13",
+            "Learned language, request obligations, candidate evaluation and verified expression"
+          ],
+          [
+            "Workspace · 14-17",
+            "Source coordinates, compiler plans, byte-bound approval and reviewed execution"
+          ],
+          [
+            "Continuity · 18-20",
+            "Durable tasks, learned-state persistence and reproducible identity"
+          ]
+        ]
+      },
+      "paragraphs": [
+        "I built SCCE to make cognition a local software responsibility. The engine retains knowledge, learns language structures, interprets a request, evaluates possible meanings and composes an answer on the CPU. Its cognitive path requires neither a GPU nor an LLM service. Installed code and learned state can operate offline, with the owner controlling which material enters the system.",
+        "The architecture makes each responsibility concrete. Exact source bytes establish evidence identity. Typed graph relations retain participants and roles. Sparse numeric operators activate relevant knowledge within a bounded working set. A requirement field carries the demands of the request into planning and evaluation. The selected meaning then enters Mouth, the language realization subsystem, with its support and obligations still attached.",
+        "This separation creates useful engineering questions. Which source owns a word or claim? Did a relation preserve its participant roles? Was a requested slot actually answered? Which compiler diagnostic justified a proposed change? Did the executed check examine the same bytes the owner approved? SCCE represents those questions in data and executable contracts, so later stages can inspect each decision.",
+        "The implementation spans a TypeScript kernel, native PostgreSQL persistence, a browser workbench and a VS Code extension. A portable browser runtime reuses source identity, language acquisition and exact evidence answering inside a dedicated worker with durable local storage. The native runtime adds broader cognition and controlled workspace execution.",
+        "The central design is ownership across computation. A retrieved item retains its evidence boundary. A learned construction retains its observations. A proposed action retains its scope, exact inputs and execution receipt. Those connections allow the system to reason over durable state, express a selected result and act on reviewed changes while remaining usable on ordinary local computing hardware."
+      ]
+    },
+    {
+      "page": 2,
+      "kicker": "Cognition and retrieval",
+      "title": "Where the computation lives",
+      "deck": "SCCE performs semantic selection inside its own runtime. Retrieval supplies material to that computation; language realization expresses the selected result.",
+      "table": {
+        "headers": [
+          "Responsibility",
+          "SCCE",
+          "RAG with an LLM"
+        ],
+        "widths": [
+          104,
+          212,
+          212
+        ],
+        "row_padding": 20,
+        "rows": [
+          [
+            "Knowledge",
+            "Source-owned evidence, typed relations, learned constructions and durable semantic state",
+            "Retrieved material supplied as context alongside knowledge held in model parameters"
+          ],
+          [
+            "Selection",
+            "Explicit requirements, operator activation, structured proposals and a deterministic judge",
+            "The inference model conditions its generated answer on the request and retrieved context"
+          ],
+          [
+            "Expression",
+            "Mouth realizes chosen semantics through eligible learned and source-grounded producers",
+            "The model produces the answer as a token sequence"
+          ],
+          [
+            "Execution",
+            "Local CPU graph operations, statistical language structures and bounded verification",
+            "Retriever execution plus inference through the selected language model"
+          ]
+        ]
+      },
+      "caption": "This comparison locates responsibility in the answer path. Hardware and deployment remain independent architectural choices.",
+      "paragraphs": [
+        "SCCE uses retrieval because relevant knowledge still has to be found. The architectural difference appears after that material arrives. Its kernel admits evidence into a typed neighborhood, computes graph fields, develops candidate meanings and evaluates their obligations. The chosen candidate reaches language realization with its evidence, relations, requirements and claim basis intact.",
+        "The language engine learns explicit statistical and structural state from its corpus. Kneser–Ney sequence models, learned constructions and source-grounded patterns support expression. Semantic contracts govern what may be said; learned statistics help choose its form. Learning and inference remain explicit local computations.",
+        "Offline operation follows the local execution boundary. The offline deployment keeps native storage and computation on the host; the browser slice keeps its state in the browser's own database. Optional acquisition connectors can extend the available corpus when configured. Once the required code and material are present, the cognitive path has no dependency on a remote model endpoint.",
+        "Local ownership includes the material learned from a corpus. Language profiles, constructions, graph state and calibration observations remain available to the installed runtime across turns. A later request can reuse that state while recomputing which evidence and obligations apply now. The runtime can therefore develop knowledge over time without uploading a prompt, delegating semantic selection to an inference service or replacing its durable memory with a temporary context window."
+      ]
+    },
+    {
+      "page": 3,
+      "kicker": "The working interface",
+      "title": "An answer with its evidence in view",
+      "deck": "Request, answer, supporting evidence and durable task state share one local view.",
+      "image": "case-studies/source/scce/screens/scce-local-answer.jpg",
+      "image_crop": [
+        300,
+        32,
+        1012,
+        652
+      ],
+      "caption": "The browser runtime answers a deliberately entered local example. The supporting passage and source identity remain visible beside the result.",
+      "paragraphs": [
+        "The entered source states, “The Meridian Observatory opened in 1912. It houses a brass telescope.” The browser runtime learns that exact material. Asked when the observatory opened, it returns the first sentence and exposes the passage used to support it. The displayed source-backed flag describes that relationship; the interface reports entailment separately as not recorded.",
+        "This portable path runs in a dedicated worker. It reuses kernel source identity, language acquisition, exact evidence answering and proof construction. SQLite persists the source, learned profile and task records in the browser's origin-private file system. Reopening restores the result and its recorded events.",
+        "The same React and Relay interface can connect to the native companion through local GraphQL. The native service owns the full cognitive pipeline and workspace capabilities. Shared operation contracts keep the interface consistent while each runtime exposes the operations it actually implements."
+      ]
+    },
+    {
+      "page": 4,
+      "kicker": "Source ownership",
+      "title": "Keep the original bytes",
+      "deck": "A source, a version of that source and a span of evidence have distinct identities. Learning preserves the connection between them.",
+      "image": "case-studies/source/scce/screens/scce-source-inventory-full.jpg",
+      "caption": "The real local inventory records the admitted source version, its byte length and its promoted evidence count.",
+      "extra_table": {
+        "headers": [
+          "Identity",
+          "What it binds"
+        ],
+        "widths": [
+          116,
+          412
+        ],
+        "row_padding": 13,
+        "rows": [
+          [
+            "Source",
+            "Namespace and canonical URI identify the owned material."
+          ],
+          [
+            "Source version",
+            "Source identity and content hash identify the exact bytes."
+          ],
+          [
+            "Evidence span",
+            "Version, byte interval and span hash identify the supporting material."
+          ],
+          [
+            "Language profile",
+            "A learned profile belongs to the source version that produced it."
+          ]
+        ]
+      },
+      "paragraphs": [
+        "An evidence-bearing answer begins before retrieval. Ingestion preserves the bytes that arrived and gives their source a stable identity within a namespace. A content hash then distinguishes this version of the material. Observing a source again and receiving different content are separate events; the version identity keeps those cases distinguishable.",
+        "Evidence points into a particular version through an exact byte interval and a hash of that span. A title or URI alone cannot certify the cited words. The owning bytes can be reopened and checked, allowing later reasoning and language realization to verify that their support still names the material originally admitted.",
+        "The portable path makes this contract small enough to inspect end to end. Learning copies the input bytes, decodes valid UTF-8, builds source and evidence records, and creates a language profile owned by the resulting version. The durable write verifies the record before committing it. A conflicting record cannot replace an existing immutable version under the same identity.",
+        "Readback verifies the bytes, version, evidence and profile together. This establishes a dependable foundation for the larger native system, where multiple source versions, graph relations and learned constructions can coexist. Every derived representation has a route back to the material that gave it meaning.",
+        "In this example, the canonical URI is an owner-chosen local name. The entered text supplies the bytes; the URI does not fetch them. Source naming, network acquisition and admission are separate responsibilities. That distinction lets a private document become usable evidence without turning its identifier into a request to an external service."
+      ]
+    },
+    {
+      "page": 5,
+      "kicker": "Typed graph",
+      "title": "A relation keeps its roles",
+      "deck": "Knowledge enters a typed structure that preserves participants, missing arguments and the evidence behind the relationship.",
+      "plate": "relation-incidence.pdf",
+      "caption": "An omitted port survives in the typed record. Only observed participants enter the reversible incidence projection.",
+      "paragraphs": [
+        "A relation can bind an actor, an object, a time and an unstated participant in one record. SCCE gives that record its own identity. Qualifiers, modality and temporal scope remain attached to the relationship, alongside the evidence that supports it.",
+        "Participants enter through ordered, typed ports. Each port carries a role, a value kind, an evidence set and an observed or omitted state. An omitted participant has a null node identifier; it remains part of the relation's shape during extraction.",
+        "The member list is derived from observed ports in their original order. That makes it useful for retrieval while leaving semantic roles in the canonical port ledger. Validation rejects duplicate port identifiers, observed ports without nodes and member arrays that disagree with the relation.",
+        "Temporal scope also has an explicit state: known, unknown or atemporal. Known scope carries validity bounds; unknown scope carries uncertainty. Missing admitted validity becomes unknown with full uncertainty, preserving the difference between an unlocated event and a relationship declared independent of time.",
+        "Activation introduces one relation node and one incidence edge for each observed participant. The four-port specimen therefore contains four incidence records but only three traversable edges. Role-specific relation policies permit reversible traversal, so activation can reach another participant through the shared event. Ordinary semantic edges remain directed; a learned inverse must exist as an actual graph relation before it can carry activation.",
+        "This projection makes the same stored structure available to local numeric computation and semantic reasoning. A query can activate the event while retaining its qualifiers and explicit participant roles. Source ingestion also supplies these typed hyperedges to construction learning, binding language to the evidence's own graph."
+      ]
+    },
+    {
+      "page": 6,
+      "kicker": "Local computation",
+      "title": "The graph becomes computation",
+      "deck": "Query activation, relation strength and potential fields perform different jobs over one admitted neighborhood, using numeric operations on the CPU.",
+      "plate": "field-computation.pdf",
+      "caption": "Direction governs query activation. A separate symmetric conductance operator computes potential. The matrices show distinct calculations over an illustrative three-node neighborhood.",
+      "paragraphs": [
+        "Once evidence has been admitted, SCCE computes over the selected graph locally. PowerWalk learns context similarity from bounded, typed temporal walks. Positive pointwise mutual information converts repeated node contexts into vectors; query anchors use those vectors to nominate additional activation seeds. These walks use the selected binary graph before hyperedges are lifted for activation; contextless nodes contribute no substitute embedding.",
+        "The field then performs a personalized random walk with restart. Fifteen percent of each update returns to the query's seed distribution; the rest follows the permitted relation directions. Sparse matrix multiplication carries the mass, and dangling nodes return their mass to that same seed distribution. The sparse solve reports its residual and convergence status when it reaches the iteration limit.",
+        "Relation strength measures a different quantity. Compatibility, provenance, temporal fit, modality agreement, recurrence and utility combine through a geometric mean, with contradiction reducing the result. Six factors of one half yield a strength of one half before contradiction is applied. Local quantiles identify visible and stronger relations, from which SCCE builds a symmetric adjacency and Laplacian.",
+        "A separate Green potential calculation solves support and contradiction potentials. By default, it works on at most ninety-six nodes and two hundred fifty-six edges, using a damped Laplacian and twenty-four iterations. Damping stabilizes this potential system independently of the query's restart probability. Its outputs include answerability, uncertainty, energy and the influence associated with supporting evidence.",
+        "These computed values affect requirement refinement and candidate scoring. The field can make temporal structure or contradictory evidence consequential before a surface is selected. Computation stays inside the local runtime: graph operations, learned counts and proof checks determine the response without an LLM inference step."
+      ]
+    },
+    {
+      "page": 7,
+      "kicker": "Bounded memory",
+      "title": "Open only the graph a turn needs",
+      "deck": "The stored corpus, hydrated neighborhood, query frontier and shared cache have separate budgets and different responsibilities.",
+      "plate": "active-memory.pdf",
+      "caption": "Current defaults separate a 16 MiB hydrated allowance from the 256 MiB shared slice cache. Query caps remain independent of cache capacity.",
+      "paragraphs": [
+        "A durable corpus can grow without becoming one request's working set. SCCE selects evidence before opening its associated graph. Source identity, admitted evidence identifiers and request-specific bindings determine the neighborhood, so a topical match alone cannot authorize unrelated material to enter the answer's basis. A quotation route can return the requested source spans with an empty graph.",
+        "Evidence-addressed retrieval begins with sixteen nodes and thirty-two edges. It may widen to thirty-two and sixty-four, then sixty-four and one hundred twenty-eight when requested evidence coverage is missing. A wider result replaces the earlier slice only when coverage improves, within a bounded evidence set.",
+        "The resident path has its own limits: twenty-four seeds, two hops and caps of ninety-six nodes, one hundred ninety-two edges and forty-eight hyperedges. Each frontier node contributes at most four edge branches and four hyperedge branches. Larger cache settings cannot expand this query frontier. Hydration reserves capacity for missing endpoints and discards edges with absent endpoints. Trimming reduces the selected counts until the estimated byte allowance is met.",
+        "After admission, one compiled memory slice serves semantic search and role retrieval. It holds term postings, direct record maps, feature indexes and precomputed vectors. Both passes draw bounded candidate sets from that shared structure, avoiding repeated reconstruction and rescoring of the entire neighborhood. Precomputed vectors are deterministic feature sketches built from the admitted records.",
+        "Cache identity binds the corpus, brain, configuration and request mode. Invalidation advances an epoch and clears resident views; an older in-flight read cannot refill the new epoch. The next unanchored lookup then goes back to durable storage. When resident evidence does not actually answer the named subject, the runtime can escalate to durable retrieval."
+      ]
+    },
+    {
+      "page": 8,
+      "kicker": "Durable ownership",
+      "title": "Support grows without rewriting knowledge",
+      "deck": "Graph structure, evidence membership and authorization remain distinct durable responsibilities, joined by explicit contracts.",
+      "plate": "evidence-ownership.pdf",
+      "caption": "New support appends an association to the existing graph object. A partial membership page carries a continuation; a direct lookup establishes a required membership.",
+      "paragraphs": [
+        "An edge has intrinsic structure: its endpoints, relation, weights and temporal scope. The evidence supporting it can grow independently. SCCE stores new memberships in a normalized association relation, allowing another witness to support an existing object without repeatedly rewriting a growing evidence array. New parent rows keep their evidence array empty; the association table owns the growing support set.",
+        "Graph publication writes the object and its associations in one transaction. Duplicate memberships insert nothing. An evidence-first key serves reverse lookup, while an owner index preserves first-seen association order for paging. Existing record interfaces reconstruct their evidence lists from this durable membership relation. For an unchanged graph object, only newly inserted support advances its timestamp; duplicate membership retries leave it intact.",
+        "Authorization follows the dependencies. Before publication, the adapter locks the referenced evidence and source versions, joins their information labels into the graph owner's label and validates write authority. If a dependency later becomes more restrictive, that restriction propagates to the associated graph objects transactionally. Both paths lock dependencies before parents, using a consistent acquisition order.",
+        "Bounded reads report their own coverage. A membership page includes a row count, decoded byte count and an explicit complete or partial state. A partial result supplies a continuation. When a required witness lies beyond that page, the consumer uses an authorized direct membership lookup. A missing row on a partial page cannot establish that membership is absent.",
+        "The same discipline governs semantic memory readback. A prior claim must still match the current nodes, edge, relation and content fingerprints, with its supporting memberships intact. Only then can it re-enter the proof graph. Persistence retains knowledge while testing its current eligibility for reuse."
+      ]
+    },
+    {
+      "page": 9,
+      "kicker": "Learning language",
+      "title": "A corpus becomes executable structure",
+      "deck": "SCCE learns language structures that the CPU can inspect, compose and verify locally.",
+      "paragraphs": [
+        "The language engine runs locally alongside graph reasoning. Its stored corpus and learned state support offline execution without a GPU or an LLM. Learning produces explicit structures: boundary models, morphology, lexical classes, syntax templates, relation hypotheses, semantic frames and constructions. Corpus-trained Kneser–Ney sequence models help score and continue language, while semantic bindings and surface contracts determine which wording the runtime can actually emit.",
+        "The first representation preserves the source. Unicode surfaces retain byte, UTF-16, code-point and grapheme coordinates, with a reversible partition beneath alternative lexical groupings. A boundary estimator combines signals such as recurrence, context entropy, script transitions and construction reuse. A packed segmentation forest retains competing exact covers. Its probabilities use the complete search graph; omitted probability remains visible when operational limits mark the search as resumable.",
+        "The initial lexical layer uses ICU segmentation. Corpus observations then fit boundary statistics and segmentation populations, with source families kept separate during model selection. The resulting representation carries both its learned parameters and the witness material that permits its reconstruction.",
+        "Graph alignment then connects surface occurrences to relation participants and roles. A construction records their order, the literal material between them, the language profile and the source observations that support the pattern. Roles can repeat or remain unspoken. The representation therefore carries more than a bag of words: it can preserve who occupies each position, which relation connects them and how that structure appeared in the source.",
+        "Observation and reusable generalization have separate promotion decisions. Published constructions retain exact source ownership, and hydration reconstructs their observations and checks their stored identity before reuse. At runtime, current semantic values fill licensed slots. This makes language a set of inspectable operations over stored material. Retrieved passages contribute evidence to that system; they do not become a prompt handed to an LLM for inference."
+      ],
+      "table": {
+        "headers": [
+          "Learned structure",
+          "Retained meaning"
+        ],
+        "widths": [
+          130,
+          398
+        ],
+        "row_padding": 18,
+        "rows": [
+          [
+            "Surface lattice",
+            "Exact occurrences with byte, UTF-16, code-point and grapheme coordinates"
+          ],
+          [
+            "Segmentation forest",
+            "Competing exact covers with bounded continuation and retained probability mass"
+          ],
+          [
+            "Relation alignment",
+            "Participant roles connect surface positions to typed graph structure"
+          ],
+          [
+            "Construction",
+            "Ordered semantic slots, literal material, language profile and supporting observations"
+          ],
+          [
+            "Sequence models",
+            "Corpus-trained Kneser–Ney statistics for local language scoring and continuation"
+          ]
+        ]
+      }
+    },
+    {
+      "page": 10,
+      "kicker": "Request interpretation",
+      "title": "The request defines the obligations",
+      "deck": "A continuous requirement field lets several forms of reasoning cooperate without forcing the request into one exclusive mode.",
+      "plate": "request-obligations.pdf",
+      "caption": "Sixteen requirement dimensions inform seventeen compatible operators. The grouping makes their roles readable; activation combines the full field with current graph, dialogue and construct state.",
+      "paragraphs": [
+        "A factual question, a translation and an invention impose different obligations. SCCE represents those demands in sixteen continuous dimensions, including external truth authority, source dependence, novelty, semantic preservation, executable artifact demand and dialogue dependence. Explicit typed requirements, learned request frames and the current conversation contribute to the field. Each contribution keeps its origin, allowing the runtime to connect a decision to the request span or stored structure that influenced it.",
+        "The field is not a single confidence score. Strong source dependence can coexist with causal reasoning, a strict output form and a short answer. Learned contributions combine with explicit requirements and contextual signals. Duplicate occurrences and closely related patterns from the same source are controlled so that repeated wording does not manufacture independent support. Authority separately names factual, reasoned, creative, translation, program and action responsibilities.",
+        "Seventeen operators can activate together. Evidence activation and graph propagation establish relevant material; relation composition, temporal analysis and causal analysis develop it; semantic proof checks its factual force. Other operators support invention, transformation, translation, program planning, workspace repair, action planning or clarification. Activation is revisited as retrieved graph state and revised requirements become available, so the initial interpretation does not freeze the rest of the turn.",
+        "This field also governs evaluation. Novelty matters when invention is requested, while unsupported external claims become unacceptable under strong truth authority. A request for action needs receipts for completed effects. A request for transformation needs preserved meaning. These obligations enter proposal selection and Mouth, binding the intended task to the chosen content and final expression."
+      ]
+    },
+    {
+      "page": 11,
+      "kicker": "Proposal evaluation",
+      "title": "Every candidate carries its claim basis",
+      "deck": "Alternatives compete on the requested task while retaining the distinction between evidence, inference, invention and completed action.",
+      "plate": "candidate-basis.pdf",
+      "caption": "Pump-route worked example: reversing roles on the same participant pair fails the typed identity obligation. Evidence outside that claim's admitted scope cannot establish or overturn it.",
+      "paragraphs": [
+        "The planner constructs bounded proposals from the activated operators, admitted evidence and graph state. Each proposal carries claims, relations, steps, artifacts and the requirements it satisfies or misses. Each claim has a basis: direct evidence, synthesis, inference, invention, translation or an action result, among others. That distinction determines which support is required and prevents an imagined possibility from acquiring factual authority through fluent phrasing.",
+        "Consider the request, “What API route controls pump alpha?” The source states that pump alpha is controlled by API route POST /api/pumps/alpha/control. The answer target is the relation and its route value. Typed proof checks the participant roles against independent admitted evidence. If the same pump and route appear with controller and controlled roles reversed, their shared names do not rescue the claim. The failed role-identity obligation leaves that typed evidence insufficient to certify it.",
+        "Scope matters equally. A claim cannot independently corroborate itself with its own span. An unadmitted record cannot enter its proof. A disputed relation involving valve gamma and reservoir nine remains outside the pump claim even when both statements occupy one source span. These boundaries keep proof attached to the proposition being considered, rather than treating an entire retrieved passage as interchangeable support.",
+        "The judge then scores candidates against the requirement field and selects a deterministic maximum. Quality dimensions include support, coverage, novelty, coherence and usefulness; penalties account for contradiction and unsupported factual content. Hard failures such as fabricated factual authority or action completion without a receipt cannot be compensated by other strengths. Rejected alternatives remain provisional for a bounded period. Later evidence can revive a hypothesis while its status remains explicitly provisional."
+      ]
+    },
+    {
+      "page": 12,
+      "kicker": "Language realization",
+      "title": "Mouth must account for the words it emits",
+      "deck": "Selecting meaning and selecting its expression are separate decisions, joined by current evidence and a final surface contract.",
+      "plate": "learned-realization.pdf",
+      "caption": "The Aster construction preserves two spaces after the subject, one before the object and the final exclamation mark. Semantic slots use current fact owners; literal structure retains its learned source ownership.",
+      "paragraphs": [
+        "The selected cognitive proposal does not bypass language verification. Mouth receives its meaning, authority, requirements, evidence and semantic slots, then evaluates eligible realization producers. These include source surfaces, learned constructions, graph-derived composition and conversation forms. The chosen producer must account for the surface it actually returns. Ownership from an earlier candidate cannot silently certify different wording produced later.",
+        "The worked construction “Aster  powers pump!” makes that boundary visible. Its stored sequence is a subject slot, two literal spaces, a relation slot, one space, an object slot and an exclamation mark. The learned form preserves the double space instead of normalizing it away. Current semantic bindings supply Aster, powers and pump, while the construction supplies their order and literal structure. Source identity and the language profile remain part of the reusable pattern.",
+        "Matching the subject and object alone is insufficient. The relation must align, requested answer slots must be covered and current evidence must own the bound values. Unbound literal content cannot introduce a negation or an extra clause. Formal proof can strengthen factual force; exact current source ownership can license a source-grounded expression. The final surface contract checks the selected producer's own commitments before the text is admitted for delivery.",
+        "Realization also produces a measurable learning signal. A cycle check compares intended and realized semantic atoms, including quantity, time, polarity and modality. A supported mismatch can create a durable correction tied to the exact construction, language profile and context. Later hydration can change that construction's ranking. The update repairs a specific observed failure while preserving the ownership boundaries that made the original wording inspectable."
+      ]
+    },
+    {
+      "page": 13,
+      "kicker": "Bounded correction",
+      "title": "Separate acquisition from revision",
+      "deck": "Two bounded mechanisms address different defects: missing support can change the evidence state, while revision improves an answer already under evaluation.",
+      "paragraphs": [
+        "A weak answer can have more than one cause. The runtime may lack evidence for a required relation, or it may already hold suitable meaning but express it poorly. SCCE assigns those problems different responsibilities. Acquisition and replanning can change the material available to reasoning. Answer revision works on a selected proposal and its realized artifact, with explicit defects and constraints.",
+        "The acquisition continuation is bounded to one motion within the turn. It runs only when the runtime has not already performed or inherited that motion, and a new turn pass requires newly acquired evidence. A search that adds nothing records that outcome instead of restarting the same reasoning indefinitely. Counterclaim acquisition can derive its target from a semantic proof issue, so the next search investigates the disputed proposition rather than merely repeating the original request. Optional acquisition is an explicit capability. In an offline run, the owned corpus remains the available evidence; the bounded continuation cannot manufacture new support by repeating an unchanged search.",
+        "Revision begins with the current answer as a baseline. A critic turns validation observations into typed defects; a revision plan turns those defects into constraints for Mouth. The revised surface is certified and validated again. The coordinator allows at most two rounds and requires a quality gain of at least 0.025, while preserving citation integrity, nonrepetition and hard-failure constraints. An admissible baseline remains available when a proposed repair does not improve it.",
+        "These mechanisms converge before the answer-ready event. The visible answer therefore reflects the selected revision and any evidence-driven continuation. The winning construction's cycle result can then update durable learning state, while proof, dialogue and episode records retain their separate meanings. All of this executes through local CPU algorithms over explicit state. Bounded search, observable defects and scoped updates provide the control needed to improve a response without delegating cognition to an LLM."
+      ],
+      "table": {
+        "headers": [
+          "Control",
+          "Evidence acquisition",
+          "Answer revision"
+        ],
+        "widths": [
+          96,
+          216,
+          216
+        ],
+        "row_padding": 22,
+        "rows": [
+          [
+            "Changes",
+            "The admitted evidence available to reasoning",
+            "The realized artifact under evaluation"
+          ],
+          [
+            "Trigger",
+            "An unmet evidence need or disputed proposition",
+            "Typed defects found by validation and criticism"
+          ],
+          [
+            "Bound",
+            "One acquisition motion; a new pass requires new evidence",
+            "Two rounds maximum; minimum quality gain 0.025"
+          ],
+          [
+            "Preserves",
+            "Canonical ingestion and current evidence ownership",
+            "Semantic obligations, citation integrity and hard-failure constraints"
+          ]
+        ]
+      }
+    },
+    {
+      "page": 14,
+      "kicker": "WORKSPACE · SOURCE IDENTITY",
+      "title": "A workspace begins with exact bytes",
+      "deck": "An editable workspace is a set of durable source versions. Evidence can be normalized while preserving the exact bytes that a later patch must address.",
+      "plate": "source-coordinates.pdf",
+      "caption": "NFC composition and line-ending normalization change the byte ruler. The evidence span [3,5) identifies é in the derivative; the original remains the edit target.",
+      "paragraphs": [
+        "Workspace ingestion resolves a permitted root, scans files within declared bounds and compares their SHA-256 identities with the durable ledger. New or changed files enter the kernel ingestion path with workspace ownership and relative-path metadata. Unchanged files retain their bindings, avoiding repeated ingestion and contract publication. Missing paths receive explicit state in the ledger.",
+        "Planning reads a complete durable revision. Every recorded source must be a regular file, match its stored content hash and belong to the expected workspace root and revision. Pending, changed, missing or failed records prevent that snapshot from becoming a planning base. The resulting revision binds both program text and the configuration used to interpret it.",
+        "Evidence has a separate coordinate contract. In the fragment above, decomposed Café followed by CRLF occupies eight UTF-8 bytes. NFC composition and LF normalization produce six. Each version has its own hash and byte length. The derivative’s [3,5) span selects é; applying those offsets to the original would select different bytes.",
+        "Ownership resolution walks the derivative’s parent chain back to the original, checking source identity, URI, label, workspace and path at each step. It verifies evidence against the bytes of the version that owns the span, then verifies the original against the workspace ledger. Source-owned contracts are compiled from those original bytes. This preserves an exact connection between what the system cites, what it understands as a source file and what a reviewed patch may change. Cycles and ambiguous ancestry are rejected. The original content-addressed blob is verified once per resolution batch, bounding repeated reads while retaining the exact source lineage."
+      ]
+    },
+    {
+      "page": 15,
+      "kicker": "WORKSPACE · COMPILER PLANNING",
+      "title": "Let the compiler define the candidate",
+      "deck": "A structured diagnostic selects a bounded compiler action. SCCE binds that action to the observed project, exact source revision and explicitly requested paths.",
+      "plate": "compiler-scope.pdf",
+      "caption": "Two implemented regression cases: TS2552 repairs a bound symbol; TS2459 requires permission to include the file that the compiler action actually changes.",
+      "paragraphs": [
+        "The TypeScript lane derives its compiler context from a direct tsc script declared in package.json, the resolved project configuration, snapshot files and the TypeScript standard library. A structured diagnostic code starts candidate derivation. Missing or ambiguous compiler context produces an unresolved result. The runtime checks the durable revision before semantic indexing, after indexing and again before returning a plan. In CodeMouth’s iterative repair path, compiler-owned repair runs before learned construction. An available learned proposer is consulted only when no compiler candidate is available.",
+        "For TS2552, src/index.ts declares count and references the misspelled coutn. The language service supplies the replacement, and the task constraint graph binds the diagnostic to the declared symbol. The selected plan changes coutn to count while preserving an unrelated type import. In this path, opaque request prose does not choose the transformation; the diagnostic and compiler evidence do.",
+        "TS2459 makes scope concrete. src/b.ts imports hidden from src/a.ts, where hidden is not exported. TypeScript’s action adds export in src/a.ts. A request limited to src/b.ts is refused because the affected file is unbound. Requesting both paths admits the complete action. SCCE preserves the compiler’s action as a unit instead of silently dropping an edit that falls outside the requested scope.",
+        "Candidates carry exact text changes, compiler and configuration identity, affected paths and resulting hashes. Selection checks these against source, symbol, dependency and protected-path constraints. The returned plan is a proposal: authorization has not been granted and execution has not begun. Its exact bytes can then enter the separate review, validation and commit path."
+      ]
+    },
+    {
+      "page": 16,
+      "kicker": "WORKSPACE · PATCH EXECUTION",
+      "title": "Approval names the bytes that may change",
+      "deck": "The application boundary binds a workspace, an exact patch and the server’s validation policy. Proposed bytes are checked before target files are touched.",
+      "plate": "patch-transaction.pdf",
+      "caption": "A reviewed transaction separates approval, staged validation and target mutation. Commit is atomic per file; rollback reverses applied mutations and verifies restoration.",
+      "paragraphs": [
+        "With mutation enabled, the server derives the canonical workspace root and resolves the selected policy and execution provider. Approval binds the workspace ID and plan hash to the complete validation configuration: commands, arguments, working directories, environment, bounds and provider identity. Changing that configuration changes the approval input. Each replacement or deletion names its expected base hash; a creation requires absence. Every proposed content body has a verified after hash.",
+        "Validation runs against a bounded private copy with the proposed bytes overlaid. Every configured command must complete successfully before target mutation begins. The default provider uses shell-free trusted host processes with the server’s process authority. The validation evidence records the commands actually executed and their results. Its meaning follows the selected checks: compiler acceptance and executed behavioral tests establish different properties. The map-write negative control still typechecks, while its executed unit and end-to-end checks reject the missing write. A receipt cannot claim a test that never ran.",
+        "Immediately before commit, the transaction rechecks every base, then checks each path again before its own write. Replacements preserve a verified backup, creations use exclusive operations, and deletions move the original into backup. Final hashes and required absences are checked before the receipt is issued. A later failure reverses applied mutations and verifies restored bytes, recording any incomplete rollback.",
+        "The receipt connects staged evidence, ordered mutation hashes and the resulting state. This creates a precise review boundary: the authorized plan, the validated bytes and the committed result share one identity chain. The scope remains explicit: atomic changes to individual files, with verified rollback across the transaction."
+      ]
+    },
+    {
+      "page": 17,
+      "kicker": "INTEGRATION · VS CODE",
+      "title": "Keep review close to the source",
+      "deck": "The extension brings source context, local service readiness and patch review into the editor while preserving the server’s execution boundary.",
+      "image": "case-studies/source/scce/screens/vscode.png",
+      "caption": "The SCCE extension beside workspace source, with its conversation panel and local brain readiness output visible in VS Code.",
+      "paragraphs": [
+        "VS Code connects to a loopback service through a fixed set of supported operations. The bearer token stays in SecretStorage. Coding requests and diagnostic quick fixes obtain a plan. The extension checks it independently before opening the review.",
+        "The client binds the server workspace to the exact local folder, including its physical path. It checks current file hashes and creation absences, then opens a complete virtual before-and-after diff. Confirmation follows the preview. Root and base checks run again before authorization and the exact application retry. Creating a file is also explicit: the client expects absence at the target path and checks it again. A collision invalidates the preview before mutation.",
+        "After application, the extension verifies both the receipt and the files. Persisted task metadata supports recovery; interrupted work is marked as interrupted and mutations are not replayed automatically. The editor therefore carries the same source and execution identities through planning, review and inspection. Progress frames remain observations of work; they do not authorize a write."
+      ]
+    },
+    {
+      "page": 18,
+      "kicker": "Durable work",
+      "title": "A task keeps its identity",
+      "deck": "The task survives its connection. Its operation identity, exact input and ordered events determine what a client may replay or resume.",
+      "image": "case-studies/source/scce/screens/scce-reopened-task.jpg",
+      "image_crop": [
+        300,
+        500,
+        986,
+        230
+      ],
+      "caption": "After a browser reload, the local example retains its source evidence and both durable task events.",
+      "extra_table": {
+        "headers": [
+          "Native request state",
+          "Application behavior"
+        ],
+        "widths": [
+          160,
+          368
+        ],
+        "row_padding": 13,
+        "rows": [
+          [
+            "Same operation, same input",
+            "Return the durable task and replay its recorded frames."
+          ],
+          [
+            "Same operation, changed input",
+            "Reject the conflicting input digest."
+          ],
+          [
+            "Durable approval checkpoint",
+            "Continue with the saved request and matched decision receipt."
+          ],
+          [
+            "Execution interrupted by restart",
+            "Expose interruption for reconciliation; do not replay effects."
+          ]
+        ]
+      },
+      "paragraphs": [
+        "A native turn begins with a reserved operation. Starting it freezes the request and binds a digest of its text, session, authority and workspace context. The application commits its execution intent to the event ledger before invoking the kernel. A repeated request with the same operation and digest retrieves the existing task; a different digest is a conflict.",
+        "Every task frame carries a sequence. Clients can request the events after their last observed sequence, then continue receiving updates. Closing a subscription leaves the task running. Cancellation is an explicit operation, and publishing its receipt still depends on successful persistence. Connection state and execution state therefore have different meanings. The application refuses to publish a pending frame as durable. A persistence failure is surfaced as an application error, preserving the distinction between in-memory progress and committed history.",
+        "Recovery distinguishes an interrupted computation from a completed approval wait. A durable approval checkpoint can be resumed with the original input after the decision is recorded. An abandoned execution intent becomes interrupted and requires reconciliation. This prevents a restart from silently repeating an effect whose outcome is uncertain.",
+        "The workbench saves its exact submission before starting work and binds approval decisions to a proposal fingerprint. It checks the returned plan and capability identities before continuing. That preserves the reviewed action across disconnection, while the server remains responsible for the durable task and its execution boundary."
+      ]
+    },
+    {
+      "page": 19,
+      "kicker": "Learned-state persistence",
+      "title": "Keep and reopen the learned state",
+      "deck": "Durable language artifacts restore the runtime’s learned material. Replay manifests give selected collections of that material a reproducible identity.",
+      "plate": "replay-identity.pdf",
+      "caption": "Reordering designated unordered fields produces byte-identical canonical manifests. Changing the seed changes identity; conflicting records sharing an identity are refused.",
+      "paragraphs": [
+        "PostgreSQL retains acquired language profiles, n-gram models, units and patterns. It also stores calibration observations, including recorded scores, outcomes and correction signals, from which the runtime rebuilds calibrated model sets. Turn preparation hydrates bounded, source-scoped windows of learned material. A durable language-memory revision advances with committed changes and invalidates resident caches when the stored state changes.",
+        "These records form the reopened runtime state. Native brain builds additionally compile a replay manifest of source schema, source-manifest hash, component identities, content counts and configuration, then verify it when activating a brain. The manifest names the selected build material.",
+        "Canonical snapshot replay supplies a separate identity contract through an explicit compiler. Its inputs name the corpus manifest, code commit, normalization contract, configuration and random seed, together with surface lattices, segmentation forests, boundary statistics, semantic candidates and the admitted graph. Designated unordered fields are sorted before serialization; other arrays retain their sequence. In the illustrated invariant, reversing features and evidence IDs preserves the canonical bytes, hash and manifest ID. Changing the seed changes identity. Conflicting records with the same identity are rejected. Verification recomputes the canonical byte hash and checks the decoded graph and snapshot identities. The manifest retains readable material alongside its independently verifiable identity.",
+        "The browser workbench provides a smaller deployment. Its SQLite OPFS store retains exact source bytes, source and evidence metadata, acquired language profiles and task state. Reopening reconstructs those records and verifies source identity against the stored bytes, allowing the portable worker to continue using its locally learned sources."
+      ]
+    },
+    {
+      "page": 20,
+      "kicker": "The engineering result",
+      "title": "Cognition with an inspectable interior",
+      "deck": "Locally owned knowledge, bounded computation, learned language and controlled effects.",
+      "closing_art": true,
+      "paragraphs": [
+        "I designed SCCE as a complete path from owned material to an accountable result. The work joins source identity, graph mathematics, language learning, request interpretation, proposal evaluation, editor integration and controlled execution. Each subsystem exposes the information the next one needs to preserve meaning. The workbench exposes evidence beside an answer, and the editor keeps source review beside the change.",
+        "Offline CPU execution shapes that design. Bounded neighborhoods and sparse operators make the working set explicit. Learned constructions remain tied to their observations. Candidate meanings can be evaluated before expression. The result is cognition implemented as local software, with no GPU or LLM in the cognitive path. Numerical fields, explicit constraints and learned sequence statistics each contribute to a decision that the surrounding contracts can examine.",
+        "The same discipline reaches actions. A compiler proposal retains the source revision that justified it. An approval identifies the bytes and validation policy being reviewed. A receipt records the resulting state. Durable tasks preserve those connections when a window closes or a process restarts. The check history distinguishes a proposal from a completed effect and a compiler result from observed behavior.",
+        "The architectural contribution is a system whose interior remains available to engineering judgment. Knowledge can be inspected, computation can be bounded, wording can be traced to its producer, and effects can be checked against their authorization. The owner retains the material and the machine that performs the work. Both interfaces connect those visible decisions to the underlying runtime."
+      ]
+    }
+  ]
+}

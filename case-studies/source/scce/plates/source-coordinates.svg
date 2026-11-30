@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="460" viewBox="0 0 1064 460" role="img" aria-labelledby="title">
+<title id="title">SCCE: original and derivative source byte coordinates</title>
+<rect x="0" y="0" width="1064" height="460" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#2D3043" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start">ONE SOURCE, TWO BYTE COORDINATE SYSTEMS</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="87" fill="#76548C" font-family="DejaVu Sans" font-size="23" font-weight="600" text-anchor="start">Original source</text>
+<text x="278" y="87" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start">Cafe\u0301\r\n</text>
+<line x1="26" y1="126" x2="26" y2="168" stroke="#76548C" stroke-width="1.1"/>
+<text x="26" y="115" fill="#76548C" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">0</text>
+<text x="58.5" y="154" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">43</text>
+<line x1="91" y1="126" x2="91" y2="168" stroke="#76548C" stroke-width="1.1"/>
+<text x="91" y="115" fill="#76548C" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">1</text>
+<text x="123.5" y="154" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">61</text>
+<line x1="156" y1="126" x2="156" y2="168" stroke="#76548C" stroke-width="1.1"/>
+<text x="156" y="115" fill="#76548C" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">2</text>
+<text x="188.5" y="154" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">66</text>
+<line x1="221" y1="126" x2="221" y2="168" stroke="#76548C" stroke-width="1.1"/>
+<text x="221" y="115" fill="#76548C" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">3</text>
+<text x="253.5" y="154" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">65</text>
+<line x1="286" y1="126" x2="286" y2="168" stroke="#76548C" stroke-width="1.1"/>
+<text x="286" y="115" fill="#76548C" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">4</text>
+<text x="318.5" y="154" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">CC</text>
+<line x1="351" y1="126" x2="351" y2="168" stroke="#76548C" stroke-width="1.1"/>
+<text x="351" y="115" fill="#76548C" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">5</text>
+<text x="383.5" y="154" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">81</text>
+<line x1="416" y1="126" x2="416" y2="168" stroke="#76548C" stroke-width="1.1"/>
+<text x="416" y="115" fill="#76548C" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">6</text>
+<text x="448.5" y="154" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">0D</text>
+<line x1="481" y1="126" x2="481" y2="168" stroke="#76548C" stroke-width="1.1"/>
+<text x="481" y="115" fill="#76548C" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">7</text>
+<text x="513.5" y="154" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">0A</text>
+<line x1="546" y1="126" x2="546" y2="168" stroke="#76548C" stroke-width="1.1"/>
+<text x="546" y="115" fill="#76548C" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">8</text>
+<line x1="26" y1="126" x2="546" y2="126" stroke="#76548C" stroke-width="1.4"/>
+<line x1="26" y1="168" x2="546" y2="168" stroke="#76548C" stroke-width="1.4"/>
+<text x="58.5" y="197" fill="#2D3043" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="middle">C</text>
+<text x="123.5" y="197" fill="#2D3043" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="middle">a</text>
+<text x="188.5" y="197" fill="#2D3043" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="middle">f</text>
+<text x="253.5" y="197" fill="#2D3043" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="middle">e</text>
+<text x="351" y="197" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">U+0301</text>
+<text x="448.5" y="197" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">CR</text>
+<text x="513.5" y="197" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">LF</text>
+<line x1="578" y1="147" x2="578" y2="292" stroke="#76548C" stroke-width="2"/>
+<line x1="578" y1="292" x2="574.0853101929989" y2="283.8959760788259" stroke="#76548C" stroke-width="2"/>
+<line x1="578" y1="292" x2="581.9146898070011" y2="283.8959760788259" stroke="#76548C" stroke-width="2"/>
+<text x="26" y="241" fill="#76548C" font-family="DejaVu Sans" font-size="22" font-weight="400" text-anchor="start">NFC composition + CRLF → LF</text>
+<text x="26" y="279" fill="#357C80" font-family="DejaVu Sans" font-size="23" font-weight="600" text-anchor="start">Evidence derivative</text>
+<text x="325" y="279" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start">Café\n</text>
+<line x1="26" y1="316" x2="26" y2="358" stroke="#357C80" stroke-width="1.1"/>
+<text x="26" y="305" fill="#357C80" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">0</text>
+<text x="58.5" y="344" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">43</text>
+<line x1="91" y1="316" x2="91" y2="358" stroke="#357C80" stroke-width="1.1"/>
+<text x="91" y="305" fill="#357C80" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">1</text>
+<text x="123.5" y="344" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">61</text>
+<line x1="156" y1="316" x2="156" y2="358" stroke="#357C80" stroke-width="1.1"/>
+<text x="156" y="305" fill="#357C80" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">2</text>
+<text x="188.5" y="344" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">66</text>
+<rect x="221" y="316" width="65" height="42" fill="#E9F1EF" stroke="none" stroke-width="1"/>
+<line x1="221" y1="316" x2="221" y2="358" stroke="#357C80" stroke-width="1.1"/>
+<text x="221" y="305" fill="#357C80" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">3</text>
+<text x="253.5" y="344" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">C3</text>
+<rect x="286" y="316" width="65" height="42" fill="#E9F1EF" stroke="none" stroke-width="1"/>
+<line x1="286" y1="316" x2="286" y2="358" stroke="#357C80" stroke-width="1.1"/>
+<text x="286" y="305" fill="#357C80" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">4</text>
+<text x="318.5" y="344" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">A9</text>
+<line x1="351" y1="316" x2="351" y2="358" stroke="#357C80" stroke-width="1.1"/>
+<text x="351" y="305" fill="#357C80" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">5</text>
+<text x="383.5" y="344" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">0A</text>
+<line x1="416" y1="316" x2="416" y2="358" stroke="#357C80" stroke-width="1.1"/>
+<text x="416" y="305" fill="#357C80" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">6</text>
+<line x1="26" y1="316" x2="416" y2="316" stroke="#357C80" stroke-width="1.4"/>
+<line x1="26" y1="358" x2="416" y2="358" stroke="#357C80" stroke-width="1.4"/>
+<line x1="221" y1="364" x2="221" y2="374" stroke="#357C80" stroke-width="1.8"/>
+<line x1="221" y1="374" x2="351" y2="374" stroke="#357C80" stroke-width="1.8"/>
+<line x1="351" y1="364" x2="351" y2="374" stroke="#357C80" stroke-width="1.8"/>
+<text x="26" y="398" fill="#357C80" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">6 UTF-8 bytes</text>
+<text x="221" y="398" fill="#357C80" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start">[3,5) = é</text>
+<line x1="665" y1="76" x2="665" y2="401" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="695" y="91" fill="#2D3043" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start">LINEAGE RECORD</text>
+<text x="695" y="138" fill="#76548C" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start">Original hash + length</text>
+<text x="695" y="168" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">preserve the edit target</text>
+<line x1="695" y1="191" x2="1038" y2="191" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="695" y="226" fill="#357C80" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start">Derivative hash + parent</text>
+<text x="695" y="256" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">identify the transformation</text>
+<line x1="695" y1="279" x2="1038" y2="279" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="695" y="314" fill="#357C80" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start">Evidence span [3,5)</text>
+<text x="695" y="344" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">uses the derivative ruler</text>
+<text x="695" y="390" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Same owner, URI and label</text>
+<line x1="26" y1="416" x2="1038" y2="416" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="447" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Exact UTF-8 fragment. Each version keeps its own hash, byte length and coordinate space.</text>
+</svg>

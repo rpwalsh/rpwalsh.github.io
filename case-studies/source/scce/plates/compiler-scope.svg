@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="460" viewBox="0 0 1064 460" role="img" aria-labelledby="title">
+<title id="title">SCCE: compiler-owned diagnostic fixes and explicit file scope</title>
+<rect x="0" y="0" width="1064" height="460" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#2D3043" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start">COMPILER ACTIONS FOLLOW THE DIAGNOSTIC AND THE EDIT SCOPE</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<line x1="532" y1="78" x2="532" y2="401" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="93" fill="#76548C" font-family="DejaVu Sans" font-size="23" font-weight="600" text-anchor="start">TS2552 · SYMBOL REPAIR</text>
+<text x="26" y="128" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start">src/index.ts</text>
+<text x="26" y="172" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start">  const count = 1;</text>
+<rect x="26" y="190" width="474" height="36" fill="#F4EAF0" stroke="none" stroke-width="1"/>
+<text x="26" y="216" fill="#A44C70" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start">- export const value = coutn;</text>
+<rect x="26" y="235" width="474" height="36" fill="#E9F1EF" stroke="none" stroke-width="1"/>
+<text x="26" y="261" fill="#357C80" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start">+ export const value = count;</text>
+<text x="26" y="304" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Unrelated type import preserved.</text>
+<text x="26" y="350" fill="#76548C" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start">STRUCTURED SELECTOR</text>
+<text x="26" y="382" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start">diagnosticCodes: [2552]</text>
+<text x="566" y="93" fill="#357C80" font-family="DejaVu Sans" font-size="23" font-weight="600" text-anchor="start">TS2459 · CROSS-FILE ACTION</text>
+<text x="566" y="132" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">src/b.ts: import { hidden } from &quot;./a&quot;;</text>
+<text x="566" y="177" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start">src/a.ts: const hidden = 1;</text>
+<rect x="566" y="190" width="472" height="36" fill="#E9F1EF" stroke="none" stroke-width="1"/>
+<text x="566" y="216" fill="#357C80" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start">+ export const hidden = 1;</text>
+<text x="566" y="263" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start">Requested paths</text>
+<text x="842" y="263" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start">Decision</text>
+<line x1="566" y1="276" x2="1038" y2="276" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="566" y="308" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start">src/b.ts</text>
+<text x="842" y="308" fill="#A44C70" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start">Refused</text>
+<line x1="566" y1="321" x2="1038" y2="321" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="566" y="353" fill="#2D3043" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">src/a.ts + src/b.ts</text>
+<text x="842" y="353" fill="#357C80" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start">Plan selected</text>
+<text x="566" y="391" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">The changed file must be requested.</text>
+<line x1="26" y1="416" x2="1038" y2="416" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="447" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">The selected plan carries exact edits and hashes. Approval and execution are still separate.</text>
+</svg>

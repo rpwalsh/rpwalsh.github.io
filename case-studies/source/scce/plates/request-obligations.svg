@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="460" viewBox="0 0 1064 460" role="img" aria-labelledby="title desc">
+<title id="title">SCCE: requirements and compatible cognitive operators</title>
+<desc id="desc">Sixteen continuous requirement dimensions and seventeen compatible cognitive operators, grouped by responsibility. Activation uses the complete field and current state; this is not a numeric request trace.</desc>
+<rect x="0" y="0" width="1064" height="460" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#2D3043" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" xml:space="preserve">A REQUEST BECOMES EXPLICIT OBLIGATIONS</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="81" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" xml:space="preserve">ROLE</text>
+<text x="186" y="81" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" xml:space="preserve">REQUIREMENTS / 16 dimensions</text>
+<text x="632" y="81" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" xml:space="preserve">OPERATORS / 17 compatible roles</text>
+<line x1="26" y1="93" x2="1038" y2="93" stroke="#D9DCE3" stroke-width="1.4"/>
+<line x1="26" y1="219" x2="1038" y2="219" stroke="#D9DCE3" stroke-width="1.4"/>
+<line x1="26" y1="301" x2="1038" y2="301" stroke="#D9DCE3" stroke-width="1.4"/>
+<line x1="26" y1="361" x2="1038" y2="361" stroke="#D9DCE3" stroke-width="1.4"/>
+<line x1="26" y1="425" x2="1038" y2="425" stroke="#D9DCE3" stroke-width="1.4"/>
+<line x1="168" y1="93" x2="168" y2="425" stroke="#D9DCE3" stroke-width="1.4"/>
+<line x1="614" y1="93" x2="614" y2="425" stroke="#D9DCE3" stroke-width="1.4"/>
+<rect x="26" y="106" width="5" height="99" fill="#357C80" stroke="none" stroke-width="1"/>
+<text x="38" y="126" fill="#357C80" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" xml:space="preserve">Knowledge</text>
+<text x="38" y="150" fill="#357C80" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">&amp; reasoning</text>
+<text x="186" y="117" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Truth authority · Source dependence</text>
+<text x="186" y="140" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Novelty demand · Inferential depth</text>
+<text x="186" y="163" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Temporal reasoning · Causal reasoning</text>
+<text x="186" y="186" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Counterfactual demand</text>
+<text x="632" y="117" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Evidence activation · Graph propagation</text>
+<text x="632" y="140" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Source synthesis · Relation composition</text>
+<text x="632" y="163" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Semantic proof · Temporal analysis</text>
+<text x="632" y="186" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Causal analysis · Counterfactuals</text>
+<text x="632" y="209" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Analogy · Invention</text>
+<rect x="26" y="231" width="5" height="57" fill="#76548C" stroke="none" stroke-width="1"/>
+<text x="38" y="253" fill="#76548C" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" xml:space="preserve">Expression</text>
+<text x="186" y="242" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Semantic preservation</text>
+<text x="186" y="265" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Surface transformation · Format strength</text>
+<text x="186" y="288" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Audience adaptation · Brevity / detail</text>
+<text x="632" y="242" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Transformation · Translation</text>
+<rect x="26" y="313" width="5" height="35" fill="#A44C70" stroke="none" stroke-width="1"/>
+<text x="38" y="336" fill="#A44C70" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" xml:space="preserve">Execution</text>
+<text x="186" y="327" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Executable artifact demand</text>
+<text x="186" y="350" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Action commitment</text>
+<text x="632" y="327" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Program planning · Workspace repair</text>
+<text x="632" y="350" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Action planning</text>
+<rect x="26" y="374" width="5" height="35" fill="#2D3043" stroke="none" stroke-width="1"/>
+<text x="38" y="397" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" xml:space="preserve">Interaction</text>
+<text x="186" y="388" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Dialogue dependence</text>
+<text x="186" y="411" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Uncertainty tolerance</text>
+<text x="632" y="388" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Dialogue continuation · Clarification</text>
+<text x="26" y="450" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Grouped for reading; activation uses the full field and current state.</text>
+</svg>

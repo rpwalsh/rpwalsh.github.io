@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img">
+<title>Append support, preserve the graph object</title>
+<desc>A graph edge holds compact intrinsic fields while a normalized association ledger holds its supporting evidence. A bounded page explicitly reports partial coverage; a direct authorized membership lookup establishes the missing membership.</desc>
+<rect width="1064" height="450" fill="#FCFBF8"/>
+<text x="34" y="38" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#2D3043" opacity="1">Append support, preserve the graph object</text>
+<line x1="34" y1="56" x2="1030" y2="56" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="34" y="93" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#76548C" opacity="1">INTRINSIC EDGE</text>
+<text x="553" y="93" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#357C80" opacity="1">EVIDENCE ASSOCIATIONS</text>
+<line x1="518" y1="77" x2="518" y2="302" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="34" y="143" font-family="DejaVu Sans Mono" font-size="24" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">E   A → B   relation.r</text>
+<text x="34" y="185" font-family="DejaVu Sans" font-size="23" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">alpha 0.8 · weight 0.7</text>
+<text x="34" y="229" font-family="DejaVu Sans Mono" font-size="25" font-weight="500" text-anchor="start" fill="#76548C" opacity="1">evidence_ids = []</text>
+<text x="34" y="270" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">Evidence and source labels</text>
+<text x="34" y="300" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">join into the graph owner.</text>
+<text x="553" y="130" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#2D3043" opacity="1">ORDER</text>
+<text x="654" y="130" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#2D3043" opacity="1">KIND</text>
+<text x="755" y="130" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#2D3043" opacity="1">OWNER</text>
+<text x="869" y="130" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#2D3043" opacity="1">EVIDENCE</text>
+<text x="553" y="173" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">1</text>
+<text x="654" y="173" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">edge</text>
+<text x="755" y="173" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">E</text>
+<text x="869" y="173" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">evidence.1</text>
+<line x1="553" y1="186" x2="1030" y2="186" stroke="#D9DCE3" stroke-width="1"/>
+<text x="553" y="215" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">2</text>
+<text x="654" y="215" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">edge</text>
+<text x="755" y="215" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">E</text>
+<text x="869" y="215" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">evidence.2</text>
+<line x1="553" y1="228" x2="1030" y2="228" stroke="#D9DCE3" stroke-width="1"/>
+<rect x="541" y="230" width="489" height="37" rx="3" fill="#357C80" opacity="0.12"/>
+<text x="553" y="257" font-family="DejaVu Sans Mono" font-size="21" font-weight="500" text-anchor="start" fill="#357C80" opacity="1">3</text>
+<text x="654" y="257" font-family="DejaVu Sans Mono" font-size="21" font-weight="500" text-anchor="start" fill="#357C80" opacity="1">edge</text>
+<text x="755" y="257" font-family="DejaVu Sans Mono" font-size="21" font-weight="500" text-anchor="start" fill="#357C80" opacity="1">E</text>
+<text x="869" y="257" font-family="DejaVu Sans Mono" font-size="21" font-weight="500" text-anchor="start" fill="#357C80" opacity="1">evidence.3</text>
+<text x="553" y="299" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">A duplicate inserts no new membership.</text>
+<line x1="34" y1="321" x2="1030" y2="321" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="34" y="357" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">Page: [evidence.1, evidence.2]</text>
+<text x="34" y="391" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#A44C70" opacity="1">coverage: partial · cursor: 2</text>
+<line x1="518" y1="340" x2="518" y2="402" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="553" y="357" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">Lookup: (E, evidence.3)</text>
+<text x="553" y="391" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#357C80" opacity="1">present: true · coverage: complete</text>
+<text x="34" y="437" font-family="DejaVu Sans" font-size="22" font-weight="400" text-anchor="start" fill="#2D3043" opacity="1">Direct lookup establishes the required membership.</text>
+</svg>

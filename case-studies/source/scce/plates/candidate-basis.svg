@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="460" viewBox="0 0 1064 460" role="img" aria-labelledby="title desc">
+<title id="title">SCCE: claim basis and typed proof scope for a pump route</title>
+<desc id="desc">The request asks what API route controls pump alpha. The proposed source-bound relation uses role controlled for the pump and role controller for the route. Independent reversed roles fail the role identity obligation and leave typed evidence insufficient. Its own span, unadmitted evidence, and other participant pairs do not independently prove this claim.</desc>
+<rect x="0" y="0" width="1064" height="460" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#2D3043" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" xml:space="preserve">A PROPOSED CLAIM HAS A PRECISE EVIDENCE SCOPE</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="87" fill="#76548C" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" xml:space="preserve">Request</text>
+<text x="125" y="87" fill="#2D3043" font-family="DejaVu Sans" font-size="22" font-weight="400" text-anchor="start" xml:space="preserve">What API route controls pump alpha?</text>
+<text x="26" y="122" fill="#357C80" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" xml:space="preserve">Claim</text>
+<text x="105" y="122" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Pump alpha is controlled by API route POST /api/pumps/alpha/control.</text>
+<text x="26" y="167" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" xml:space="preserve">Source relationship</text>
+<text x="336" y="167" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" xml:space="preserve">Role or participant binding</text>
+<text x="718" y="167" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" xml:space="preserve">Typed proof decision</text>
+<line x1="26" y1="182" x2="1038" y2="182" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="214" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Answer span only</text>
+<text x="336" y="214" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">controlled → controller</text>
+<text x="718" y="214" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">No independent record</text>
+<line x1="26" y1="230" x2="1038" y2="230" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="261" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Unadmitted source</text>
+<text x="336" y="261" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">controlled → controller</text>
+<text x="718" y="261" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Outside admitted set</text>
+<line x1="26" y1="277" x2="1038" y2="277" stroke="#D9DCE3" stroke-width="1.4"/>
+<rect x="26" y="277" width="1012" height="47" fill="#F4EAF0" stroke="none" stroke-width="1"/>
+<text x="26" y="308" fill="#A44C70" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" xml:space="preserve">Independent, same pair</text>
+<text x="336" y="308" fill="#A44C70" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">controller → controlled</text>
+<text x="718" y="308" fill="#A44C70" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Insufficient: role mismatch</text>
+<line x1="26" y1="324" x2="1038" y2="324" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="355" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Other pair, same span</text>
+<text x="336" y="355" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">valve gamma / reservoir nine</text>
+<text x="718" y="355" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Outside this claim</text>
+<line x1="26" y1="371" x2="1038" y2="371" stroke="#D9DCE3" stroke-width="1.4"/>
+<line x1="317" y1="182" x2="317" y2="371" stroke="#D9DCE3" stroke-width="1.4"/>
+<line x1="700" y1="182" x2="700" y2="371" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="410" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Claim bases distinguish evidence, inference, invention and action results.</text>
+<text x="26" y="439" fill="#2D3043" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Typed proof evaluates only independent admitted records that bear on this claim.</text>
+</svg>
