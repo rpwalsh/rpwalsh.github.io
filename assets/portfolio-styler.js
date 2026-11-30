@@ -22,12 +22,12 @@ export const portfolioStyles = {
   "aboutPortrait": {
     "display": "block",
     "float": "left",
-    "width": "clamp(7rem, 13vw, 9.375rem)",
+    "width": "clamp(8rem, 16vw, 12rem)",
     "height": "auto",
-    "margin": "0.35rem 1.4rem 0.65rem 0",
+    "margin": "0.35rem 1.4rem 0.35rem 0",
     "borderRadius": "0.3rem",
     "@media (max-width: 520px)": {
-      "width": "6rem",
+      "width": "7rem",
       "marginRight": "1rem",
       "marginBottom": "0.4rem"
     }
