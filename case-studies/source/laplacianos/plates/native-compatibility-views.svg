@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img" aria-labelledby="title">
+<title id="title">LaplacianOS: POSIX path views resolve into native kernel state</title>
+<rect x="0" y="0" width="1064" height="450" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">COMPATIBILITY VIEWS RESOLVE INTO NATIVE STATE</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="88" fill="#426B71" font-family="DejaVu Sans" font-size="23" font-weight="700" text-anchor="start">Familiar access path</text>
+<text x="568" y="88" fill="#A98C57" font-family="DejaVu Sans" font-size="23" font-weight="700" text-anchor="start">Native destination</text>
+<text x="26" y="130" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">/fs/proc/self/manifest</text>
+<text x="535" y="130" fill="#426B71" font-family="DejaVu Sans" font-size="24" font-weight="400" text-anchor="middle">→</text>
+<text x="568" y="130" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">/graph/bootstrap/manifest</text>
+<text x="568" y="161" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Service declarations and dependency edges</text>
+<line x1="26" y1="179" x2="1038" y2="179" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="220" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">/fs/graph/nodes/1</text>
+<text x="535" y="220" fill="#426B71" font-family="DejaVu Sans" font-size="24" font-weight="400" text-anchor="middle">→</text>
+<text x="568" y="220" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">/graph/nodes/1</text>
+<text x="568" y="251" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Node kind, flags and creation generation</text>
+<line x1="26" y1="269" x2="1038" y2="269" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="310" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">/fs/var/lib/laplacianos/bootstrap.status</text>
+<text x="535" y="310" fill="#426B71" font-family="DejaVu Sans" font-size="24" font-weight="400" text-anchor="middle">→</text>
+<text x="568" y="310" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">/persist/bootstrap.status</text>
+<text x="568" y="341" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Small bootstrap metadata record</text>
+<line x1="26" y1="359" x2="1038" y2="359" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="397" fill="#426B71" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">The adapter changes the path. The native facility owns the state.</text>
+<text x="26" y="431" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">LaplacianOS ABI: VFS_OPEN 0x104; REGISTRY_LOOKUP 0x308.</text>
+</svg>

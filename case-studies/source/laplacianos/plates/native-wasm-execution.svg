@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img" aria-labelledby="title desc">
+<title id="title">Native Wasm instruction-body execution and bounded state</title>
+<desc id="desc">The unchanged Rust interpreter executes six instructions. Destination zero, constants six and seven, multiplication, store and end produce little-endian integer42 in supplied linear memory. Interpreter storage has512 operands,64 locals and64 control labels. A separate call of import index zero without CAP_STDOUT yields CapabilityDenied. No module-launch or complete WASI implementation is implied.</desc>
+<rect x="0" y="0" width="1064" height="450" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start" xml:space="preserve">NATIVE BYTECODE, EXPLICIT EXECUTION STATE</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#d9dce0" stroke-width="1.5"/>
+<text x="26" y="84" fill="#426b71" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">CODE-BODY EXAMPLE</text>
+<text x="688" y="84" fill="#a98c57" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">LINEAR MEMORY</text>
+<line x1="654" y1="73" x2="654" y2="430" stroke="#d9dce0" stroke-width="1.5"/>
+<text x="40" y="119" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Instruction</text>
+<text x="257" y="119" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Bytes</text>
+<text x="430" y="119" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Operand stack</text>
+<line x1="26" y1="132" x2="630" y2="132" stroke="#d9dce0" stroke-width="1.5"/>
+<text x="40" y="160" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">i32.const 0</text>
+<text x="257" y="160" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">41 00</text>
+<text x="430" y="160" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">[0]</text>
+<text x="40" y="192" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">i32.const 6</text>
+<text x="257" y="192" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">41 06</text>
+<text x="430" y="192" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">[0, 6]</text>
+<text x="40" y="224" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">i32.const 7</text>
+<text x="257" y="224" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">41 07</text>
+<text x="430" y="224" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">[0, 6, 7]</text>
+<rect x="26" y="233" width="604" height="30" fill="#e8efed" stroke="none" stroke-width="1"/>
+<text x="40" y="256" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">i32.mul</text>
+<text x="257" y="256" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">6c</text>
+<text x="430" y="256" fill="#426b71" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">[0, 42]</text>
+<rect x="26" y="265" width="604" height="30" fill="#e8efed" stroke="none" stroke-width="1"/>
+<text x="40" y="288" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">i32.store</text>
+<text x="257" y="288" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">36 02 00</text>
+<text x="430" y="288" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">[]</text>
+<text x="40" y="320" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">end</text>
+<text x="257" y="320" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">0b</text>
+<text x="430" y="320" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">return</text>
+<line x1="26" y1="338" x2="630" y2="338" stroke="#d9dce0" stroke-width="1.5"/>
+<text x="688" y="119" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Byte offset</text>
+<text x="723" y="150" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">0</text>
+<rect x="688" y="164" width="70" height="58" fill="#e8efed" stroke="#426b71" stroke-width="1.2"/>
+<text x="723" y="202" fill="#426b71" font-family="DejaVu Sans Mono" font-size="28" font-weight="400" text-anchor="middle" xml:space="preserve">2a</text>
+<text x="803" y="150" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="768" y="164" width="70" height="58" fill="#e8efed" stroke="#426b71" stroke-width="1.2"/>
+<text x="803" y="202" fill="#426b71" font-family="DejaVu Sans Mono" font-size="28" font-weight="400" text-anchor="middle" xml:space="preserve">00</text>
+<text x="883" y="150" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="848" y="164" width="70" height="58" fill="#e8efed" stroke="#426b71" stroke-width="1.2"/>
+<text x="883" y="202" fill="#426b71" font-family="DejaVu Sans Mono" font-size="28" font-weight="400" text-anchor="middle" xml:space="preserve">00</text>
+<text x="963" y="150" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">3</text>
+<rect x="928" y="164" width="70" height="58" fill="#e8efed" stroke="#426b71" stroke-width="1.2"/>
+<text x="963" y="202" fill="#426b71" font-family="DejaVu Sans Mono" font-size="28" font-weight="400" text-anchor="middle" xml:space="preserve">00</text>
+<text x="688" y="255" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="400" text-anchor="start" xml:space="preserve">Little-endian i32: 42</text>
+<text x="688" y="289" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Supplied memory: 16 bytes</text>
+<text x="688" y="321" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Other bytes remain zero</text>
+<rect x="26" y="363" width="604" height="67" fill="#e8efed" stroke="none" stroke-width="1"/>
+<text x="40" y="391" fill="#426b71" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">512 operand slots · 64 local slots</text>
+<text x="40" y="420" fill="#426b71" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">64 control labels · fixed interpreter storage</text>
+<text x="688" y="363" fill="#b87585" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">IMPORT POLICY GATE</text>
+<text x="688" y="395" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">call 0 · CAP_STDOUT absent</text>
+<text x="688" y="427" fill="#b87585" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start" xml:space="preserve">CapabilityDenied</text>
+</svg>

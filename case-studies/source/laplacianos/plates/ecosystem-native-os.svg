@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="340" viewBox="0 0 1064 340" role="img" aria-labelledby="title">
+<title id="title">LaplacianOS: an independent operating-system ecosystem</title>
+<rect x="0" y="0" width="1064" height="340" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">FREESTANDING RUST ACROSS TWO CPU ARCHITECTURES</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<rect x="26" y="69" width="1012" height="208" fill="#FCFBF8" stroke="#263944" stroke-width="2"/>
+<rect x="28" y="71" width="1010" height="82" fill="#E7EEEC" stroke="none" stroke-width="1"/>
+<text x="46" y="101" fill="#426B71" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">NATIVE APPLICATIONS</text>
+<text x="46" y="134" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Rust programs and SDKs</text>
+<line x1="365" y1="80" x2="365" y2="145" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="390" y="101" fill="#426B71" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">PROTECTED SERVICES</text>
+<text x="390" y="134" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Private ELF address spaces</text>
+<line x1="710" y1="80" x2="710" y2="145" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="734" y="101" fill="#A98C57" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">RUST SDKS</text>
+<text x="734" y="134" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">UI, graphics and native calls</text>
+<line x1="28" y1="154" x2="1036" y2="154" stroke="#263944" stroke-width="2"/>
+<text x="532" y="185" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="middle">LaplacianOS system-call ABI and capability checks</text>
+<rect x="28" y="202" width="1010" height="73" fill="#F1EBDD" stroke="none" stroke-width="1"/>
+<text x="46" y="232" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Freestanding Rust kernel</text>
+<text x="46" y="261" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Memory, tasks and devices</text>
+<line x1="395" y1="211" x2="395" y2="268" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="418" y="232" fill="#426B71" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Layer-zero system state</text>
+<text x="418" y="261" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Typed graph and predictive twin</text>
+<line x1="754" y1="211" x2="754" y2="268" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="778" y="232" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">OS interfaces</text>
+<text x="778" y="261" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">ELF, Wasm, POSIX</text>
+<line x1="275" y1="299" x2="275" y2="279" stroke="#426B71" stroke-width="2"/>
+<line x1="275" y1="279" x2="269" y2="287" stroke="#426B71" stroke-width="2"/>
+<line x1="275" y1="279" x2="281" y2="287" stroke="#426B71" stroke-width="2"/>
+<line x1="789" y1="299" x2="789" y2="279" stroke="#426B71" stroke-width="2"/>
+<line x1="789" y1="279" x2="783" y2="287" stroke="#426B71" stroke-width="2"/>
+<line x1="789" y1="279" x2="795" y2="287" stroke="#426B71" stroke-width="2"/>
+<text x="275" y="329" fill="#426B71" font-family="DejaVu Sans" font-size="23" font-weight="700" text-anchor="middle">x86-64 CPU · UEFI entry</text>
+<text x="789" y="329" fill="#A98C57" font-family="DejaVu Sans" font-size="23" font-weight="700" text-anchor="middle">AArch64 CPU · Image entry</text>
+</svg>

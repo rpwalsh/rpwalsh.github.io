@@ -223,10 +223,10 @@ def compose():
     data=json.loads((SOURCE/'manuscript.json').read_text())
     overlays.clear()
     c=canvas.Canvas(str(TMP/'typeset.pdf'),pagesize=(W,H),pageCompression=1,invariant=1)
-    pdf_title='LaplacianOS - Prediction as an operating-system primitive'
+    pdf_title='LaplacianOS - An independent Rust operating system'
     c.setTitle(pdf_title)
     c.setAuthor('Sarah Mackenzie Walsh')
-    c.setSubject('Predictive state, bounded kernel computation, protected services and native graphics across two architectures')
+    c.setSubject('An independent non-POSIX operating-system ecosystem with POSIX compatibility, two processor architectures and a predictive digital system twin at layer zero')
     c.setCreator('LaplacianOS')
     report=[]
     for i,page in enumerate(data['pages']):

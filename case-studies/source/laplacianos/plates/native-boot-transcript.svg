@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img" aria-labelledby="title">
+<title id="title">LaplacianOS: genuine selected x86-64 and AArch64 boot transcript</title>
+<rect x="0" y="0" width="1064" height="450" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">NATIVE BOOT ACROSS TWO PROCESSOR ARCHITECTURES</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="88" fill="#426B71" font-family="DejaVu Sans" font-size="24" font-weight="700" text-anchor="start">x86-64</text>
+<text x="562" y="88" fill="#A98C57" font-family="DejaVu Sans" font-size="24" font-weight="700" text-anchor="start">AArch64</text>
+<text x="26" y="120" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">[boot] GDT loaded</text>
+<text x="26" y="148" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">[page_table] W^X remap complete</text>
+<text x="562" y="120" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">[boot] exception vectors online</text>
+<text x="562" y="148" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">[page_table] AArch64 MMU enabled</text>
+<line x1="532" y1="76" x2="532" y2="153" stroke="#D9DCE3" stroke-width="1.4"/>
+<line x1="26" y1="170" x2="1038" y2="170" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="199" fill="#426B71" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">COMMON SUBSTRATE BEFORE FIRST DISPATCH</text>
+<text x="26" y="226" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">[pkgfs] catalog validated entries=25</text>
+<text x="26" y="254" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">[vfs] mounting graphfs at /graph</text>
+<text x="26" y="282" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">[graph] spectral snapshot ring initialized</text>
+<line x1="26" y1="301" x2="1038" y2="301" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="329" fill="#A98C57" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">PROTECTED SERVICE STARTUP AFTER DISPATCH</text>
+<text x="26" y="358" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">[servicemgr] critical launch phase</text>
+<text x="26" y="386" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">[graphd] durable analytical graph service online</text>
+<text x="26" y="414" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">[init] handing off to desktop compositor</text>
+<text x="26" y="443" fill="#426B71" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">The first scheduled task starts with graph state already available.</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img">
+<title>The twin belongs at the operating substrate</title><desc>Protected services and applications share a native syscall boundary above the LaplacianOS kernel. Task creation, IPC, frame allocation, display writes and timer interrupts supply exact identities and bounded observations. The architectural layer is common to x86_64 and AArch64.</desc>
+<rect width="1064" height="450" fill="#fcfbf8"/>
+<text x="34" y="38" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944" opacity="1">Observation starts at the operating mechanism</text>
+<text x="532" y="76" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#426b71" opacity="1">PROTECTED WORKLOADS · INDEPENDENT ADDRESS SPACES</text>
+<text x="532" y="111" font-family="DejaVu Sans" font-size="22" font-weight="400" text-anchor="middle" fill="#263944" opacity="1">init · servicemgr · graphd · compositor · native applications</text>
+<line x1="34" y1="139" x2="357" y2="139" stroke="#263944" stroke-width="1.8"/>
+<text x="532" y="146" font-family="DejaVu Sans" font-size="20" font-weight="500" text-anchor="middle" fill="#263944" opacity="1">native syscall boundary</text>
+<line x1="707" y1="139" x2="1030" y2="139" stroke="#263944" stroke-width="1.8"/>
+<rect x="20" y="163" width="1024" height="238" rx="0" fill="#426b71" opacity="0.06"/>
+<text x="34" y="191" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#426b71" opacity="1">LAYER ZERO · LAPLACIANOS KERNEL</text>
+<text x="1030" y="191" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944" opacity="1">graph and twin before first dispatch</text>
+<text x="130" y="232" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#263944" opacity="1">Task creation</text>
+<text x="130" y="265" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944" opacity="1">graph identity</text>
+<text x="130" y="294" font-family="DejaVu Sans" font-size="20" font-weight="500" text-anchor="middle" fill="#426b71" opacity="1">creator · kind</text>
+<text x="330" y="232" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#263944" opacity="1">IPC send</text>
+<text x="330" y="265" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944" opacity="1">channel rights</text>
+<text x="330" y="294" font-family="DejaVu Sans" font-size="20" font-weight="500" text-anchor="middle" fill="#426b71" opacity="1">enqueue · wake</text>
+<text x="530" y="232" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#263944" opacity="1">Frame change</text>
+<text x="530" y="265" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944" opacity="1">used / total</text>
+<text x="530" y="294" font-family="DejaVu Sans" font-size="20" font-weight="500" text-anchor="middle" fill="#426b71" opacity="1">after pool lock</text>
+<text x="730" y="232" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#263944" opacity="1">Display write</text>
+<text x="730" y="265" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944" opacity="1">pixels · bytes</text>
+<text x="730" y="294" font-family="DejaVu Sans" font-size="20" font-weight="500" text-anchor="middle" fill="#426b71" opacity="1">write interval</text>
+<text x="930" y="232" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#263944" opacity="1">Timer IRQ</text>
+<text x="930" y="265" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944" opacity="1">1 kHz clock</text>
+<text x="930" y="294" font-family="DejaVu Sans" font-size="20" font-weight="500" text-anchor="middle" fill="#426b71" opacity="1">100-tick drain</text>
+<line x1="230" y1="213" x2="230" y2="301" stroke="#d8dfdf" stroke-width="1.4"/>
+<line x1="430" y1="213" x2="430" y2="301" stroke="#d8dfdf" stroke-width="1.4"/>
+<line x1="630" y1="213" x2="630" y2="301" stroke="#d8dfdf" stroke-width="1.4"/>
+<line x1="830" y1="213" x2="830" y2="301" stroke="#d8dfdf" stroke-width="1.4"/>
+<line x1="34" y1="314" x2="1030" y2="314" stroke="#d8dfdf" stroke-width="1.4"/>
+<text x="34" y="344" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#263944" opacity="1">Typed object graph</text>
+<text x="34" y="376" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">identity · relations</text>
+<text x="374" y="344" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#263944" opacity="1">Bounded twin state</text>
+<text x="374" y="376" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">32 sensors · 8 horizons</text>
+<text x="740" y="344" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#263944" opacity="1">Kernel orchestrator</text>
+<text x="740" y="376" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">poll interval: 1–16 ticks</text>
+<line x1="34" y1="414" x2="1030" y2="414" stroke="#d8dfdf" stroke-width="1.4"/>
+<text x="34" y="441" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">x86_64 PIT or AArch64 generic timer · common graph, twin and policy code</text>
+</svg>

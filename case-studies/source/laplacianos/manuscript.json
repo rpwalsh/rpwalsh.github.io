@@ -1,115 +1,78 @@
 {
-  "title": "LaplacianOS",
+  "title": "LaplacianOS — An independent Rust operating system",
   "pages": [
     {
       "page": 1,
-      "kicker": "System architecture",
-      "title": "LaplacianOS\nPrediction as an OS primitive",
-      "deck": "A native Rust operating system with bounded predictive state, protected services and a complete graphics path across x86-64 and AArch64.",
-      "body_first": true,
-      "table": {
-        "headers": [
-          "Inside the system",
-          "Architectural responsibility"
-        ],
-        "widths": [
-          130,
-          398
-        ],
-        "row_padding": 17,
-        "rows": [
-          [
-            "Execution · 2–8",
-            "Typed boot handoff, private memory, channel rights, task lifetime and bounded network storage"
-          ],
-          [
-            "Prediction · 9–14",
-            "Kernel records, sensor history, timestamped forecasts, control policy and persistent graph analysis"
-          ],
-          [
-            "Presentation · 15–19",
-            "Owned surfaces, software rasterization, interpreted shaders and native application contracts"
-          ]
-        ]
-      },
+      "kicker": "Independent operating-system architecture",
+      "title": "LaplacianOS\nAn independent Rust OS",
+      "deck": "A new operating-system ecosystem for x86-64 and AArch64, with a non-POSIX core, a POSIX compatibility layer and a predictive digital system twin at layer zero.",
+      "plate": "ecosystem-native-os.pdf",
+      "caption": "Both processor targets enter LaplacianOS’s own kernel. Native services, applications and SDKs use its system-call ABI and resource contracts.",
       "paragraphs": [
-        "I built LaplacianOS to make predictive state part of an operating system’s own architecture. The system retains observations, computes bounded estimates and exposes those estimates to control policy while continuing to own memory, tasks, messaging and devices. Its implementation reaches from firmware entry to protected services and native pixel production. The x86-64 and AArch64 builds both boot into the common service fabric and protected compositor.",
-        "The central design decision is to give each kind of work an explicit owner. The kernel keeps typed records for its objects and relationships. A bounded telemetry twin retains sensor histories and forecasts. A separate protected graph service maintains analytical knowledge, mutation history and snapshots. Their capacities, clocks and update rules are different because their operational responsibilities are different.",
-        "Prediction has a concrete numerical shape. Sensor samples use fixed-point values with explicit domains and timer coordinates. Recent smoothed observations define a regression window; eight future coordinates receive estimates and residual-scaled intervals. A support score combines retained sample count with recent prediction error. The observations remain available with the estimates.",
-        "Control has its own boundary. A kernel orchestrator combines network progress, service state and a thermal-pressure model to select a bounded receive-poll cadence. The ordinary task scheduler retains its dispatch policy. Longer analytical jobs run in protected services, where graph queries, mutation acknowledgments and persisted state can be handled without turning interrupt handling into an open-ended graph computation.",
-        "The rest of the operating system gives that design somewhere to execute. A versioned boot record spans both machine architectures. Private page tables, explicit channel rights and deferred task reclamation carry ownership into runtime behavior. Shared surfaces and a native software graphics stack connect protected applications to display transport. This case study follows those implemented contracts, from the first resource handoff to the pixels a service presents."
+        "I built LaplacianOS as an independent, non-POSIX operating system with a POSIX compatibility layer. It is a new Rust system for x86-64 and AArch64, with its own kernel, boot paths, memory, scheduler, drivers, system-call ABI and protected applications. It is not Linux, Windows or macOS, and it does not run on any of them. The design replaces the POSIX-centered system model with native identities, typed relationships and delegated authority; compatibility paths translate into that native model.",
+        "The architectural starting point is the operating system’s model of the machine. Tasks, services, channels and devices participate in typed relationships. A predictive digital system twin lives with that model at layer zero, where memory allocation, interrupts, messaging and display writes originate. Observations enter bounded histories before they become forecasts or policy inputs. The twin is established before application services start, so every workload enters a machine that already has a state model.",
+        "That placement lets the OS interpret resources it owns using measurements taken at the responsible mechanism. Every protected service operates above the same state foundation. Observation is nonblocking, numerical work has fixed bounds, and a kernel control task applies the selected network polling policy. The common clock lets memory and display observations be compared at the same point in the machine’s lifetime. Longer graph analysis runs in protected services with their own memory and persistence.",
+        "The ecosystem extends this foundation with native Rust applications, software graphics, SDKs, packaging tools and a WebAssembly interpreter. The processor targets share operating-system contracts while retaining their own firmware, exception and device-entry code. This study follows the whole system: what it owns, why predictive state sits beneath applications, and how native interfaces carry that decision into execution."
       ]
     },
     {
       "page": 2,
-      "kicker": "State ownership",
-      "title": "Three kinds of state, three owners",
-      "deck": "Kernel objects, sensor history and analytical knowledge use distinct stores, clocks and update rules within the same operating system.",
-      "table": {
-        "headers": [
-          "Contract",
-          "Kernel arena",
-          "Telemetry twin",
-          "Protected graphd"
-        ],
-        "widths": [
-          99,
-          143,
-          143,
-          143
-        ],
-        "row_padding": 13,
-        "rows": [
-          [
-            "Retained state",
-            "8,192 node slots; 32,768 edge slots",
-            "32 sensors; 128 samples each; 8 forecast horizons",
-            "128 nodes; 256 edges; 256 journal entries"
-          ],
-          [
-            "Time coordinate",
-            "Mutation generation",
-            "Timer ticks attached to observations",
-            "Logical operation clock"
-          ],
-          [
-            "Primary work",
-            "Typed objects, relationships and adjacency",
-            "Observation admission, smoothing and prediction",
-            "Analytical queries, mutations and snapshots"
-          ],
-          [
-            "Update boundary",
-            "Kernel allocation and graph operations",
-            "Nonblocking telemetry hooks",
-            "Protected service messages and VFS writes"
-          ]
-        ]
-      },
-      "caption": "Each store has its own capacity and meaning of time. Keeping those contracts explicit prevents a shared graph vocabulary from hiding different runtime guarantees.",
+      "kicker": "Independent operating system",
+      "title": "A native core with POSIX compatibility",
+      "deck": "An independent Rust kernel owns the machine; a compatibility layer maps familiar paths into its native objects and services.",
+      "plate": "native-compatibility-views.pdf",
+      "caption": "The POSIX path facade resolves into native facilities. These translations preserve each destination’s ownership, while requests enter LaplacianOS through its own system-call interface.",
       "paragraphs": [
-        "The kernel arena describes objects the operating system owns. Tasks, services, channels and related records have typed identities and directed relationships. A graph mutation advances a generation, giving other kernel operations a coordinate for the object state they observed. Adjacency storage supports bounded access to those relationships. This is the structural account of the machine’s runtime objects. The generation measures change in this store; it does not express elapsed time or a sensor sampling interval.",
-        "The telemetry twin owns a numerical history. A sensor record retains its domain, timestamped observations, smoothed values, forecasts and error state. Display writes and allocator activity provide concrete inputs; interrupt and messaging paths contribute their own measurements. Admission uses a nonblocking lock attempt, so a busy predictor cannot make a producer wait for graph or forecast work. The retained history has a fixed capacity.",
-        "The analytical graph belongs to a protected service. Its node and edge arrays, mutation journal and snapshot format support request-driven queries and longer work from other services. Its operation clock advances with service activity. Restoration happens before the graph service announces readiness, and mutation events follow the snapshot-write step. These rules make the service’s own retained state and update sequence visible to its callers. Graph queries identify the generation they examined; journal queries report whether the requested changes remain in retained history.",
-        "The division keeps a useful question attached to every result: which owner produced it, and under which clock and capacity? A sensor forecast refers to sampled values and future timer coordinates. A graph query refers to the analytical service’s generation. An IPC operation consults the task’s capability set. The shared operating environment connects these responsibilities through explicit calls and messages while each owner preserves the meaning of its own state. Reading each coordinate with its owner keeps an object transition, a physical observation and a service request distinct."
+        "The compatibility layer begins inside an operating system that already owns the machine. Firmware transfers control to the Rust kernel; the kernel establishes physical memory ownership, page tables, interrupts, tasks and device access. Protected programs enter through LaplacianOS’s own system calls. POSIX-shaped paths are interpreted by that kernel and dispatched to native facilities, so compatibility is a view over the system rather than a host beneath it.",
+        "The native model gives tasks, services and channels their own identities. A service registry connects a service UUID to its channel UUID, current task UUID and health. The kernel graph records typed objects and relationships, including service dependencies. A protected executable receives a private address space and explicit channel permissions. These contracts describe the running system beyond its filenames and process numbers, while preserving useful ways to inspect it.",
+        "POSIX compatibility appears as a filesystem facade mounted at /fs. A read of /fs/proc/self/manifest reaches the native service manifest. The /fs/graph namespace exposes live kernel graph records, and /fs/var/lib/laplacianos resolves into the metadata store at /persist. The adapter delegates reads to those facilities; graph and process-information views remain read-only. Paths supply familiar access to state whose structure and lifecycle belong to LaplacianOS.",
+        "The same distinction applies to communication. Resolving a service name reveals its endpoint, while a task’s capability set determines whether it may send, receive or manage that channel. The system-call boundary checks the requested operation and validates user memory before crossing into kernel code. Familiar file operations therefore coexist with native service identity and channel authority. Compatibility translates an access surface; the kernel controls execution, memory, object relationships and authority."
       ]
     },
     {
       "page": 3,
-      "kicker": "Boot architecture",
-      "title": "Two boots, one typed handoff",
-      "deck": "Firmware conventions differ; a versioned memory contract gives the shared kernel one precise description of its starting resources.",
-      "plate": "kernel-boot-contract.pdf",
-      "caption": "Both entry paths use the same 104-byte BootInfo v5 layout. Firmware data and architecture-specific startup code populate the fields used by the shared kernel.",
+      "kicker": "The operating substrate",
+      "title": "Why the twin belongs at layer zero",
+      "deck": "The predictive twin begins inside the native kernel, where authority, resource events and time are shared across protected workloads.",
+      "plate": "layer0-kernel-observation.pdf",
+      "caption": "Architectural layer zero sits beneath protected workloads on both supported architectures. Each hook observes its owning mechanism; analytical services retain separate address spaces.",
       "paragraphs": [
-        "On x86-64, a UEFI application reads the kernel ELF and package image from the firmware filesystem, loads the executable segments, records graphics output and exits boot services. The transfer crosses a calling-convention boundary: the UEFI build uses the Microsoft x64 ABI, while the kernel expects System V. An assembly jump places the BootInfo pointer in RDI before entering the kernel.",
-        "AArch64 enters through a raw Image header with the device-tree pointer in x0. Assembly preserves that pointer in initialized data before clearing BSS, retaining the discovery data needed to find RAM. Entry at EL2 drops to EL1; an EL1 entry continues directly. The kernel synthesizes BootInfo from discovered RAM, the linked kernel extent and embedded package image. Initialization requires hardware entropy and attaches a display through VirtIO-GPU.",
-        "Both paths use BootInfo version 5: a 104-byte, C-compatible layout carrying framebuffer geometry and pixel format, a physical memory-region array, the ACPI root pointer, the kernel image range, boot-module descriptors and the package-store extent. The entry gate treats a version mismatch, size mismatch or absent memory map as fatal. Other fields remain independently diagnosable. ARM can supply an empty firmware framebuffer because its display attaches through a runtime driver.",
-        "Before general allocation, the kernel reserves its image, the handoff record and memory-map storage, staged modules, the package image and firmware structures. x86 also protects the low-memory area; ARM protects the device tree that supplied its discovery data. Page tables, frame allocation, kernel stacks and heap setup establish the environment for protected tasks. Both machines can then enter the shared service bootstrap, with explicit records of usable memory, occupied ranges and the package containing their executable services."
+        "LaplacianOS places its predictive digital twin at layer zero: the native operating substrate beneath protected services and applications. This names an architectural position; hardware privilege follows the protection model of each processor. The kernel creates the object arena, seeds boot relationships and initializes twin state before creating init and dispatching the first task. Identity and observation are available before the workload begins. This ordering is shared by x86_64 and AArch64 even though their interrupt controllers, timers and user-mode entry mechanisms differ.",
+        "The placement follows authority. Task creation supplies graph identity; channel operations check access rights and commit messages; the allocator changes frame availability; the display path knows which pixels were written. Observing operations inside their owning mechanisms gives the twin a common view across workloads. A service reports its own state, while kernel hooks record the resource events that cross protection boundaries and affect other participants.",
+        "Architecture adapters supply a shared millisecond clock. Timer interrupts, frame changes and display writes become timestamped Q16 observations with explicit signal units. Hooks attempt the twin lock and return on contention. Fixed sensor slots, 128-observation histories, a 32-sample fit and eight horizons bound prediction work. The kernel keeps recording system state without making interrupt delivery or allocation wait for an analytical service to answer.",
+        "Control stays beside the mechanism it can change. A kernel orchestrator evaluates network progress, service health and a utilization-derived thermal hint, then applies a bounded polling cadence. Protected graphd owns persistent analytical records and graph queries in its own address space. This division gives the twin observation across workloads and a direct control consumer while preserving service isolation and a bounded kernel path."
       ]
     },
     {
       "page": 4,
+      "kicker": "Native startup",
+      "title": "The operating system before the desktop",
+      "deck": "The native boot establishes hardware ownership, bounded memory, graph state and protected services before the kernel completes its desktop handoff.",
+      "plate": "native-boot-transcript.pdf",
+      "caption": "Selected serial messages from the x86-64 and AArch64 boots. Shared entries occur in both; the handoff follows protected service startup.",
+      "paragraphs": [
+        "The desktop consumes an operating system already taking shape. On x86-64, the kernel validates the firmware handoff, installs descriptor and interrupt tables, and arms its system-call entry. It discovers usable memory, reserves occupied ranges, builds page tables and switches into them. AArch64 installs exception vectors, discovers hardware through the device tree and activates its translation tables. Both protect kernel memory before launching programs.",
+        "Each boot reserves task stacks before initializing the heap, validates the package catalog, mounts native namespaces and probes drivers. It initializes the graph arena, temporal interface and spectral snapshot store, seeds machine objects and starts telemetry. The first init task becomes a graph object. Service and scheduler initialization precede dispatch; x86 timer setup occurs earlier, while ARM enables its generic timer immediately before dispatch.",
+        "The dispatched kernel init task creates a reaper, reserves named service inboxes and exercises IPC. Package preflight checks the manifest and executable catalog, then launches protected init. That program starts the protected service manager, which launches critical graphd and sysd services before optional services, including the compositor. Each ELF enters a private address space with a task identity and assigned channel rights. Services announce readiness through their native control channels.",
+        "The recorded boots use QEMU’s emulated hardware. QEMU supplies the development machine; LaplacianOS executes as its operating system. Once the protected service fabric reaches readiness, kernel init starts the orchestrator and completes the desktop handoff. Native applications inherit working memory isolation, service discovery, message authority, graph state and device transport. The compositor is a consumer of that foundation, with a protected task and an owned display surface."
+      ]
+    },
+    {
+      "page": 5,
+      "kicker": "Multiarchitecture Rust",
+      "title": "Two architectures, one Rust system",
+      "deck": "Freestanding targets give each architecture its own machine entry while preserving a shared kernel model and typed boot contract.",
+      "plate": "native-boot-contract.pdf",
+      "caption": "Both machine paths establish BootInfo v5 in a 104-byte C layout. Architecture-specific discovery supplies the fields; the shared kernel validates the contract before taking memory ownership.",
+      "paragraphs": [
+        "The kernel is a Rust no_std, no_main binary built for x86_64-unknown-none or aarch64-unknown-none. Its executable owns startup, allocation and hardware access. The protected service build selects the same architecture and rebuilds core, alloc and compiler_builtins for it. Native service and application ELFs enter the package image as programs built for the kernel’s architecture and execution model.",
+        "On x86-64, a separate UEFI program loads the kernel’s ELF segments and package image. UEFI supplies firmware services during this preparation. The loader then calls ExitBootServices, captures the final memory map and passes BootInfo to the kernel in RDI. An explicit assembly jump crosses from the loader’s Microsoft x64 calling convention to the kernel’s System V convention. Those conventions describe register use at the machine boundary; LaplacianOS supplies the running operating system.",
+        "AArch64 begins at its own raw Image entry. Assembly preserves the firmware’s device-tree pointer from x0, enters EL1 when necessary and establishes the boot stack. The Rust trampoline clears BSS, installs exception vectors and initializes serial access, device-tree discovery and the interrupt controller. The kernel constructs BootInfo from discovered RAM and its embedded package image, then brings memory and drivers online through the common subsystem interfaces.",
+        "BootInfo v5 provides the common 104-byte C layout: version and size, display geometry, memory regions, firmware tables, kernel extent, boot modules and package extent. Validation requires the expected version, size and memory map. Architecture modules implement page-table activation, exception entry, timers and user transitions. Shared Rust code then manages tasks, graph relationships, service identities and channel authority. The two targets preserve those meanings while expressing them through the instructions and hardware interfaces of their respective processors."
+      ]
+    },
+    {
+      "page": 6,
       "kicker": "Protected virtual memory",
       "title": "An address space for each process",
       "deck": "Private page tables, ELF permissions and demand allocation separate a program’s address range from the physical memory it consumes.",
@@ -123,7 +86,7 @@
       ]
     },
     {
-      "page": 5,
+      "page": 7,
       "kicker": "Channel authority",
       "title": "Delegate channel rights",
       "deck": "A channel UUID identifies the destination; a bounded capability set determines which operations a task may perform on it.",
@@ -137,7 +100,7 @@
       ]
     },
     {
-      "page": 6,
+      "page": 8,
       "kicker": "Task lifetime",
       "title": "Exit before reclaiming memory",
       "deck": "Scheduling chooses runnable work; task state and deferred reclamation preserve the memory still needed to complete that choice.",
@@ -151,7 +114,7 @@
       ]
     },
     {
-      "page": 7,
+      "page": 9,
       "kicker": "Service bootstrap",
       "title": "Launch the protected service fabric",
       "deck": "A graph manifest names executable services, launch roles and dependencies, then drives a shared bootstrap sequence on both architectures.",
@@ -199,65 +162,7 @@
       ]
     },
     {
-      "page": 8,
-      "kicker": "Network resources",
-      "title": "Bound the network’s storage",
-      "deck": "Device rings, socket ownership and transport buffers expose distinct capacities, with explicit behavior when a caller reaches each boundary.",
-      "table": {
-        "headers": [
-          "Resource",
-          "Capacity",
-          "Stored work"
-        ],
-        "widths": [
-          122,
-          105,
-          301
-        ],
-        "row_padding": 11,
-        "rows": [
-          [
-            "Socket table",
-            "64 entries",
-            "UUID, owning task and connection state"
-          ],
-          [
-            "TCP connections",
-            "16",
-            "4,096 receive bytes per connection"
-          ],
-          [
-            "TCP listeners",
-            "8",
-            "4 pending accepts per listener"
-          ],
-          [
-            "UDP bindings",
-            "16",
-            "2,048 receive bytes per binding"
-          ],
-          [
-            "VirtIO RX storage",
-            "x86: 256 buffers; ARM: 64",
-            "1,524 bytes per buffer: 10-byte device header + 1,514-byte frame"
-          ],
-          [
-            "Loopback pending",
-            "1 payload",
-            "Up to 1,536 bytes per pending payload; an occupied destination buffer rejects new data"
-          ]
-        ]
-      },
-      "caption": "These are storage and table limits in the implemented paths. Device queue configuration determines the active descriptor count within the platform allocation.",
-      "paragraphs": [
-        "x86-64 uses a VirtIO PCI driver with legacy and modern transports; AArch64 uses VirtIO MMIO. Both pass Ethernet frames into the same kernel dispatcher for ARP and IPv4 processing. The device layer owns descriptor rings and frame buffers; socket and transport layers own connection state. These separate allocations distinguish the cost of receiving a frame from retaining its application data after processing.",
-        "Socket handles are UUIDs bound to a task-table owner. Bind, connect, send, receive, listen and accept locate the matching owner and handle before changing the socket. The table holds 64 records. Loopback provides a compact example of the storage boundary: a send copies at most 1,536 bytes into the destination’s pending buffer; a second send while it remains occupied fails and increments the dropped-packet count. Receiving consumes the pending payload, copying what fits in the caller’s buffer. A handle, a destination port and available receive storage are therefore independent conditions for delivery.",
-        "TCP keeps sixteen connection records, each with a 4,096-byte linear receive buffer. Receiving appends only the bytes that fit; an application read compacts the remaining bytes for the next read. A send handles at most 1,460 bytes and returns that count so the caller can advance through a larger write. Passive open uses eight listener records and four pending accepts per listener. UDP has sixteen receive bindings with 2,048 bytes each, and its packet builder refuses an outgoing payload larger than 1,472 bytes before packet construction.",
-        "VirtIO reserves 256 receive buffers on x86 and 64 on ARM, each holding the ten-byte device header plus a 1,514-byte Ethernet frame. Completed descriptors return to the available ring for reuse. Interrupt handling and the orchestrator’s receive polling feed this path. Network statistics retain link state and transmit, receive, loopback and drop counts, giving the rest of the system observations of traffic and progress. Each layer limits its own stored work."
-      ]
-    },
-    {
-      "page": 9,
+      "page": 10,
       "kicker": "Typed kernel graph",
       "title": "A typed record for each kernel object",
       "deck": "Typed records preserve system identity and relationships, while bounded adjacency makes the local structure available for inspection.",
@@ -265,13 +170,27 @@
       "caption": "Worked boot specimen: kernel ownership and containment become directed relations. The node record carries identity, provenance and adjacency in 64 bytes.",
       "paragraphs": [
         "Kernel objects enter a typed graph during system initialization. Boot seeding registers the bootstrap CPU, display surface and reserved memory ranges, connecting them to the kernel through ownership or containment relations. Task creation stores a graph identity in the task control block. The bootstrap registry adds stable service identities, dependencies and observed communication edges. Subsystems retain control of their objects.",
-        "A node occupies sixty-four bytes. Thirty-eight node kinds and thirty-six edge kinds distinguish the records. Its identifier and UUID distinguish identity from classification; kind and flags describe its role. A creator identifier and creation generation retain origin. Weighted incoming and outgoing degrees sit beside two adjacency heads. A fifty-six-byte edge retains endpoints, relation kind, flags, Q16 weight, creation generation and adjacency links. Physical range extents remain in the memory subsystem, keeping the graph focused on identity and relationships.",
+        "A node occupies sixty-four bytes. Thirty-eight node kinds and thirty-five edge kinds distinguish the records. Its identifier and UUID distinguish identity from classification; kind and flags describe its role. A creator identifier and creation generation retain origin. Weighted incoming and outgoing degrees sit beside two adjacency heads. A fifty-six-byte edge retains endpoints, relation kind, flags, Q16 weight, creation generation and adjacency links. Physical range extents remain in the memory subsystem, keeping the graph focused on identity and relationships.",
         "The arena reserves 8,192 node slots and 32,768 edge slots in static storage. Allocation uses a free-slot stack and an identifier-to-slot map. Under the arena mutex, insertion links an edge into the source's outgoing list and destination's incoming list, then updates their weighted degrees with saturating arithmetic. A neighborhood walk follows those intrusive links to visit relevant adjacency. Insertion reports storage exhaustion to its caller.",
         "The specimen relates three objects to the kernel. Ownership and containment remain distinct edge kinds even where their adjacency entries share a unit weight. One is stored as 65,536; three outgoing unit relations contribute 196,608 to the kernel node's weighted degree. Mutation generation orders these records independently of sensor timer ticks. Type, direction, weight and clock remain explicit inputs for every calculation that examines this structure."
       ]
     },
     {
-      "page": 10,
+      "page": 11,
+      "kicker": "Mathematics with explicit meaning",
+      "title": "Graph theory as a system interface",
+      "deck": "Typed relations support explicit mathematical views: temporal influence, reproducible transitions and structural Laplacians, each with its own input contract.",
+      "plate": "theory-explicit-operators.pdf",
+      "caption": "Worked operator inputs: a temporal message, second-order transition probabilities, and one unit edge viewed through directed adjacency and a symmetric Laplacian.",
+      "paragraphs": [
+        "Graph theory becomes a system interface when objects and relations have stable meaning. LaplacianOS records typed nodes and directed, weighted edges, with creator identity on nodes and a mutation coordinate on each record. Ownership, dependency and communication remain distinct relations. Adjacency exposes which objects are connected, while the chosen operator determines how those connections contribute to a calculation. The representation preserves the semantics needed to make that choice explicit.",
+        "The kernel operator library separates time from structure. A 38-by-38 type-pair table stores a decay rate and the walk's return and outward parameters. Temporal attenuation exponentially reduces an edge's weight using elapsed ticks and a Q16 decay rate. Typed message evaluation multiplies that result by a structural coefficient and source value. In the specimen, one tick halves the edge weight; a coefficient of one half yields a quarter-strength message, stored as 16,384.",
+        "PowerWalk supplies a normalized second-order transition. With return and outward parameters both two, unit edges in those directions receive half weight; a candidate adjacent to the previous node retains its weight. The specimen's scores are one half, three and one half. Their probabilities are 8,192, 49,152 and 8,192 Q16 units, summing exactly to 65,536. A seeded generator makes selection reproducible, while invalid candidates receive zero probability mass.",
+        "The Laplacian supplies a different structural view. Graphd treats active stored edges as unweighted, undirected incidences and applies L = D - A. The matrix compares a node's value with those of its neighbors; twelve fixed-point power iterations estimate its dominant mode. Direction and weight remain in the records. Temporal influence, walk probability and Laplacian structure remain separate operator contracts, allowing code to ask mathematical questions of typed relations."
+      ]
+    },
+    {
+      "page": 12,
       "kicker": "Observed state",
       "title": "Observations carry units",
       "deck": "Subsystem hooks admit bounded observations with explicit units, timestamps and loss accounting before any forecast is calculated.",
@@ -285,7 +204,7 @@
       ]
     },
     {
-      "page": 11,
+      "page": 13,
       "kicker": "Forecast arithmetic",
       "title": "Predict at explicit time coordinates",
       "deck": "Timestamped regression produces eight future values, while residual spread and observed prediction error remain explicit parts of the result.",
@@ -299,7 +218,7 @@
       ]
     },
     {
-      "page": 12,
+      "page": 14,
       "kicker": "Bounded control",
       "title": "A policy selects the polling cadence",
       "deck": "The orchestrator combines network progress, service health and a modeled thermal hint into an explicitly bounded polling policy.",
@@ -352,76 +271,79 @@
       ]
     },
     {
-      "page": 13,
-      "kicker": "Persistent analytical state",
-      "title": "Restore the graph before readiness",
-      "deck": "Protected graphd owns a separate bounded graph, mutation journal and persistent snapshot, with readiness tied to successful restoration.",
+      "page": 15,
+      "kicker": "Protected analytical state",
+      "title": "Persistent graphs and spectral queries",
+      "deck": "A native Rust service owns analytical history, persistence and a fixed-cost structural calculation.",
+      "plate": "prediction-laplacian.pdf",
+      "caption": "The three-node path gives a dominant Laplacian eigenvalue of three. The service evaluates its structural operator with twelve fixed-point power iterations.",
+      "paragraphs": [
+        "Protected graphd owns an analytical graph in its private address space: 128 node slots, 256 edge slots, a 256-entry mutation journal and eight ranked query results. Nodes and edges retain kinds, weights and provenance. A logical operation clock orders service activity; a mutation generation identifies the state examined by a query. These coordinates belong to the service’s retained graph, independently of the kernel’s object arena and the twin’s timer coordinates. Callers receive a result tagged with its generation, allowing a later request to detect intervening mutations.",
+        "Persistence gives that graph continuity across service starts. The 31,776-byte snapshot contains a versioned header, node and edge arrays, and the retained journal in logical order. Startup restores saved state before announcing readiness. A mutation changes the in-memory graph, writes and closes the snapshot, then publishes its subscriber event after the write succeeds. Journal queries report whether an earlier generation still falls within retained history.",
+        "The structural operator forms an unweighted combinatorial Laplacian from active edges. Each edge contributes a symmetric incidence; stored direction and weight remain available to other graph views. Twelve power iterations apply the operator and normalize to unit maximum magnitude. Wide intermediates preserve signed fixed-point products. The final Rayleigh quotient estimates the dominant eigenvalue, while energy sums the squared components of its output vector.",
+        "On the three-node path, one normalization yields one half, minus one, one half. Multiplication by the Laplacian scales that vector by three, producing the Q16 eigenvalue 196,608. The response also carries active population counts, maximum degree, generation and a structural checksum. Numerical analysis, mutation history and persistence thus remain together under one protected service’s ownership, with results returned through its native message interface."
+      ]
+    },
+    {
+      "page": 16,
+      "kicker": "Native portable execution",
+      "title": "WebAssembly inside the OS runtime",
+      "deck": "An OS-owned interpreter executes portable bytecode against explicit memory, operand storage and host-access policy.",
+      "plate": "native-wasm-execution.pdf",
+      "caption": "The interpreter executes this instruction-body example: 6 × 7 becomes the little-endian bytes 2a 00 00 00. A denied import call demonstrates the separate capability gate.",
+      "paragraphs": [
+        "WebAssembly enters LaplacianOS as an implemented interpreter component in the Rust kernel. The engine reads opcode bytes, decodes immediates and evaluates integer operations against explicit execution state. It uses the same freestanding kernel foundation on x86-64 and AArch64. The architecture places portable instruction execution inside the operating system, with its own memory representation and host-access contract.",
+        "An invocation receives a code slice, mutable linear memory, capability bits and initial locals. Fixed arrays provide 512 operand slots, 64 local slots and 64 control labels. Loads and stores check their effective address against the supplied memory length. Execution returns named traps for stack faults, out-of-bounds memory, division by zero, denied imports and unsupported instructions. Storage limits are visible in the interpreter’s state representation.",
+        "The worked body pushes destination address zero, then integer values six and seven. Multiplication replaces the two values with 42; the store writes four bytes at offset zero. Executing the interpreter produces 2a 00 00 00, with the remaining supplied memory untouched. Running the same store against a two-byte memory slice returns MemoryOob. This small example exposes the connection between instruction decoding, operand state and a checked memory effect.",
+        "Module records carry a UUID, capability mask, graph handle and a one-MiB memory slab, with 16 module slots. Loading registers a WasmSandbox node and a Hosts edge in the kernel graph. Import policy gates return CapabilityDenied for prohibited calls. The SDK separately declares stdout, channel, surface and exit imports under the laplacianos namespace. These declarations define the application-facing integration contract around the native interpreter mechanism."
+      ]
+    },
+    {
+      "page": 17,
+      "kicker": "The native Rust ecosystem",
+      "title": "A Rust ecosystem from kernel to app",
+      "deck": "A freestanding Rust toolchain produces native service images and shared libraries for the operating system’s own runtime.",
       "table": {
         "headers": [
-          "Snapshot region",
-          "Stored capacity",
-          "Bytes"
+          "Boundary",
+          "Produced artifact and contract"
         ],
         "widths": [
-          190,
-          230,
-          108
+          126,
+          402
         ],
-        "row_padding": 18,
+        "row_padding": 17,
         "rows": [
           [
-            "Header",
-            "Version, generation, next ID and journal length",
-            "32"
+            "Machine target",
+            "x86_64-unknown-none or aarch64-unknown-none"
           ],
           [
-            "Node slots",
-            "128 records × 56 bytes",
-            "7,168"
+            "Native compilation",
+            "core, alloc and compiler_builtins; kernel and protected ELF binaries"
           ],
           [
-            "Edge slots",
-            "256 records × 56 bytes",
-            "14,336"
+            "Image packaging",
+            "GPKSTORE v2: native services, applications and bootstrap.graph"
           ],
           [
-            "Journal slots",
-            "256 records × 40 bytes",
-            "10,240"
-          ],
-          [
-            "Complete envelope",
-            "Fixed serialized snapshot",
-            "31,776"
+            "Runtime contract",
+            "Own entry points, address spaces, syscall ABI, named IPC and VFS"
           ]
         ]
       },
-      "caption": "The snapshot serializes fixed slots and retained journal entries. Its analytical graph has its own identifiers and generation, separate from the kernel arena.",
+      "caption": "The build selects matching kernel and protected-service targets. The package carries native executable images into the OS-owned loading and service lifecycle.",
       "paragraphs": [
-        "Protected graphd runs in ring three and owns its analytical state: 128 node slots, 256 edge slots, a 256-entry mutation journal and eight ranked results per query. This graph has identifiers, generation and a mutation stream separate from the kernel arena. Nodes retain kind, flags, signed weight, parent, provenance and creation or update time. Edges retain direction, kind, weight and provenance. A logical operation clock supplies ordering as requests arrive, keeping the service's state coordinate independent of physical elapsed time.",
-        "An edge requires two active endpoints. Deactivating a node also deactivates its incident edges, keeping active topology closed. For additions with nonzero provenance, graphd recognizes an existing node by provenance, kind and parent, or an existing edge by provenance, kind and endpoints. Repeated acquisition work can recover that existing identity. A newly applied mutation increments generation and journals its kind, object, time and provenance. Acknowledgements return the result, graph generation and resolved object identifier so callers can continue from an explicit state.",
-        "The snapshot occupies 31,776 bytes. A versioned header precedes node slots, edge slots and retained journal entries in logical order. At startup, graphd opens saved state through the virtual filesystem and checks the complete envelope before decoding. A missing snapshot starts an empty graph; a rejected snapshot withholds readiness. After a mutation, graphd writes and closes the snapshot before publishing its subscriber event. The fixed envelope makes required storage independent of current occupancy and preserves the bounded journal alongside active records.",
-        "Once the journal's 256 slots fill, new changes replace the oldest entries. A drift query reports retained mutations, node and edge deltas, and whether its starting generation predates available history. The service also answers scored neighborhoods, kind-filtered queries and structural summaries. Trainer jobs issue mutations one at a time, using acknowledgements to resolve later references. Persistence, query work and history retention stay under one service's ownership, with messages carrying requests and their resolved state back to callers."
+        "Rust spans the kernel, protected services and application libraries. The kernel and production service binaries use no_std and no_main: startup, memory allocation, panic handling and privilege transitions belong to LaplacianOS. Their target is a freestanding machine environment. Development tools run on a build host, but the resulting artifacts execute under the operating system’s own loader, scheduler and memory manager. Rust implements the runtime foundation and the native tools and applications built above it.",
+        "The kernel build selects x86_64-unknown-none or aarch64-unknown-none and requires the protected-service target to match. It compiles those services with core, alloc and compiler_builtins, using a dedicated linker layout for executable code and writable data. Each service image enters at its own _start symbol. Native ELF images, applications and the bootstrap manifest enter the versioned GPKSTORE image. The boot and package loaders then supply the files from which protected processes start. Architecture-specific instructions sit beneath a shared service and application contract, with matching targets enforced at build time.",
+        "Protected services compose reusable Rust cores with native adapters. Graphd uses the no_std GraphRuntime for bounded nodes, edges, mutations, queries and snapshots. Its adapter owns IPC, subscriptions and VFS persistence. Trainerd combines the no_std TrainerCore’s job states, resource policy and batch work with its own message and persistence paths. The graph and training logic therefore remain ordinary typed Rust components, while protection boundaries and service communication remain operating-system responsibilities. This separates reusable computation from the protected process that owns its resources.",
+        "Applications reach the kernel through direct SDK calls: x86 interrupt entry or ARM supervisor entry routes into the common syscall dispatcher. Window and event types, native UI controls, graphics commands and the GL software renderer are supplied by no_std libraries. Protected runtime adapters also expose the x86 fast-syscall path. Host-side manifest and Ed25519 signing helpers complement those runtime interfaces. Compiler targets, package images, protected services and application resources connect through native contracts owned by LaplacianOS."
       ]
     },
     {
-      "page": 14,
-      "kicker": "Numerical graph state",
-      "title": "Compute a bounded spectral query",
-      "deck": "A structural query runs a bounded fixed-point Laplacian calculation in graphd and returns its numerical summary with the graph generation.",
-      "plate": "prediction-laplacian.pdf",
-      "caption": "Worked three-node path. The symmetric, unweighted Laplacian has dominant eigenvalue three; the fixed-point specimen reaches its eigenvector after one normalization.",
-      "paragraphs": [
-        "Graphd's structural query calculates over its active graph. The protected trainer requests it for a spectral job and uses the returned eigenvalue, energy and checksum to complete that work. The service owns the fixed arrays and executes the calculation in its address space. Responses carry active node and edge counts, maximum degree and generation, identifying the analytical state that produced the numerical result. The operator has a real request and response path.",
-        "Each active stored edge contributes an undirected incidence to an unweighted combinatorial Laplacian. The operator subtracts neighboring values from degree times the current node value. Direction and weight remain in the stored records, while this structural view measures incidence topology. The three-node path has endpoint degrees of one and middle degree two: diagonal values one, two and one, with negative unit entries at connected pairs and zeros elsewhere.",
-        "The solver starts with alternating positive and negative Q16 values and performs twelve power iterations. Each applies the Laplacian and rescales its output to unit maximum magnitude. Wide intermediates preserve signed products; the final Rayleigh quotient estimates the dominant eigenvalue. One normalization of the worked path gives one half, minus one, one half. The matrix multiplies that vector by three, so later iterations retain the mode and return a Q16 eigenvalue of 196,608.",
-        "The numerical fields retain distinct meanings. Trace is twice the active edge count for this loop-free specimen, giving four; maximum degree is two. Energy sums squared components of the operator image and retains that scale in the response. A structural checksum and mutation generation accompany the result. The journal separately describes population changes and mutations, allowing a caller to compare topology, the dominant-mode estimate and retained history at the same versioned analytical state."
-      ]
-    },
-    {
-      "page": 15,
+      "page": 18,
       "kicker": "Protected presentation",
-      "title": "Own pixels; authorize presentation",
+      "title": "Native display authority",
       "deck": "Shared pixel memory carries the image; checked surface identifiers carry presentation requests across the protection boundary.",
       "plate": "graphics-surface-ownership.pdf",
       "caption": "The owner writes shared pages and commits their identifier. The kernel checks access and coalesces pending requests, while display claim requires the registered compositor.",
@@ -433,110 +355,30 @@
       ]
     },
     {
-      "page": 16,
-      "kicker": "Native software graphics",
-      "title": "Turn geometry into pixels",
-      "deck": "Typed commands, shaders and ordered passes expose how the CPU renders pixels.",
-      "plate": "graphics-raster-coverage.pdf",
-      "caption": "The executed 4 × 4 example writes eight samples. Color marks coverage; the shader outputs blue.",
-      "paragraphs": [
-        "LaplacianOS produces pixels on the CPU. Applications can paint a mapped Canvas, while the native graphics API encodes resources, pipeline state and drawing operations as typed commands. The kernel accepts submissions from the registered compositor task, with a 512 KiB buffer limit. Its software executor retains image, depth and buffer resources behind stable handles, performs the drawing operations and passes the resulting pixels to virtio scanout.",
-        "The GL SDK adds a programmable software pipeline. Vertex results undergo six-plane clipping, perspective division and viewport mapping. Edge functions test pixel centers; a top-left rule resolves shared boundaries. Varyings interpolate with reciprocal clip-space w. Scissor, stencil and depth tests precede fragment execution; surviving output updates depth, blends color and applies write masks. Targets store packed BGRA32 color with separate floating-point depth and optional stencil, making each fragment operation’s destination explicit. The illustrated indexed triangle writes eight samples into its 4 × 4 target.",
-        "Offscreen window targets pair textures with framebuffer attachments. The UI renderer draws each window’s batch into its texture, then the SDK compositor emits textured geometry for the final target. Stable z order, clipping and opacity combine the surfaces. The desktop demonstration uses four such targets plus an overlay. Its host-rendered image runs the same software drawing code and requires no host graphics driver.",
-        "The compositor library declares typed resources and named reads and writes for each frame pass. Its desktop builder appends background, downsample, blur, shadow, composite, bloom, tone-map, vignette and present; compilation preserves that order. A separate scene library supplies parented nodes, transforms and materials. These libraries describe rendering work explicitly, while the active protected desktop painter uses its owned shared surface."
-      ]
-    },
-    {
-      "page": 17,
-      "kicker": "Programmable graphics",
-      "title": "Execute shader syntax as typed values",
-      "deck": "The GL SDK interprets shader source locally, binding attributes, uniforms and textures to executable syntax trees on the CPU.",
-      "plate": "graphics-shader-execution.pdf",
-      "caption": "The uniform read resolves to green, and the executed point draw writes exactly target coordinate (2, 2).",
-      "paragraphs": [
-        "The GL SDK retains vertex and fragment source, records declarations and links stage interfaces. At draw time, Context assembles attributes, uniforms, textures and buffer-backed uniform data into a GlslShader. Parsing turns expressions and statements into an abstract syntax tree. The interpreter evaluates that structure for each vertex and fragment invocation, connecting graphics state to transformed positions and output values through local CPU computation.",
-        "Values include scalars, vectors, matrices, arrays and named structures. The syntax tree retains variable reads, arithmetic, assignment, calls, branches and loops. Each invocation receives lexical scope maps, uniform bindings, textures and function definitions. Lookup searches local scopes before uniforms; assignment updates a binding or creates an output in the current scope. Uniform values belong to the program’s bound state; local variables belong to the invocation. A fresh environment isolates each vertex or fragment execution.",
-        "In the worked example, the vertex shader copies (0, 0, 0, 1) into gl_Position. The application binds u_color to (0, 1, 0, 1), and the fragment body assigns it to gl_FragColor. The syntax tree contains a variable target and a variable read. Executing this point draw on the 4 × 4 target writes exactly one green pixel, at (2, 2). After the uniform lookup, the interpreter stores a four-component output value. The target packs the RGBA color as BGRA32 word 0xff00ff00. Every other pixel keeps its initial zero value.",
-        "The interpreter executes user functions, control flow, math and texture sampling. Individual loops have iteration guards; strict declaration validation is optional. Rasterization supplies interpolated varyings and analytic derivatives for direct varying references and swizzles. Fragment discard, color outputs and optional depth feed the target operations. Through the shared Shader interface, the rasterizer accepts either native Rust shaders or interpreted GLSL programs."
-      ]
-    },
-    {
-      "page": 18,
-      "kicker": "Native application contracts",
-      "title": "A small native application contract",
-      "deck": "Windows, events, drawing primitives and named services connect native applications through explicit ownership and bounded workspace records.",
-      "table": {
-        "headers": [
-          "Contract",
-          "Data and responsibility"
-        ],
-        "widths": [
-          126,
-          402
-        ],
-        "row_padding": 11,
-        "rows": [
-          [
-            "Window",
-            "Owned surface ID, mapped pixels, dimensions and a claimed input channel"
-          ],
-          [
-            "Key and PointerMove",
-            "Pressed state, ASCII and HID usage; pointer x, y and button bits"
-          ],
-          [
-            "FrameTick",
-            "A now_ms event for pacing rendering and animation"
-          ],
-          [
-            "UI state",
-            "Focus, buttons, lists, dialogs and supplied graph, timeline or inspector data"
-          ],
-          [
-            "Workspace context",
-            "Scope, focus, source and kind in /tmp/graph-workspace.ctx"
-          ]
-        ]
-      },
-      "caption": "Window owns pixels and input; native UI state, named services and VFS records connect applications.",
-      "paragraphs": [
-        "The native application SDK starts with a small Window abstraction. Opening a window creates an owned shared surface, registers its hit-test rectangle and subscribes its claimed input channel to frame ticks. Failed input registration releases the newly allocated surface before returning to the caller. The application draws through a Canvas borrowed from the mapped pixel address, then presents the surface identifier. Keyboard focus is requested explicitly after the first frame. Event polling is nonblocking and decodes compact keyboard, pointer and timing messages into typed values. This keeps the application loop close to its actual resources: pixels to update, events to consume and a surface to present.",
-        "The UI SDK adds drawing and interaction state. Geometry and theme tokens support panels, controls, rows and charts; focus, button, list and dialog helpers translate events into visible changes. Native graph, timeline and inspector views accept arrays of nodes, edges, points or fields. Applications supply those values and decide when they change. Drawing and interaction share native state, with no browser runtime between the application and its surface. Frame events provide a place to advance animations and publish the next image.",
-        "Files and the editor connect the visible workspace to VFS operations. Files reads directory entries and bounded previews, exposes places such as Graph, Boot, Data and Temp, and starts associated applications by name. The editor reads and saves file contents. A small shared context record carries scope, focused path, source and kind in /tmp/graph-workspace.ctx, allowing the next application to begin with the same folder or selected item. Named service lookups provide availability information before launch or interaction. These links make workspace continuity explicit while each application keeps its own surface and event loop.",
-        "These contracts span both architectures. The SDK emits x86 interrupt calls or ARM supervisor calls into common kernel responsibilities for surfaces, input, channels and files. Trapping and display transport stay below the Window and event types. Rendering coordination remains visible: a shared Canvas provides direct pixel access, so applications choose their buffering and update discipline. The interface gives native tools a consistent foundation while retaining explicit ownership, pacing and service dependencies."
-      ]
-    },
-    {
       "page": 19,
-      "kicker": "Executable graphics",
-      "title": "Compose complete native surfaces",
-      "deck": "Four window textures and a final overlay share one native software rendering pipeline.",
-      "image": "case-studies/source/laplacianos/screens/laplacianos-sdk-demo.png",
-      "caption": "The native GL SDK desktop scene rendered into a 1280 × 800 framebuffer. Panel labels and displayed values belong to the supplied demonstration scene.",
+      "kicker": "Native software graphics",
+      "title": "Produce pixels through native programs",
+      "deck": "Native Rust code runs the geometry, shader and pixel stages directly on the system’s CPU.",
+      "plate": "graphics-raster-coverage.pdf",
+      "caption": "The indexed triangle covers eight samples in a 4 × 4 target. Sample positions and top-left edge rules determine the exact coverage mask.",
       "paragraphs": [
-        "The desktop demonstration gives offscreen rendering a visible purpose. Four window surfaces are drawn into their own texture-backed framebuffers, then placed into a final target. Terminal text, dashboard panels, a store surface and a graph view share the same native rendering machinery. A final overlay spans the composed windows.",
-        "Each surface becomes a reusable image with a defined size and identity. The desktop pass can position, clip and blend it without asking the window to redraw every primitive into the final target. Z ordering and opacity become composition decisions, while the window retains responsibility for the content already written into its texture.",
-        "Text follows the same resource model. The renderer uploads an ASCII glyph atlas as a texture and uses it when drawing the scene’s labels. Geometry, texture sampling, blending and target storage remain ordinary executable operations in the software pipeline. The resulting image exercises their integration in one visible output.",
-        "This separation also makes the renderer useful outside a booted desktop. A host process can supply color and depth storage and execute the unchanged scene through the same SDK. The protected operating-system path adds task ownership, presentation authority and display transport around its own surfaces. Rendering code and operating-system integration can therefore be examined at the boundary each one owns."
-      ],
-      "image_crop": [
-        24,
-        34,
-        1232,
-        700
+        "LaplacianOS produces pixels through native software. Applications can paint a mapped Canvas, while the graphics API encodes resources, pipeline state and drawing operations as typed commands. The kernel accepts submissions from the registered compositor with a 512 KiB buffer limit. Its executor retains image, depth and buffer resources behind handles, performs the requested operations and passes completed pixels to display transport.",
+        "The GL SDK adds a programmable pipeline. Vertex results undergo six-plane clipping, perspective division and viewport mapping. Edge functions test pixel centers; a top-left rule resolves shared boundaries. Varyings interpolate with reciprocal clip-space w. Scissor, stencil and depth tests precede fragment execution. Surviving output updates depth, blends color and applies write masks. The illustrated indexed triangle writes exactly eight samples into its 4 × 4 target.",
+        "GLSL source is parsed into an abstract syntax tree and evaluated on the CPU. A shader invocation receives attributes, uniforms, textures and lexical scopes. Typed scalar, vector and matrix operations produce transformed vertices and fragment outputs. User functions, branches, guarded loops and texture sampling execute through that interpreter. The rasterizer’s shared Shader interface accepts both native Rust shaders and interpreted GLSL programs, keeping geometry processing independent of the program representation.",
+        "Offscreen targets pair textures with framebuffer attachments so windows can be composed through placement, clipping and opacity. Separate scene and compositor libraries describe parented objects, resources and ordered frame passes. The protected desktop painter uses its owned shared surface; the kernel checks presentation authority and performs CPU blits before virtio transfer and flush. The visible desktop is the last consumer of a substantial native execution stack."
       ]
     },
     {
       "page": 20,
-      "kicker": "The engineering result",
-      "title": "Prediction with defined boundaries",
-      "deck": "A machine can represent its own state while keeping computation, ownership and control explicit.",
+      "kicker": "The operating-system contribution",
+      "title": "A new system model, from the kernel up",
+      "deck": "Independent boot, native Rust execution and predictive machine state form one operating-system ecosystem.",
       "closing_art": true,
       "paragraphs": [
-        "I built LaplacianOS to let a machine use its own recent behavior while keeping observation and control bounded. Three cooperating stores implement that decision. The kernel arena records runtime objects and relationships. The telemetry twin retains timestamped sensor history and fixed-point forecasts. Protected graphd owns analytical requests, mutation history and snapshots. Defined capacities, ordering rules and update boundaries give each caller a precise contract.",
-        "The numerical results remain connected to the state that produced them. Sensor samples carry units and timer coordinates; the retained ring holds raw and smoothed values alongside prediction error. Forecasts name eight future coordinates and expose a support score. A structural query returns the graph generation it examined and completes a fixed twelve-iteration calculation. This makes prediction inspectable through ordinary program state, with memory use and computational work bounded by the implementation.",
-        "The same discipline governs execution. Both boot paths populate the common resource handoff. Protected processes own their mappings, channels carry explicit rights and task exit precedes memory reclamation. A native application writes an owned surface, then presents its identifier through the system-call boundary. The kernel checks authority and transports those pixels to the display. Memory, messages and surfaces remain attached to the task or service responsible for their use.",
-        "Prediction becomes operational through those existing mechanisms. The kernel admits observations without blocking their producers, the protected graph service answers bounded analytical requests, and the orchestrator applies its selected polling cadence to live network work. Native rendering supplies the graphical application layer. Integrating these paths across x86-64 and AArch64 gives the system a complete route through observed activity, retained state, numerical estimates and authorized action."
+        "LaplacianOS is an independent operating system with a non-POSIX core and a POSIX compatibility layer. Its x86-64 and AArch64 builds enter their own kernel and establish memory, interrupts, devices, tasks and protected services. Familiar filesystem names are translated into native namespaces. The system’s identities, permissions and resource relationships remain defined by LaplacianOS itself, from machine entry through application execution.",
+        "The central decision is to place the predictive digital system twin at layer zero. The kernel already owns the operations that allocate memory, deliver interrupts, exchange messages and present pixels. Observing those mechanisms gives the twin a shared time coordinate and direct access to resource activity. Fixed-capacity histories, nonblocking admission and bounded numerical updates make this model part of operating the machine.",
+        "Graph theory supplies useful representations of that state. Typed relations express ownership and communication; temporal coefficients express changing relevance; walk operators and Laplacian calculations expose different structural properties. Protected services add analytical history, queries and persistence without extending interrupt work. The graph is therefore an operating-system interface whose identities and relationships remain meaningful across both supported processor architectures.",
+        "The Rust ecosystem carries that model into native service libraries, application SDKs, graphics and image construction. A native WebAssembly interpreter adds a portable bytecode execution mechanism with explicit memory and capability checks. Together, these components show the architectural scope of the work: a new operating-system foundation, its protected service environment and the software needed to build applications within it."
       ]
     }
   ]

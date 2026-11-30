@@ -1,6 +1,8 @@
 # LaplacianOS engineering case study
 
-Editable sources for Sarah Mackenzie Walsh’s publication at `case-studies/os.pdf`.
+Editable sources for Sarah Mackenzie Walsh’s 20-page publication at `case-studies/os.pdf`.
+
+The case study presents LaplacianOS as an independent Rust operating-system ecosystem with a non-POSIX core and a POSIX compatibility layer. It follows native boot and protected execution on x86-64 and AArch64, layer-zero predictive state, graph operators, the WebAssembly interpreter, SDKs and software graphics.
 
 ## Build the document
 
@@ -31,12 +33,11 @@ The build writes the finished PDF to `case-studies/os.pdf` and intermediate type
 
 | Location | Purpose |
 |---|---|
-| `manuscript.json` | Page order, titles, decks, paragraphs, captions, tables, image crops and figure references |
+| `manuscript.json` | Page order, titles, decks, paragraphs, captions, tables and figure references |
 | `plates/` | Editable SVG figures and the vector PDFs embedded in the publication |
 | `art/` | Closing architectural artwork and its art direction |
-| `screens/` | Executed demonstration captures used as publication images |
 
-The native GL SDK scene capture, `screens/laplacianos-sdk-demo.png`, comes from executing the supplied desktop demonstration into a 1280 × 800 framebuffer. Its panel labels and displayed values are demonstration fixtures, not benchmark data. Preserve that distinction when updating its caption or surrounding text.
+The native boot plate contains selected serial messages from the x86-64 and AArch64 boots. Numeric specimens in the engineering figures use explicit inputs and results; retain those contracts when editing them. The portfolio card uses a crop of the publication’s opening architecture view.
 
 ## Optional figure regeneration
 
@@ -44,6 +45,10 @@ The existing plate PDFs are sufficient to build the document. To regenerate figu
 
 ```sh
 python case-studies/source/laplacianos/plates/generate_kernel_plates.py
+python case-studies/source/laplacianos/plates/generate_ecosystem_plate.py
+python case-studies/source/laplacianos/plates/generate_native_plates.py
+python case-studies/source/laplacianos/plates/generate_layer0_theory_plates.py
+python case-studies/source/laplacianos/plates/generate_native_wasm_plate.py
 python case-studies/source/laplacianos/plates/generate_prediction_plates.py
 python case-studies/source/laplacianos/plates/generate_graphics_plates.py
 ```
