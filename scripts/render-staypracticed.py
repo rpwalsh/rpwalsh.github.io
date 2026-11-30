@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Compose the StayPracticed case study from its manuscript and architectural plates.
+
+Dependencies: reportlab, PyMuPDF. Diagrams are embedded as vector PDF.
+Run from any directory: python scripts/render-staypracticed.py
+"""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+import fitz
+from reportlab import rl_config
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_LEFT
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.utils import ImageReader
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen import canvas
+from reportlab.platypus import Paragraph
+
+rl_config.useA85 = False
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / 'case-studies/source/staypracticed'
+PLATES = SOURCE / 'plates'
+ART = SOURCE / 'art'
+OUTPUT = ROOT / 'case-studies/stay.pdf'
+TMP = ROOT.parent / 'tmp/pdfs/staypracticed'
+TMP.mkdir(parents=True, exist_ok=True)
+
+FONT_ROOT = Path('/usr/share/fonts/truetype')
+for name, file in {
+    'Text': 'noto/NotoSerif-Regular.ttf',
+    'Text-Bold': 'noto/NotoSerif-Bold.ttf',
+    'Text-Italic': 'noto/NotoSerif-Italic.ttf',
+    'Body': 'liberation/LiberationSerif-Regular.ttf',
+    'Body-Bold': 'liberation/LiberationSerif-Bold.ttf',
+    'Body-Italic': 'liberation/LiberationSerif-Italic.ttf',
+    'Sans': 'open-sans/OpenSans-Regular.ttf',
+    'Sans-Bold': 'open-sans/OpenSans-Semibold.ttf',
+    'Mono': 'dejavu/DejaVuSansMono.ttf',
+}.items():
+    pdfmetrics.registerFont(TTFont(name, str(FONT_ROOT / file)))
+pdfmetrics.registerFontFamily('Text', normal='Text', bold='Text-Bold', italic='Text-Italic', boldItalic='Text-Bold')
+pdfmetrics.registerFontFamily('Body', normal='Body', bold='Body-Bold', italic='Body-Italic', boldItalic='Body-Bold')
+pdfmetrics.registerFontFamily('Sans', normal='Sans', bold='Sans-Bold', italic='Sans', boldItalic='Sans-Bold')
+
+W, H = 612, 792
+M, CW, GAP = 42, 528, 24
+COL = (CW - GAP) / 2
+INK = colors.HexColor('#22343b')
+TEAL = colors.HexColor('#247b77')
+MUTED = colors.HexColor('#596971')
+RULE = colors.HexColor('#c5cfce')
+PAPER = colors.HexColor('#fcfbf8')
+
+styles = {
+    'body': ParagraphStyle('body', fontName='Body', fontSize=11, leading=15, textColor=INK,
+        alignment=TA_LEFT, firstLineIndent=36, spaceBefore=0, spaceAfter=0,
+        allowWidows=0, allowOrphans=0, splitLongWords=False, hyphenationLang=None),
+    'deck': ParagraphStyle('deck', fontName='Sans', fontSize=11.6, leading=16.2, textColor=MUTED),
+    'caption': ParagraphStyle('caption', fontName='Sans', fontSize=9, leading=12.5, textColor=MUTED),
+    'table': ParagraphStyle('table', fontName='Sans', fontSize=9.1, leading=12.5, textColor=INK),
+    'tablehead': ParagraphStyle('tablehead', fontName='Sans-Bold', fontSize=8.1, leading=11, textColor=TEAL),
+}
+
+def plain(text):
+    return text.replace('\u2014', '. ').replace('\u2013', '-').replace('\u2011', '-')
+
+def markup(text):
+    """Escape text without forcing words or line endings to stay together."""
+    return escape(plain(text))
+
+def pdraw(c, text, x, top, width, style='body'):
+    p = Paragraph(markup(text), styles[style])
+    _, h = p.wrap(width, 2000)
+    p.drawOn(c, x, H-top-h)
+    return top+h
+
+def small(c, text, x, top, size=8, color=TEAL, font='Sans-Bold', tracking=0):
+    c.saveState()
+    c.setFillColor(color)
+    t=c.beginText(x,H-top-size)
+    t.setFont(font,size)
+    if tracking: t.setCharSpace(tracking)
+    t.textOut(text)
+    c.drawText(t)
+    c.restoreState()
+
+def line(c,x1,y1,x2,y2,color=RULE,width=.5):
+    c.setStrokeColor(color);c.setLineWidth(width)
+    c.line(x1,H-y1,x2,H-y2)
+
+def header(c, number, kicker):
+    c.setFillColor(PAPER);c.rect(0,0,W,H,fill=1,stroke=0)
+    small(c,'SARAH MACKENZIE WALSH',M,25,7.5,INK,tracking=.8)
+    small(c,'STAYPRACTICED',W-M-110,25,7.5,TEAL,tracking=.65)
+    line(c,M,45,W-M,45)
+    small(c,kicker.upper(),M,61,8,TEAL,tracking=1)
+    line(c,M,750,W-M,750)
+    small(c,'ENGINEERING CASE STUDY',M,761,7.2,MUTED,tracking=.5)
+    small(c,'NOVEMBER 2026',258,761,7.2,MUTED,tracking=.5)
+    small(c,str(number).zfill(2),W-M-14,758,10.5,INK)
+
+def title(c, text, top=82, cover=False):
+    size=31 if cover else 24.5
+    st=ParagraphStyle('title',fontName='Text',fontSize=size,leading=size*1.16,textColor=INK)
+    p=Paragraph(markup(text).replace('\n','<br/>'),st)
+    _,height=p.wrap(CW,2000)
+    p.drawOn(c,M,H-top-height)
+    return top+height
+
+def flow(texts, top, height, draw=None):
+    st=copy.copy(styles['body'])
+    work=[Paragraph(markup(t),st) for t in texts]
+    bottoms=[]
+    for x in [M,M+COL+GAP]:
+        y=top
+        while work:
+            p=work[0]
+            _,ph=p.wrap(COL,2000)
+            if ph <= top+height-y+.05:
+                if draw:p.drawOn(draw,x,H-y-ph)
+                y+=ph+st.spaceAfter
+                work.pop(0)
+            else:
+                parts=p.split(COL,top+height-y)
+                if len(parts)>1:
+                    part=parts[0];_,ph=part.wrap(COL,2000)
+                    if draw:part.drawOn(draw,x,H-y-ph)
+                    y+=ph
+                    work=parts[1:]+work[1:]
+                break
+        bottoms.append(y)
+    return work,bottoms
+
+def columns(c,texts,top,bottom=732):
+    available=bottom-top
+    remaining,_=flow(texts,top,available)
+    if remaining:
+        raise ValueError(f'Text overflow: {len(remaining)} paragraphs remain at top {top:.1f}; first: {remaining[0].getPlainText()[:70]}')
+    lo,hi=30,available
+    for _ in range(18):
+        mid=(lo+hi)/2
+        left,_=flow(texts,top,mid)
+        if left:lo=mid
+        else:hi=mid
+    _,bottoms=flow(texts,top,hi+.15,draw=c)
+    return max(bottoms)
+
+overlays=[]
+def plate(page,path,top,height):
+    path=PLATES/path
+    if not path.exists():
+        raise FileNotFoundError(path)
+    overlays.append({'page':page,'rect':[M,top,M+CW,top+height],'file':str(path)})
+    return top+height
+
+def table(c,top,headers,rows,widths=None):
+    widths=widths or [CW*.32,CW*.68]
+    xs=[M]
+    for w in widths:xs.append(xs[-1]+w)
+    for i,head in enumerate(headers):pdraw(c,head.upper(),xs[i]+7,top+7,widths[i]-14,'tablehead')
+    y=top+28
+    line(c,M,y,W-M,y,TEAL,.8)
+    for row in rows:
+        pars=[Paragraph(markup(t),styles['table']) for t in row]
+        hs=[p.wrap(widths[i]-14,2000)[1] for i,p in enumerate(pars)]
+        rh=max(hs)+26
+        for i,p in enumerate(pars):p.drawOn(c,xs[i]+7,H-y-13-hs[i])
+        y+=rh;line(c,M,y,W-M,y)
+    return y
+
+def closing_art(c,top,bottom=736):
+    artwork=ImageReader(str(ART/'portable-practice-workshop.jpg'))
+    iw,ih=artwork.getSize()
+    scale=min(CW/iw,(bottom-top)/ih)
+    width,height=iw*scale,ih*scale
+    c.drawImage(artwork,M+(CW-width)/2,H-bottom,width=width,height=height)
+    return bottom
+
+def closing_columns(c,texts,top,bottom=472):
+    ends=[]
+    for x,group in [(M,texts[:2]),(M+COL+GAP,texts[2:])]:
+        y=top
+        for text in group:
+            y=pdraw(c,text,x,y,COL)
+        ends.append(y)
+    if max(ends)>bottom:
+        raise ValueError('Closing text exceeds its artwork boundary')
+    return max(ends)
+
+def compose():
+    data=json.loads((SOURCE/'manuscript.json').read_text())
+    overlays.clear()
+    c=canvas.Canvas(str(TMP/'typeset.pdf'),pagesize=(W,H),pageCompression=1,invariant=1)
+    pdf_title='StayPracticed - Engineering against skill atrophy'
+    c.setTitle(pdf_title)
+    c.setAuthor('Sarah Mackenzie Walsh')
+    c.setSubject('An illustrated engineering case study of the StayPracticed training product')
+    c.setCreator('StayPracticed')
+    report=[]
+    for i,page in enumerate(data['pages']):
+        header(c,i+1,page['kicker'])
+        t=title(c,page['title'],cover=i==0)
+        t=pdraw(c,page['deck'],M,t+11,CW,'deck')+17
+        figure_top=t
+        if page.get('plate'):
+            t=plate(i,page['plate'],t,page['plate_height'])
+        elif page.get('table'):
+            table_spec=page['table']
+            t=table(c,t,table_spec['headers'],table_spec['rows'],table_spec.get('widths'))
+        if page.get('caption'):
+            t=pdraw(c,page['caption'],M,t+7,CW,'caption')+13
+        else:
+            t+=18
+        if page.get('closing_art'):
+            body_bottom=closing_columns(c,page['paragraphs'],t,bottom=472)
+            end=closing_art(c,body_bottom+14)
+        else:
+            end=columns(c,page['paragraphs'],t)
+        report.append({'page':i+1,'title':page['title'],'figure_top':round(figure_top,1),'text_top':round(t,1),'content_bottom':round(end,1),'words':len(' '.join(page['paragraphs']).split())})
+        c.bookmarkPage(f'section-{i+1}')
+        c.addOutlineEntry(page['title'],f'section-{i+1}',level=0,closed=False)
+        c.showPage()
+    c.save()
+    doc=fitz.open(TMP/'typeset.pdf')
+    for o in overlays:
+        with fitz.open(o['file']) as fig:
+            doc[o['page']].show_pdf_page(fitz.Rect(o['rect']),fig,0,keep_proportion=True,overlay=True)
+    metadata=doc.metadata
+    metadata.update({'title':pdf_title,'author':'Sarah Mackenzie Walsh','creator':'StayPracticed','producer':'StayPracticed','creationDate':'','modDate':''})
+    doc.set_metadata(metadata)
+    doc.save(OUTPUT,garbage=4,deflate=True)
+    (TMP/'layout.json').write_text(json.dumps(report,indent=2))
+    print(json.dumps({'output':str(OUTPUT),'pages':len(doc),'layout':report},indent=2))
+
+if __name__=='__main__':compose()

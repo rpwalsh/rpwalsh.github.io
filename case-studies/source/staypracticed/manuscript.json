@@ -1,0 +1,271 @@
+{
+  "title": "StayPracticed: Engineering against skill atrophy",
+  "author": "Sarah Mackenzie Walsh",
+  "pages": [
+    {
+      "kicker": "The product",
+      "title": "Engineering against\nskill atrophy",
+      "deck": "Private practice, local execution and a complete training system for juniors through architects.",
+      "plate": "local-control-section.pdf",
+      "plate_height": 248,
+      "caption": "Learning happens on the learner’s machine. The hosted service manages accounts, access and delivery.",
+      "paragraphs": [
+        "I built StayPracticed to sell the engineering training I wished my juniors and teammates had when we worked in big tech. It is a finished, self-service product: 22 training areas, executable exercises, engineering simulations and a practice system that identifies what to work on next.",
+        "Its purpose is to counter AI-induced skill atrophy by keeping engineers active in the work. Learners predict behavior, produce code, run tests, repair failures and return to skills after time has passed. Assistance is recorded. Writing a complete solution and finishing a supplied starter produce different evidence.",
+        "I placed execution and detailed learning history on the learner’s device. Browser runtimes, a paired native connector and an air-gapped workstation share a common execution contract. Cloudflare handles the smaller commercial boundary: identity, authorized content and deliberately limited progress continuity.",
+        "The product also separates revenue from my daily availability. Subscription and pack purchases, access decisions and content fulfillment are automated. Five years of DLC are preloaded for scheduled release. The result is a training business delivered through software, with the curriculum, scheduled releases and customer workflows already implemented."
+      ]
+    },
+    {
+      "kicker": "Curriculum and audience",
+      "title": "A curriculum for a working career",
+      "deck": "Twenty ordered subjects and two security tracks cover the progression from first functions to system ownership.",
+      "table": {
+        "headers": [
+          "Area",
+          "Subjects"
+        ],
+        "widths": [
+          156,
+          372
+        ],
+        "rows": [
+          [
+            "Languages and data",
+            "JavaScript, TypeScript, Python, SQL, PHP"
+          ],
+          [
+            "Application development",
+            "React, Angular, Node.js, ASP.NET Core"
+          ],
+          [
+            "Native languages",
+            "C, C++, C#, Go, Rust"
+          ],
+          [
+            "Engineering disciplines",
+            "Frontend, Backend, Middleware, Architecture"
+          ],
+          [
+            "Model and agent systems",
+            "LLM and RAG engineering, Agentic programming"
+          ],
+          [
+            "Security tracks",
+            "Application Security, Security Research"
+          ]
+        ]
+      },
+      "paragraphs": [
+        "The ordered catalog contains 400 units across 20 subjects. Application Security and Security Research add 17 authored labs. Each course unit connects a prediction, an implementation task, tests, a different independent exercise and retrieval review. The curriculum supplies the instruction, starter material, worked examples, fixtures and explanations needed to learn without booking time with an instructor.",
+        "A junior can begin with the difference between returning a value and printing it. The first JavaScript tasks test zero, negative values, equality and changed input order. Later work makes ownership concrete: an Angular exercise progresses from replacing one row by stable identity to reconciling entire collections, including duplicate detection and removal.",
+        "At the architecture end, a rollback exercise asks what happens when new code has already written a state the old code cannot read. The learner must stop unsupported writes, inspect the stored values and establish a valid semantic bridge before reverting the binary. Its criteria reject silently turning pending-review into closed. A companion Python task restores a previous snapshot only when the current revision is the one being rolled back. Its tests preserve newer state and reject a restoration that aliases the old snapshot.",
+        "The practice profile captures stack, role, rusty areas, recent experience and available time. Optional calibration uses short adaptive tasks to place the learner and inspect gaps. Experienced engineers can demonstrate a specific skill from an empty editor; beginners receive the preparation needed to attempt it. This makes one catalog useful across a working career."
+      ]
+    },
+    {
+      "kicker": "The learning engine",
+      "title": "Make independence observable",
+      "deck": "The trainer changes the support available, records what was used and schedules a later check.",
+      "table": {
+        "headers": [
+          "Coding mode",
+          "Available support"
+        ],
+        "widths": [
+          112,
+          416
+        ],
+        "rows": [
+          [
+            "Learn",
+            "Starter, hints, reference, autocomplete and worked answer; no timer"
+          ],
+          [
+            "Practice",
+            "Guided practice with progressive hints and an available worked answer"
+          ],
+          [
+            "Fluency",
+            "Starter and visible test source; learning aids withdrawn"
+          ],
+          [
+            "Blank page",
+            "Empty editable files with visible test source"
+          ],
+          [
+            "Simulation",
+            "Empty editable files; tests run while their source is withheld"
+          ]
+        ]
+      },
+      "paragraphs": [
+        "A mode is fixed for the attempt. The session records predictions, test results, hints, documentation, solution reveal and external coaching. Grading uses those events and the authored test criteria. A passing test contributes evidence to the skills it actually exercises; composition requires a test that explicitly joins concepts. Repeatedly clicking Run does not manufacture mastery.",
+        "The model keeps ten dimensions: knowledge, recognition, recall, application, composition, debugging, transfer, speed, retention and independence. An initial self-report establishes a starting point. Producing working code, committing to an expected result before execution and recognizing an answer then contribute different observations. Independent production requires an empty editor and an unassisted solution.",
+        "Timing uses active problem-solving time and stops at the first green test run. Once enough independent history exists, the speed estimate compares relevant work with the learner’s recent median. Paused time is excluded. Recovering a draft preserves the attempt and its original assistance history.",
+        "Authored transfer tasks change the demand. One JavaScript pair moves from synchronous subscription ownership to asynchronous draft validation. A stale result must still resolve for its original caller, yet cannot publish over the current revision. The learner has to carry an ownership rule across time, beyond reproducing the syntax of a promise.",
+        "Coding reviews advance only after an independent production check spans the scheduled gap. A same-day successful repetition does not push the next review into the future. Reading activities and engineering boards keep separate review records, so answering recognition questions cannot postpone writing code again. A failed production check brings the skill back tomorrow. Retention follows time since successful coding recall; reading an explanation does not reset that clock. The trainer chooses useful follow-up work without requiring me to inspect each learner’s history."
+      ]
+    },
+    {
+      "kicker": "Local computation",
+      "title": "Execution belongs to the learner",
+      "deck": "One exercise session can use browser or native capabilities while retaining the same code and learning record.",
+      "plate": "runtime-section.pdf",
+      "plate_height": 208.5,
+      "caption": "Runtime adapters return typed execution and test results to the same learning engine.",
+      "paragraphs": [
+        "The learning engine depends on a language contract for execution, tests, formatting, linting, diagnostics and optional tracing. A stable runtime delegate selects an implementation from the subject, the learner’s entitlement and the available capabilities. Switching engines preserves the exercise session and editor files. The interface does not need a separate learning policy for every compiler.",
+        "JavaScript runs in a disposable browser worker. Python uses CPython compiled to WebAssembly through Pyodide. TypeScript is checked by the bundled compiler before its tests can pass, while supported framework exercises use local transforms and assets. The parent owns execution deadlines: a blocked worker can be terminated and replaced for the next attempt. Mounted DOM assessments use a separate document with cooperative guards and cleanup.",
+        "From the browser, native work reaches installed toolchains through a paired loopback connector. The bridge checks the exact host and product origin, requires explicit local approval and verifies device-bound authority. Its protocol exposes typed runtime operations with a supplied workspace. A global queue admits one active job and four waiting jobs across connected sessions. The bridge validates entry points, filenames and execution budgets before admitting a job. Queue and output limits bound the remaining work.",
+        "A receipt binds the owner, request identifier and payload hash. An identical retry refers to the existing job; reusing its identifier with different code is a conflict. Revocation cancels active work and clears queued jobs. Ownership is checked again before a result can be published, preventing a late response from becoming an attempt in a replacement session.",
+        "These decisions keep the expensive inner loop beside the learner. Compiling, testing and inspecting results do not require a hosted execution fleet. Browser practice, real native tools and disconnected desktop work remain coherent parts of one product."
+      ]
+    },
+    {
+      "kicker": "Disconnected operation",
+      "title": "Carry the classroom across an air gap",
+      "deck": "The workstation exchanges authenticated files for renewal and updates, then runs practice locally.",
+      "plate": "offline-transfer.pdf",
+      "plate_height": 208.5,
+      "caption": "A request and encrypted update cross the gap. The workstation’s private key stays on its device.",
+      "paragraphs": [
+        "The Pro workstation makes disconnected practice an explicit product workflow. Initial online activation installs the trusted signing key. The learner obtains the required runtime and content, then works from the local application. A separate connected machine can obtain updates for the offline device. Exercise execution, detailed history and the working files remain on that workstation throughout the exchange.",
+        "An update request contains the device identity, a fresh nonce, an ephemeral P-256 public key and the installed content identity. Its private key stays in protected local storage. The connected account submits the request and receives an update encrypted with a key derived through ECDH. AES-GCM encrypts the payload; Ed25519 signs the manifest and the lease.",
+        "Import checks the device and nonce, signature, authenticated payload, account generation, content hash and supported versions. It also rejects removal or downgrade of an installed pack. Successful import consumes the pending request. Encryption at rest uses a random AES-GCM key and an authenticated context of issuer, device, profile and history generation. OS encrypted storage protects the key and pending request. The application refuses a plaintext key-storage fallback.",
+        "The request and update envelope have a 24-hour transfer window. Offline authority lasts up to 30 days, bounded by the paid-through date. When the installed immutable content is unchanged, renewal replaces the lease without retransmitting the pack. A changed release arrives as a compressed replacement whose contents must pass verification before installation. The importer caps the encrypted update at 12 MiB and expanded content at 40 MiB. Bounded decompression keeps transferred files within the expected content budget.",
+        "The history store has its own lifetime. A lease expiring does not erase the learner’s SQLite record or permanent pack ownership. This gives disconnected installations new material while preserving a learner’s accumulated work beyond a paid access interval."
+      ]
+    },
+    {
+      "kicker": "Privacy and continuity",
+      "title": "Keep the work. Synchronize the evidence.",
+      "deck": "Local attempts and cloud continuity use different records, with a transactional boundary between them.",
+      "plate": "progress-replay-section.pdf",
+      "plate_height": 208.5,
+      "caption": "Detailed attempts remain local. Canonical observations rebuild progress on another authorized device.",
+      "paragraphs": [
+        "Browser progress lives in IndexedDB; desktop progress lives in SQLite. Attempts retain their events and final source beside drafts and preferences. When cloud continuity is enabled, the replica constructs a separate record from observation inputs and bounded completion metrics. The wire format excludes source files, drafts, raw events, compiler output and computed mastery.",
+        "An answer commits local evidence, its current projection and the outgoing record together. Only then does synchronization begin. A failed network call leaves durable work in the outbox. Network requests do not hold the local practice lock, so the learner can complete another task while an earlier upload is in flight.",
+        "Each mutation carries stable identity, device sequence, profile generation and content and learning-model versions. D1 deduplicates the same mutation, rejects changed content under a reused identifier and assigns canonical order. The server rejects a mutation from a stale profile generation, so an old device cannot write into a different history.",
+        "After a response, the client rereads local state and replays canonical inputs followed by unsent local observations. It reconstructs mastery and review schedules from that sequence. The originating device keeps its full attempts; another device receives completion summaries. Reconciliation preserves new answers alongside existing drafts and local preferences.",
+        "Uploads contain at most 100 records and 512 KiB of UTF-8 data. The client measures both limits without shortening observations to fit; an oversized record remains local. Visible, online tabs coordinate synchronization, debounce new evidence and back off when idle. The architecture supports continuity without building a central archive of learners’ code. Privacy, reliable local saves and restrained cloud traffic follow from the same record design."
+      ]
+    },
+    {
+      "kicker": "MCP and assisted learning",
+      "title": "Teach through MCP. Preserve the practice.",
+      "deck": "External assistants can retrieve authored teaching while independent performance remains an application-owned record.",
+      "plate": "coaching-boundary.pdf",
+      "plate_height": 208.5,
+      "caption": "Public discovery and authorized coaching expose teaching capabilities with separate access rules.",
+      "paragraphs": [
+        "The public MCP endpoint offers authored teaching, project paths, starter workspaces, released daily challenges and selected security samplers. It removes account credentials before dispatch, so public discovery has no learner identity to inspect. An assistant can help someone find the free JavaScript material and begin a defined project through the existing tools.",
+        "Member coaching uses a separate endpoint with resource-bound OAuth tokens. Consent requires a recent passkey verification; authorization uses PKCE. Teaching access and synchronized-history access are separate scopes. Verified accounts on every plan can connect for JavaScript coaching. Broader subject coaching follows the Plus and Pro entitlements. The account interface can revoke a connection, removing its consent, unexchanged codes and tokens together. Every subsequent request rechecks the current account and its access.",
+        "A practice tool returns an authored prompt, editable starter and permitted test contracts. Reference solutions, hidden tests and research holdouts stay outside that response. Optional history access returns a bounded set of recent completion summaries for the consenting account. Tools cannot execute code, read learner files, submit answers or change progress.",
+        "An assisted practice link marks the resulting attempt as externally coached. That event survives draft recovery and completion retry. The learning model gives the coached attempt no mastery observations; a later fresh, unaided task provides the independent evidence. The conversation can explain the material; a separate attempt demonstrates the learner’s independent ability.",
+        "This gives MCP a useful commercial and educational role. Public tools make the free entry path discoverable, while member tools extend the authored curriculum into an approved assistant. The trainer continues to own execution, assessment and review. The offline workstation keeps those functions available without a live assistant connection."
+      ]
+    },
+    {
+      "kicker": "Cloudflare economics",
+      "title": "Design around the free tier",
+      "deck": "The cloud serves the business boundary while repeated learning work stays on the device.",
+      "table": {
+        "headers": [
+          "Workload",
+          "Previous",
+          "Current"
+        ],
+        "widths": [
+          232,
+          148,
+          148
+        ],
+        "rows": [
+          [
+            "Empty progress pull",
+            "48 SQL statements",
+            "9 SQL statements"
+          ],
+          [
+            "One Python exercise",
+            "8.44 MB read",
+            "30.1 KB read"
+          ],
+          [
+            "First idle hour",
+            "240 API requests",
+            "6 API requests"
+          ]
+        ]
+      },
+      "caption": "Local handler and browser scheduler measurements of the implemented cost reductions.",
+      "paragraphs": [
+        "Cloudflare Pages serves the public site and static runtime assets. The route manifest sends only account, API and assistant operations through Functions. Static requests therefore avoid the metered execution path. Code execution and grading consume the learner’s browser or native CPU, with no hosted compiler fleet or model-inference service to pay for on each attempt.",
+        "The design budgets against 100,000 free Worker requests per day and 10 milliseconds of CPU per invocation. D1’s free allowance provides five million rows read and 100,000 written each day. R2’s included standard storage and operations support private distribution. This keeps repeated practice from consuming a matching volume of metered server work.",
+        "The static build enforces a 20,000-file ceiling and a 25 MiB limit per asset. It also rejects paid teaching material in the public Free catalog. Runtime assets are packaged with the product, while protected paid exercises remain in private R2. Public delivery and paid content use separate build outputs and delivery paths.",
+        "Commercial artifacts are compiled before publication. A selected exercise reads a small immutable object instead of parsing a whole language catalog. Verified client reuse is scoped to the account, history generation, content revision and endpoint. Concurrent requests deduplicate. Exercise and assistance bytes have separate delivery paths, preserving both the learning boundary and a smaller download. Public installer manifests cache briefly, while hash-qualified installers use long-lived caching. A warm download can avoid R2 reads. Account data and paid curriculum retain private response policies. For public pages and static assets, routing removes the Function invocation altogether.",
+        "Progress uploads debounce and batch. Idle reconciliation backs off from five to thirty minutes and stops in hidden or offline tabs. The scheduler’s first idle hour uses three account-and-progress reconciliations. Steady empty pulls write no D1 rows. Account revalidation preserves current membership checks without repeated schema inspection.",
+        "MCP reads bounded coaching shards and has aggregate request budgets. Offline renewals reuse an installed content hash, while changed updates use precompressed objects. Publication uploads immutable artifacts before changing the discovery pointer. The resulting cloud budget supports accounts and delivery; learners supply the repeated execution capacity."
+      ]
+    },
+    {
+      "kicker": "Automated commerce and releases",
+      "title": "A product that sells and serves itself",
+      "deck": "Self-service accounts, subscriptions, purchased material and scheduled delivery form one operating model.",
+      "table": {
+        "headers": [
+          "Product layer",
+          "Automated behavior"
+        ],
+        "widths": [
+          152,
+          376
+        ],
+        "rows": [
+          [
+            "Free entry",
+            "Daily JavaScript, public teaching and a Free passkey account"
+          ],
+          [
+            "Membership",
+            "Web, Plus and Pro authorize progressively broader capabilities"
+          ],
+          [
+            "Account controls",
+            "Passkeys, recovery, subscription changes and account deletion"
+          ],
+          [
+            "Content ownership",
+            "Purchased packs and qualifying paid release periods establish ownership"
+          ],
+          [
+            "Scheduled delivery",
+            "Prepared content becomes available at its release timestamp"
+          ]
+        ]
+      },
+      "paragraphs": [
+        "Free JavaScript provides a complete starting path without a payment card. Daily challenges and public teaching can be explored before sign-in; a passkey account opens the core Free curriculum. Web adds browser subjects, Plus adds compatible local execution, and Pro adds the offline workstation. Account tools handle sign-up, recovery, plan changes and cancellation.",
+        "Checkout records the selected product, price and discount before creating the Stripe checkout. Retries use that stored offer and an idempotency key. Verified events settle the purchase against its account and grant the corresponding access. Later catalog or campaign changes leave the customer’s accepted offer intact.",
+        "Practice Pack ownership is distinct from the current runtime plan. Purchased packs and releases falling inside qualifying paid Pro or Drops Pass periods become permanent library entries. The grant checks historical paid intervals, so an eligible release reaches the library even when the member returns after that subscription has ended. The product evaluates execution access separately for each item. Restoring the tier unlocks owned material without another purchase.",
+        "Five years of DLC are preloaded with release timestamps. The build prepares offline snapshots for future release boundaries; the server selects the eligible snapshot when requested. Each release becomes available on schedule through the same delivery path used for the rest of the curriculum.",
+        "Server-side entitlements control protected delivery and native authorization. A plan selected in the interface cannot grant itself access. The learner receives the capability and material their account has purchased, while the same deterministic tests and practice rules apply at every tier.",
+        "The business therefore has several automated entry points: recurring membership, individual packs and scheduled releases. Billing controls access; it does not alter grading, skill estimates or language behavior. The software carries the routine transaction from discovery to authorized practice, allowing the curriculum to earn revenue while I work elsewhere."
+      ]
+    },
+    {
+      "kicker": "The result",
+      "title": "Engineering experience, packaged to run",
+      "deck": "A finished training product with private computation, a prepared release catalog and automated fulfillment.",
+      "closing_art": "portable-practice-workshop.jpg",
+      "paragraphs": [
+        "StayPracticed turns the training I wanted for my teams into a product that learners can use independently. Juniors can build the fundamentals. Working engineers can recover a rusty skill or change stacks. Architects can practice consistency, ownership, failure and migration decisions through explicit tasks with observable results.",
+        "The product asks learners to do the work: predict, implement, test, repair and return later. Its modes withdraw support, its records retain assistance, and its review schedules require another independent attempt after time has passed. Optional MCP coaching fits around that system while keeping coached completion separate from independent production.",
+        "I owned the curriculum model, runtime architecture, local storage, synchronization, identity, content distribution and commerce. These decisions reinforce one another. Local execution protects the working material and removes cloud compute from the practice loop. Small hosted records support continuity. Signed content and device authority make disconnected use part of the same product.",
+        "The commercial result is a self-service revenue stream built around reusable training material. Five years of DLC are already prepared for timed release. Accounts, payment, entitlements and delivery run through the application. Learners get a complete practice system. I retain a finished product that runs in the background."
+      ]
+    }
+  ]
+}
