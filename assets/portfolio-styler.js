@@ -64,6 +64,18 @@ export const portfolioStyles = {
     "paddingBlock": "clamp(1rem,1.7vw,1.5rem) !important",
     "paddingInline": "clamp(1rem,1.7vw,1.5rem)"
   },
+  "actionPink": {
+    "--portfolio-action-accent": "#ef91bd",
+    "--portfolio-action-rgb": "239,145,189"
+  },
+  "actionTeal": {
+    "--portfolio-action-accent": "#67c8bd",
+    "--portfolio-action-rgb": "103,200,189"
+  },
+  "actionGold": {
+    "--portfolio-action-accent": "#d9b66f",
+    "--portfolio-action-rgb": "217,182,111"
+  },
   "root": {
     "&[data-portfolio-route=portfolio]": {
       "background": "#120f13",
@@ -508,16 +520,27 @@ export const portfolioStyles = {
     "boxSizing": "border-box",
     "width": "100%",
     "minHeight": "42px",
-    "background": "rgba(244,237,242,.06)",
-    "border": "1px solid rgba(244,237,242,.26)",
+    "background": "rgba(var(--portfolio-action-rgb),.035)",
+    "border": "1px solid var(--portfolio-action-accent)",
     "borderRadius": "0.4rem",
     "padding": "0.55rem 0.8rem",
-    "color": "#d9c5a7",
+    "color": "#ffffff",
     "fontSize": "0.95rem",
     "fontWeight": 600,
     "lineHeight": 1.2,
     "textAlign": "center",
-    "whiteSpace": "nowrap"
+    "whiteSpace": "nowrap",
+    "boxShadow": "0 0 0 rgba(var(--portfolio-action-rgb),0)",
+    "transition": "background 220ms ease, box-shadow 220ms ease, transform 220ms ease, border-color 220ms ease",
+    "&:hover": {
+      "background": "rgba(var(--portfolio-action-rgb),.15)",
+      "boxShadow": "0 0 18px rgba(var(--portfolio-action-rgb),.24), inset 0 0 12px rgba(var(--portfolio-action-rgb),.07)",
+      "transform": "translateY(-2px)"
+    },
+    "&:active": {
+      "transform": "translateY(0) scale(.98)",
+      "background": "rgba(var(--portfolio-action-rgb),.22)"
+    }
   },
   "cardFooter": {
     "display": "block",
@@ -543,12 +566,22 @@ export const portfolioStyles = {
     "flex": "1 1 7.5rem",
     "minWidth": 0,
     "&:hover": {
-      "opacity": 0.9
+      "opacity": 1,
+      "& span": {
+        "background": "rgba(var(--portfolio-action-rgb),.15)",
+        "boxShadow": "0 0 18px rgba(var(--portfolio-action-rgb),.24), inset 0 0 12px rgba(var(--portfolio-action-rgb),.07)",
+        "transform": "translateY(-2px)"
+      }
     },
     "&:focus-within": {
-      "outline": "2px solid #67c8bd",
-      "outlineOffset": 3,
-      "borderRadius": "0.4rem"
+      "outline": "2px solid var(--portfolio-action-accent)",
+      "outlineOffset": "3px"
+    },
+    "&:active": {
+      "& span": {
+        "transform": "translateY(0) scale(.98)",
+        "background": "rgba(var(--portfolio-action-rgb),.22)"
+      }
     }
   },
   "heroButton": {
@@ -562,19 +595,31 @@ export const portfolioStyles = {
       "boxSizing": "border-box",
       "width": "100%",
       "minHeight": "42px",
-      "background": "rgba(244,237,242,.06)",
-      "border": "1px solid rgba(244,237,242,.26)",
+      "background": "rgba(var(--portfolio-action-rgb),.035)",
+      "border": "1px solid var(--portfolio-action-accent)",
       "borderRadius": "0.4rem",
       "padding": "0.55rem 0.8rem",
-      "color": "#d9c5a7",
+      "color": "#ffffff",
       "fontSize": "0.95rem",
       "fontWeight": 600,
       "lineHeight": 1.2,
       "textAlign": "center",
-      "whiteSpace": "nowrap"
+      "whiteSpace": "nowrap",
+      "boxShadow": "0 0 0 rgba(var(--portfolio-action-rgb),0)",
+      "transition": "background 220ms ease, box-shadow 220ms ease, transform 220ms ease, border-color 220ms ease"
     },
     "&::part(button):hover": {
-      "background": "rgba(244,237,242,.12)"
+      "background": "rgba(var(--portfolio-action-rgb),.15)",
+      "boxShadow": "0 0 18px rgba(var(--portfolio-action-rgb),.24), inset 0 0 12px rgba(var(--portfolio-action-rgb),.07)",
+      "transform": "translateY(-2px)"
+    },
+    "&::part(button):active": {
+      "transform": "translateY(0) scale(.98)",
+      "background": "rgba(var(--portfolio-action-rgb),.22)"
+    },
+    "&::part(button):focus-visible": {
+      "outline": "2px solid var(--portfolio-action-accent)",
+      "outlineOffset": "3px"
     }
   },
   "publicationDialog": {
