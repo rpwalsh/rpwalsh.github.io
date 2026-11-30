@@ -353,53 +353,6 @@ export default {
       "risklab-mission.jpg"
     ]
   },
-  "slop": {
-    "id": "slop",
-    "title": "SlopBlocker",
-    "repo": "slopblocker",
-    "summary": "A local browser content-forensics system combining statistical text analysis, metadata inspection, video and audio signal analysis, explainable classification and user feedback.",
-    "heading": "Transparent content forensics",
-    "intro": "Classification is expressed through inspectable statistical and forensic signals.",
-    "flow": [
-      "Page content and media",
-      "Text and signal features",
-      "Weighted classification",
-      "Evidence and feedback"
-    ],
-    "architecture": "The text scorer combines stylometry, lexical statistics, repetition, sentence cadence and character forensics. Video analysis includes frame acquisition, frequency spectra, DCT anomalies, noise, periodicity and color consistency. The extension presents contributing indicators and accepts local feedback.",
-    "decision": "Named feature channels make individual classification signals inspectable. Local processing avoids shipping browsing content to a remote inference service and lets the interface present the reasons behind a score.",
-    "verification": "The repository reports held-out text AUROC of 0.919 on HC3 and 0.801 on RAID. The interface reports signals and likelihood, not proof of authorship.",
-    "refs": [
-      "src/slop-score.js",
-      "src/deepfake-detector.js",
-      "test/benchmark.mjs"
-    ],
-    "images": [
-      "slopblocker-detection.png"
-    ]
-  },
-  "receipt": {
-    "id": "receipt",
-    "title": "Receipt Wrangler (Android)",
-    "repo": "receipt_wrangler_android",
-    "summary": "A native, offline document and financial-workflow application integrating on-device OCR, duplicate scoring, receipt reconciliation, batch organization, evidence-bearing PDF reports and portable backups without cloud synchronization.",
-    "heading": "Local document lifecycle",
-    "intro": "Receipt data remains under user control from capture through correction and reporting.",
-    "flow": [
-      "Camera and document import",
-      "OCR and validation",
-      "Duplicate reconciliation",
-      "Reports and portable backup"
-    ],
-    "architecture": "The repository layer implements import, cleanup, merging, category and status changes, project organization and backup restoration. Duplicate scoring combines normalized merchants, token overlap and date comparisons. Reporting includes CSV, PDF evidence packets and specialized gig-economy financial calculations.",
-    "decision": "The application treats OCR as one stage in a larger workflow. Extracted fields can be validated and corrected, duplicate records reconciled, and the resulting financial records exported with their supporting evidence.",
-    "verification": "The Android implementation includes validator, workflow and instrumented batch-operation tests. Processing and storage remain local; exports are user-controlled.",
-    "refs": [
-      "app/src/main/java/com/walshtech/receiptwrangler/repo/ReceiptRepository.kt",
-      "app/src/main/java/com/walshtech/receiptwrangler/ocr/ReceiptOcrEngine.kt"
-    ],
-    "images": []
-  },
   "obd": {
     "id": "obd",
     "title": "Onboard Diagnostics Tool",

@@ -1,0 +1,910 @@
+BdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[ INFO]: boot/uefi-loader/src/main.rs@160: [laplacianos-loader] LaplacianOS UEFI Loader starting
+[ INFO]: boot/uefi-loader/src/main.rs@682: [laplacianos-loader] GOP mode is BLT-only; continuing without direct framebuffer
+[ INFO]: boot/uefi-loader/src/main.rs@164: [laplacianos-loader] GOP: 1280x800 stride=1280 format=blt-only addr=0x0
+[ INFO]: boot/uefi-loader/src/main.rs@452: [laplacianos-loader] Read LAPOSK.BIN: 10709912 bytes
+[ INFO]: boot/uefi-loader/src/main.rs@175: [laplacianos-loader] Kernel file loaded: 10709912 bytes
+[ INFO]: boot/uefi-loader/src/main.rs@492: [laplacianos-loader] ELF: entry=0x1f5640 phnum=6
+[ INFO]: boot/uefi-loader/src/main.rs@548: [laplacianos-loader] Kernel extent: [0x100000..0x29e6e90), merged PT_LOAD ranges=1
+[ INFO]: boot/uefi-loader/src/main.rs@557: [laplacianos-loader]   alloc range [0x100000..0x29e7000) = 10471 pages
+[ INFO]: boot/uefi-loader/src/main.rs@573: [laplacianos-loader]   alloc at 0x100000 failed (NOT_FOUND), writing in-place (boot-services fallback)
+[ INFO]: boot/uefi-loader/src/main.rs@601: [laplacianos-loader]   PT_LOAD: paddr=0x100000 filesz=0x13710f memsz=0x13710f
+[ INFO]: boot/uefi-loader/src/main.rs@601: [laplacianos-loader]   PT_LOAD: paddr=0x238000 filesz=0x3d90a memsz=0x3d90a
+[ INFO]: boot/uefi-loader/src/main.rs@601: [laplacianos-loader]   PT_LOAD: paddr=0x275910 filesz=0xc8 memsz=0xc8
+[ INFO]: boot/uefi-loader/src/main.rs@601: [laplacianos-loader]   PT_LOAD: paddr=0x276000 filesz=0x4a1840 memsz=0x2770e90
+[ INFO]: boot/uefi-loader/src/main.rs@185: [laplacianos-loader] ELF loaded: entry=0x1f5640 phys=[0x100000..0x29e6e90)
+[ INFO]: boot/uefi-loader/src/main.rs@452: [laplacianos-loader] Read LAPOSP.PKG: 817000 bytes
+[ INFO]: boot/uefi-loader/src/main.rs@193: [laplacianos-loader] Package store staged: 817000 bytes v2 entries=25 checksum=0x58d78b85bb8edb81
+[ INFO]: boot/uefi-loader/src/main.rs@203: [laplacianos-loader] RSDP addr: 0x1fb7e014
+[ INFO]: boot/uefi-loader/src/main.rs@225: [laplacianos-loader] BootInfo at 0x90000, REGIONS at 0x91000
+[ INFO]: boot/uefi-loader/src/main.rs@231: [laplacianos-loader] Preparing to exit boot services
+
+========================================
+  LaplacianOS Kernel - early boot
+========================================
+[boot] Serial console online
+[boot] Release: LaplacianOS v0.1.0 commit=8ab327b003af dirty profile=debug abi=5 pkgfmt=2 entries=25
+[boot 01/15] [#-------------------] 6% serial console
+[boot] BootInfo version=5  size=104  (expect v=5 sz=104)
+[boot] BootInfo diagnostics: 0x0x0000000000000004
+[boot]   WARN: no framebuffer
+[boot] RSDP: 0x000000001fb7e014
+[acpi] RSDP OK
+[acpi] _S5_ SLP_TYP found
+[acpi] FADT parsed
+[boot] Kernel phys: 0x100000 .. 0x00000000029e6e90
+[boot] Boot modules: 0  desc=0x0000000000000000
+[boot] Package store: 0x1dc26000  size=817000
+[boot 02/15] [##------------------] 13% bootinfo validated
+[kaslr] no slide - kernel at link-time base
+[boot] Entering GDT setup
+[boot] GDT loaded
+[boot] Entering IDT setup
+[idt] IDT loaded: exceptions + IRQ 0 (timer), 1 (kbd), 5/9/10/11/12 (pci+mouse), 7/15 (spurious), 0x80 (ring3 trap)
+[boot] IDT loaded
+[cpu_init] CPU hardening applied (NXE + available SMEP/SMAP/UMIP/FSGSBASE)
+[boot] CPU security features armed (SMEP/SMAP/NXE)
+[boot] Arming ring3 fast syscall entry
+[ring3] syscall/sysret fast path armed
+[boot 03/15] [####----------------] 20% gdt/idt/syscall gate
+[boot 04/15] [#####---------------] 26% display scanout
+[boot] Display scanout: 0x0  1280x800  stride=1280
+[phys] Region count: 127
+[phys] Total usable: 0x1f8cb000 (~504 MiB)
+[boot] Physical memory map captured
+[boot 05/15] [######--------------] 33% memory map captured
+[boot] === Registering reserved ranges ===
+[reserved]  kernel image  0x100000 .. 0x29e6e90  (41883 KiB)
+[reserved]  BootInfo struct  0x90000 .. 0x90068  (<1 KiB)
+[reserved]  memory region array  0x91000 .. 0x91be8  (2 KiB)
+[reserved]  package store  0x1dc26000 .. 0x1dced768  (797 KiB)
+[reserved] NOTE: overlap with range 1 (0x90000...0x90068)
+[reserved] NOTE: overlap with range 2 (0x91000...0x91be8)
+[reserved]  low 1 MiB (legacy)  0x0 .. 0x100000  (1024 KiB)
+[reserved]  RSDP page  0x1fb7e000 .. 0x1fb7f000  (4 KiB)
+[reserved] Total reserved ranges: 6
+[reserved] Gross reserved bytes:  0x2ab0248 (~42 MiB)
+[boot] === End reserved ranges ===
+[boot 06/15] [########------------] 40% reserved ranges
+[boot] Frame allocator initialized
+[boot] First safe frame: 0x00000000029e7000
+[frame_alloc] tracked segments:    6
+[frame_alloc] total managed frames:118847
+[frame_alloc] allocated now:       1
+[frame_alloc] remaining:           118846
+[frame_alloc] high-water mark:     1
+[frame_alloc] skipped (reserved):  10380
+[frame_alloc] free pool:           ~464 MiB
+[boot 07/15] [#########-----------] 46% frame allocator ready
+[paging] === Page Table Diagnostics ===
+[paging] CR3 (raw):       0x000000001fc01000
+[paging] PML4 phys base:  0x000000001fc01000
+[paging] Status: using UEFI/loader identity map
+[paging] Next: build kernel-owned tables (future pass)
+[paging] === End Paging Diagnostics ===
+[page_table] IA32_EFER.NXE enabled
+[boot] Paging map limit discovered: 0x1fef4000 (~510 MiB)
+[page_table] === Building kernel page tables ===
+[page_table] Identity map limit: 0x20000000 (512 MiB)
+[page_table] 2 MiB pages needed: 256
+[page_table] Frames allocated for tables: 3
+[page_table] Total mapped: 0x20000000 (512 MiB)
+[page_table] New PML4 at: 0x00000000029e8000
+[boot] Page tables built: PML4=0x29e8000  frames=3  mapped=512 MiB
+[reserved+] page-table frame  0x29e8000 .. 0x29e9000  (4 KiB)
+[reserved+] page-table frame  0x29e9000 .. 0x29ea000  (4 KiB)
+[reserved+] page-table frame  0x29ea000 .. 0x29eb000  (4 KiB)
+[page_table] Registered 3 page-table frames as reserved (post-init)
+[page_table] === Validating kernel page tables ===
+[page_table] Validation passed: 256 2 MiB pages verified
+[page_table] === End validation ===
+[page_table] Switching CR3 to 0x00000000029e8000
+[page_table] CR3 switch complete - kernel page tables active
+[boot 08/15] [##########----------] 53% paging bootstrap
+[page_table] W^X remap: kernel 0x100000 - 0x00000000029e6e90
+[reserved+] page-table frame  0x29eb000 .. 0x29ec000  (4 KiB)
+[reserved+] page-table frame  0x29ec000 .. 0x29ed000  (4 KiB)
+[reserved+] page-table frame  0x29ed000 .. 0x29ee000  (4 KiB)
+[reserved+] page-table frame  0x29ee000 .. 0x29ef000  (4 KiB)
+[reserved+] page-table frame  0x29ef000 .. 0x29f0000  (4 KiB)
+[reserved+] page-table frame  0x29f0000 .. 0x29f1000  (4 KiB)
+[reserved+] page-table frame  0x29f1000 .. 0x29f2000  (4 KiB)
+[reserved+] page-table frame  0x29f2000 .. 0x29f3000  (4 KiB)
+[reserved+] page-table frame  0x29f3000 .. 0x29f4000  (4 KiB)
+[reserved+] page-table frame  0x29f4000 .. 0x29f5000  (4 KiB)
+[reserved+] page-table frame  0x29f5000 .. 0x29f6000  (4 KiB)
+[reserved+] page-table frame  0x29f6000 .. 0x29f7000  (4 KiB)
+[reserved+] page-table frame  0x29f7000 .. 0x29f8000  (4 KiB)
+[reserved+] page-table frame  0x29f8000 .. 0x29f9000  (4 KiB)
+[reserved+] page-table frame  0x29f9000 .. 0x29fa000  (4 KiB)
+[reserved+] page-table frame  0x29fa000 .. 0x29fb000  (4 KiB)
+[reserved+] page-table frame  0x29fb000 .. 0x29fc000  (4 KiB)
+[reserved+] page-table frame  0x29fc000 .. 0x29fd000  (4 KiB)
+[reserved+] page-table frame  0x29fd000 .. 0x29fe000  (4 KiB)
+[reserved+] page-table frame  0x29fe000 .. 0x29ff000  (4 KiB)
+[reserved+] page-table frame  0x29ff000 .. 0x2a00000  (4 KiB)
+[page_table] W^X remap complete
+[paging] CR4: PCE enabled (SMEP/SMAP/UMIP if CPU supports)
+[reserved+] page-table frame  0x2a00000 .. 0x2a01000  (4 KiB)
+[lapic] BSP LAPIC id=0x0 base=0x00000000fee00000
+
+[boot] Stack canary seeded from RDRAND
+[boot 09/15] [############--------] 60% cpu hardened smep/smap/umip canary
+[stack_pool] Pre-allocating 16 stacks (16384 KiB total)...
+[stack_pool] Allocated 16 stacks, 16384 KiB reserved
+[boot] Stack pool free=16/16 resident task slots
+[boot 10/15] [#############-------] 66% stack pool ready
+[heap] mvp allocator: 67108864 bytes base=0x3a01000 small-classes=9
+[vfs] init: seeding pkgfs
+[pkgfs] catalog validated entries=25
+[vfs] mounting pkgfs at /pkg
+[vfs] init: seeding bootfs
+[vfs] mounting bootfs at /boot
+[vfs] init: mounting ramfs
+[vfs] mounting ramfs at /tmp
+[vfs] init: mounting persistfs
+[block] no hardware disk; volatile ramdisk online
+[vfs] mounting persistfs at /persist
+[vfs] init: mounting graphfs
+[vfs] mounting graphfs at /graph
+[vfs] init: mounting posixfs
+[vfs] mounting posixfs at /fs
+[vfs] init: probing ext2 on block device
+[vfs] ext2 not found on block device (no virtio-blk or no ext2 signature)
+[vfs] init: probing fat32 on block device
+[vfs] fat32 not found on block device
+[vfs] subsystem initialised mounts=6
+[pci] dev bus=0 slot=0 func=0 vid=0x8086 did=0x29c0 class=0x6 subclass=0x0 irq=255
+[pci] dev bus=0 slot=1 func=0 vid=0x1af4 did=0x1050 class=0x3 subclass=0x80 irq=10
+[pci] dev bus=0 slot=2 func=0 vid=0x1af4 did=0x1000 class=0x2 subclass=0x0 irq=11
+[pci] dev bus=0 slot=31 func=0 vid=0x8086 did=0x2918 class=0x6 subclass=0x1 irq=255
+[pci] dev bus=0 slot=31 func=2 vid=0x8086 did=0x2922 class=0x1 subclass=0x6 irq=10
+[pci] dev bus=0 slot=31 func=3 vid=0x8086 did=0x2930 class=0xc subclass=0x5 irq=10
+[pci] scan complete devices=6
+[drivers] registered: serial0 bus=0
+[drivers] registered: pic8259 bus=0
+[drivers] registered: pit8254 bus=0
+[drivers] registered: ps2-kbd bus=0
+[drivers] registered: graph-display0 bus=0
+[drivers] registered: virtio-net0 bus=3
+[drivers] registered: virtio-blk0 bus=3
+[drivers] registered: virtio-gpu0 bus=3
+[drivers] registered: intel-hda0 bus=1
+[drivers] registered: virtio-input0 bus=3
+[drivers] registered: usb-hid0 bus=1
+[drivers] registered: nvme0 bus=1
+[drivers] registered: wifi0 bus=1
+[drivers] registered: bluetooth0 bus=1
+[drivers] subsystem initialised with boot-managed platform drivers
+[drivers] probe serial0 => managed-by-boot
+[drivers] probe pic8259 => managed-by-boot
+[drivers] probe pit8254 => managed-by-boot
+[drivers] probe ps2-kbd => managed-by-boot
+[drivers] probe graph-display0 => no-match
+[virtio-net] probe ok irq=11 mac=0x52:0x54:0x0:0x12:0x34:0x56
+[drivers] probe virtio-net0 => BOUND
+[drivers] probe virtio-blk0 => no-match
+[virtio-gpu] legacy io base=0x0x0000000000000000
+[virtio-gpu] backing mode 1280x800
+[reserved+] page-table frame  0x7de9000 .. 0x7dea000  (4 KiB)
+[virtio-gpu] modern cfg common=0x800000000 notify=0x0000000800003000
+[virtio-gpu] bound 1280
+x800
+ fb_phys=0x0x0000000007a01000
+
+[virtio-gpu] features: virgl3d=0 context_init=0
+[drivers] probe virtio-gpu0 => BOUND
+[drivers] probe intel-hda0 => no-match
+[drivers] probe virtio-input0 => no-match
+[drivers] probe usb-hid0 => no-match
+[drivers] probe nvme0 => no-match
+[wifi] driver init
+[drivers] probe wifi0 => BOUND
+[drivers] probe bluetooth0 => no-match
+[drivers] probe complete: bound=3 managed=4 failed=0 absent=7 total=14
+[boot] Drivers: bound=3 managed=4 failed=0 absent=7 total=14
+[display] graph-display0 offline
+[virtio-net] queue configure failed
+[net] link=loopback-only irq=11
+[boot 11/15] [##############------] 73% vfs and drivers
+[pic] 8259 PIC remapped: IRQ 0-7 -> vec 32-39, IRQ 8-15 -> vec 40-47
+[timer] PIT channel 0: divisor=1193 freq=1000 Hz  slice=10 ticks
+[virtio-input] no PCI input candidate matched
+[virtio-input] saw virtio pci bus=0 slot=1 func=0 did=0x1050 subdev=0x0000000000001100
+[virtio-input] saw virtio pci bus=0 slot=2 func=0 did=0x1000 subdev=0x0000000000000001
+[mouse] PS/2 mouse online
+[pointer] backend: ps2-mouse
+[pic] unmasked IRQ 0
+[pic] unmasked IRQ 1
+[pic] unmasked IRQ 12
+[pic] unmasked IRQ 11
+[boot 12/15] [################----] 80% interrupt timer
+[graph] arena online - kernel node id=1, gen=8
+[graph] arena static: 0x4adf80 .. 0x0000000000715fd0
+[graph] === Seeding graph from boot state ===
+[graph] CPU core (BSP) node=2
+[graph] Reserved range nodes: 32
+[graph] seed complete: +33 nodes, +33 edges
+[graph] === End graph seed ===
+[graph] spectral snapshot ring initialized
+[twin] === Predictive Telemetry Runtime ===
+[twin] Registered 9 sensors
+[twin] Registered 8 causal links
+[twin] Coherence: 32767/65536  entropy=0  alarms=1  gen=9
+[twin] === Public Telemetry Online ===
+[boot 13/15] [#################---] 86% graph substrate
+[boot] === Init task creation ===
+[task] created id=1 idx=0 name=init entry=0x00000000001f2220
+[boot] init task registered, id=1
+[graph] task node=38 name=init
+[task] === Task Table ===
+[task] count: 1
+  id=1 state=Ready    prio=0 name=init
+[task] === End Task Table ===
+[boot 14/15] [##################--] 93% task table ready
+[graph] audit: referential integrity OK
+[boot] Graph audit complete
+[BOOT ] INFO : Service manager initialized
+[sched] Scheduler initialised (preemptive round-robin, 10ms slice)
+
+========================================
+  LaplacianOS boot complete - core stages OK
+  Telemetry scheduling: adaptive quantum
+  Ring-3 live: ELF services + syscall/sysret
+  Dispatching init task...
+========================================
+[boot 15/15] [####################] 100% dispatching init
+[smp] BSP lapic_id=0x0
+[smp] MADT not found -- single-core only
+[smp] total CPUs online=1
+[virtio] first IRQ
+[sched] First dispatch -> task at index 0 (id=1)
+[task] created id=2 idx=1 name=reaper entry=0x000000000011c100
+[graph] task node=40 name=reaper
+[reaper] spawned task id=2 index=1
+[ipc] reserve_named slot=1 max_payload=256
+[ipc] reserved named channel -> graph node 41
+[reaper] task started (event-driven)
+[init] reserved inbox bootstrap[ipc] reserve_named slot=2 max_payload=256
+[ipc] reserved named channel -> graph node 43
+[init] reserved inbox servicemgr[ipc] reserve_named slot=3 max_payload=256
+[ipc] reserved named channel -> graph node 45
+[init] reserved inbox graphd[ipc] reserve_named slot=4 max_payload=256
+[ipc] reserved named channel -> graph node 47
+[init] reserved inbox modeld[ipc] reserve_named slot=5 max_payload=256
+[ipc] reserved named channel -> graph node 49
+[init] reserved inbox trainerd[ipc] reserve_named slot=6 max_payload=256
+[ipc] reserved named channel -> graph node 51
+[init] reserved inbox artifactsd[ipc] reserve_named slot=7 max_payload=256
+[ipc] reserved named channel -> graph node 53
+[init] reserved inbox sysd[ipc] reserve_named slot=8 max_payload=256
+[ipc] reserved named channel -> graph node 55
+[init] reserved inbox compositor[ipc] reserve_named slot=9 max_payload=256
+[ipc] reserved named channel -> graph node 57
+[init] reserved inbox init[ipc] created channel id=10 max_payload=64
+[ipc] channel -> graph node 59
+[init] IPC channel created, alias=10
+[init] IPC send OK
+[init] IPC recv OK, 22 bytes: laplacianos:init:hello
+[init] Sent message for echo task
+[task] created id=3 name=ipc-echo stack=0x2c01000...0x2d01000 entry=0x00000000001f2070
+[graph] task node=61 name=ipc-echo
+[init] Spawned ipc-echo task, id=3
+[userland] manifest read begin
+[userland] file lookup /pkg/config/bootstrap.graph
+[userland] file open /pkg/config/bootstrap.graph
+[userland] file read begin /pkg/config/bootstrap.graph
+[userland] file read done /pkg/config/bootstrap.graph
+[userland] manifest read done
+[ipc-echo] echo task running
+[ipc-echo] received 21 bytes: laplacianos:echo:test
+[ipc-echo] echo task complete
+[sched] task returned at index 2 (id=3)
+[userland] manifest parse done
+[userland] manifest cache store done
+[reaper] reaped 1 task(s)
+[userland] file lookup /pkg/services/init.elf
+[userland] file open /pkg/services/init.elf
+[userland] file read begin /pkg/services/init.elf
+[userland] file read done /pkg/services/init.elf
+[userland] file lookup /pkg/services/servicemgr.elf
+[userland] file open /pkg/services/servicemgr.elf
+[userland] file read begin /pkg/services/servicemgr.elf
+[userland] file read done /pkg/services/servicemgr.elf
+[userland] file lookup /pkg/services/graphd.elf
+[userland] file open /pkg/services/graphd.elf
+[userland] file read begin /pkg/services/graphd.elf
+[userland] file read done /pkg/services/graphd.elf
+[userland] file lookup /pkg/services/modeld.elf
+[userland] file open /pkg/services/modeld.elf
+[userland] file read begin /pkg/services/modeld.elf
+[userland] file read done /pkg/services/modeld.elf
+[userland] file lookup /pkg/services/trainerd.elf
+[userland] file open /pkg/services/trainerd.elf
+[userland] file read begin /pkg/services/trainerd.elf
+[userland] file read done /pkg/services/trainerd.elf
+[userland] file lookup /pkg/services/artifactsd.elf
+[userland] file open /pkg/services/artifactsd.elf
+[userland] file read begin /pkg/services/artifactsd.elf
+[userland] file read done /pkg/services/artifactsd.elf
+[userland] file lookup /pkg/services/sysd.elf
+[userland] file open /pkg/services/sysd.elf
+[userland] file read begin /pkg/services/sysd.elf
+[userland] file read done /pkg/services/sysd.elf
+[userland] file lookup /pkg/services/compositor.elf
+[userland] file open /pkg/services/compositor.elf
+[userland] file read begin /pkg/services/compositor.elf
+[userland] file read done /pkg/services/compositor.elf
+[userland] file lookup /pkg/services/sshd.elf
+[userland] file open /pkg/services/sshd.elf
+[userland] file read begin /pkg/services/sshd.elf
+[userland] file read done /pkg/services/sshd.elf
+[userland] file lookup /pkg/services/netd.elf
+[userland] file open /pkg/services/netd.elf
+[userland] file read begin /pkg/services/netd.elf
+[userland] file read done /pkg/services/netd.elf
+[init] protected bootstrap catalog ready, checks=19
+[init] launching protected fabric: init -> servicemgr -> graphd/modeld/trainerd/artifactsd/sysd
+[userland] resolve init
+[userland] load init
+[userland] launch init
+[userland] image loaded init
+[task] user-elf begin init
+[task] user-elf addrspace ready
+[task] user-elf rela applied=10
+[task] user-elf entry=0x0000008000400453
+[task] user-elf stack ready
+[task] created user task id=4 name=init cr3=0x7dea000 entry=0x8000400453 rsp=0x000000807fffe000
+[userland] task created init
+[userland] protected-strict seccomp applied init
+[userland] graph bind sid=1 node=62
+[sched] entering ring3 task id=4 rip=0x8000400453 rsp=0x000000807fffe000
+[sched] ring3 jump armed task id=4
+[ring3] dispatch nr=0x308 task=4 idx=2
+[ring3] dispatch nr=0x103 task=4 idx=2
+[ring3] dispatch nr=0x100 task=4 idx=2
+[uinit] protected PID1 online
+[ring3] dispatch nr=0x308 task=4 idx=2
+[ring3] dispatch nr=0x102 task=4 idx=2
+[ring3] dispatch nr=0x3 task=4 idx=2
+[userland] resolve servicemgr
+[userland] load servicemgr
+[userland] launch servicemgr
+[userland] image loaded servicemgr
+[task] user-elf begin servicemgr
+[task] user-elf addrspace ready
+[task] user-elf rela applied=33
+[task] user-elf entry=0x00000080004013b4
+[task] user-elf stack ready
+[task] created user task id=5 name=servicemgr cr3=0x7df5000 entry=0x80004013b4 rsp=0x000000807fffe000
+[userland] task created servicemgr
+[userland] protected-strict seccomp applied servicemgr
+[userland] graph bind sid=2 node=63
+[userland] graph bind complete servicemgr
+[userland] launched servicemgr id=5
+[userland] spawn complete servicemgr
+[ring3] dispatch nr=0x100 task=4 idx=2
+[uinit] servicemgr spawn requested
+[ring3] dispatch nr=0x103 task=4 idx=2
+[ring3] dispatch nr=0x2 task=4 idx=2
+[sched] entering ring3 task id=5 rip=0x80004013b4 rsp=0x000000807fffe000
+[sched] ring3 jump armed task id=5
+[ring3] dispatch nr=0x308 task=5 idx=3
+[ring3] dispatch nr=0x103 task=5 idx=3
+[ring3] dispatch nr=0x100 task=5 idx=3
+[servicemgr] protected fabric conductor online
+[ring3] dispatch nr=0x308 task=5 idx=3
+[ring3] dispatch nr=0x102 task=5 idx=3
+[ring3] dispatch nr=0x308 task=5 idx=3
+[ring3] dispatch nr=0x102 task=5 idx=3
+[ring3] dispatch nr=0x104 task=5 idx=3
+[ring3] dispatch nr=0x105 task=5 idx=3
+[ring3] dispatch nr=0x106 task=5 idx=3
+[ring3] dispatch nr=0x100 task=5 idx=3
+[servicemgr] graph manifest loaded
+[ring3] dispatch nr=0x100 task=5 idx=3
+[servicemgr] critical launch phase
+[ring3] dispatch nr=0x100 task=5 idx=3
+[servicemgr] launch /pkg/services/graphd.elf
+[ring3] dispatch nr=0x100 task=5 idx=3
+[servicemgr] spawn begin graphd
+[ring3] dispatch nr=0x3 task=5 idx=3
+[userland] resolve /pkg/services/graphd.elf
+[userland] load graphd
+[userland] launch graphd
+[userland] image loaded graphd
+[task] user-elf begin graphd
+[task] user-elf addrspace ready
+[task] user-elf rela applied=131
+[task] user-elf entry=0x00000080004007ee
+[task] user-elf stack ready
+[task] created user task id=6 name=graphd cr3=0x7e02000 entry=0x80004007ee rsp=0x000000807fffe000
+[userland] task created graphd
+[userland] protected-strict seccomp applied graphd
+[userland] graph bind sid=3 node=64
+[userland] graph bind complete graphd
+[userland] launched graphd id=6
+[userland] spawn complete graphd
+[sched] entering ring3 task id=6 rip=0x80004007ee rsp=0x000000807fffe000
+[sched] ring3 jump armed task id=6
+[ring3] dispatch nr=0x308 task=6 idx=4
+[ring3] dispatch nr=0x103 task=6 idx=4
+[ring3] dispatch nr=0x104 task=6 idx=4
+[ring3] dispatch nr=0x100 task=6 idx=4
+[graphd] durable analytical graph service online
+[ring3] dispatch nr=0x308 task=6 idx=4
+[ring3] dispatch nr=0x102 task=6 idx=4
+[ring3] dispatch nr=0x308 task=6 idx=4
+[ring3] dispatch nr=0x102 task=6 idx=4
+[ring3] dispatch nr=0x103 task=6 idx=4
+[userland] graph bind complete init
+[userland] launched init id=4
+[userland] spawn complete init
+[init] Spawned protected init chain, task id=4
+[init] waiting for protected core-ready on ch=63
+[init] protected bootstrap event: uinit-online
+[init] service init health=ready
+[init] protected bootstrap event: servicemgr-online
+[init] service servicemgr health=ready
+[init] protected bootstrap event: service-ready:servicemgr
+[init] service servicemgr health=ready
+[init] protected bootstrap event: service-ready:graphd
+[init] service graphd health=ready
+[ring3] dispatch nr=0x150 task=4 idx=2
+[ring3] dispatch nr=0x103 task=4 idx=2
+[ring3] dispatch nr=0x2 task=4 idx=2
+[ring3] dispatch nr=0x100 task=5 idx=3
+[servicemgr] spawn complete graphd
+[ring3] dispatch nr=0x2 task=5 idx=3
+[ring3] dispatch nr=0x103 task=4 idx=2
+[ring3] dispatch nr=0x2 task=4 idx=2
+[ring3] dispatch nr=0x150 task=5 idx=3
+[ring3] dispatch nr=0x100 task=5 idx=3
+[servicemgr] launch /pkg/services/sysd.elf
+[ring3] dispatch nr=0x100 task=5 idx=3
+[servicemgr] spawn begin sysd
+[ring3] dispatch nr=0x3 task=5 idx=3
+[userland] resolve /pkg/services/sysd.elf
+[userland] load sysd
+[userland] launch sysd
+[userland] image loaded sysd
+[task] user-elf begin sysd
+[task] user-elf addrspace ready
+[task] user-elf rela applied=78
+[task] user-elf entry=0x0000008000401003
+[task] user-elf stack ready
+[task] created user task id=7 name=sysd cr3=0x7e23000 entry=0x8000401003 rsp=0x000000807fffe000
+[userland] task created sysd
+[userland] protected-strict seccomp applied sysd
+[userland] graph bind sid=7 node=68
+[userland] graph bind complete sysd
+[userland] launched sysd id=7
+[userland] spawn complete sysd
+[ring3] dispatch nr=0x100 task=5 idx=3
+[servicemgr] spawn complete sysd
+[ring3] dispatch nr=0x2 task=5 idx=3
+[sched] entering ring3 task id=7 rip=0x8000401003 rsp=0x000000807fffe000
+[sched] ring3 jump armed task id=7
+[ring3] dispatch nr=0x308 task=7 idx=5
+[ring3] dispatch nr=0x103 task=7 idx=5
+[ring3] dispatch nr=0x104 task=7 idx=5
+[ring3] dispatch nr=0x100 task=7 idx=5
+[sysd] durable observability service online
+[ring3] dispatch nr=0x308 task=7 idx=5
+[ring3] dispatch nr=0x102 task=7 idx=5
+[ring3] dispatch nr=0x308 task=7 idx=5
+[ring3] dispatch nr=0x102 task=7 idx=5
+[ring3] dispatch nr=0x103 task=7 idx=5
+[init] protected bootstrap event: service-ready:sysd
+[init] service sysd health=ready
+[ring3] dispatch nr=0x103 task=4 idx=2
+[ring3] dispatch nr=0x2 task=4 idx=2
+[ring3] dispatch nr=0x308 task=5 idx=3
+[ring3] dispatch nr=0x103 task=5 idx=3
+[ring3] dispatch nr=0x100 task=5 idx=3
+[servicemgr] service online graphd
+[ring3] dispatch nr=0x103 task=5 idx=3
+[ring3] dispatch nr=0x100 task=5 idx=3
+[servicemgr] service online sysd
+[ring3] dispatch nr=0x100 task=5 idx=3
+[servicemgr] critical fabric online
+[ring3] dispatch nr=0x2 task=5 idx=3
+[servicemgr] optional launch phase
+[servicemgr] launch /pkg/services/modeld.elf
+[servicemgr] spawn begin modeld
+[userland] resolve /pkg/services/modeld.elf
+[userland] load modeld
+[userland] launch modeld
+[userland] image loaded modeld
+[task] user-elf begin modeld
+[task] user-elf addrspace ready
+[task] user-elf rela applied=71
+[task] user-elf entry=0x0000008000401f0a
+[task] user-elf stack ready
+[task] created user task id=8 name=modeld cr3=0x7e32000 entry=0x8000401f0a rsp=0x000000807fffe000
+[userland] task created modeld
+[userland] protected-strict seccomp applied modeld
+[userland] graph bind sid=4 node=65
+[userland] graph bind complete modeld
+[userland] launched modeld id=8
+[userland] spawn complete modeld
+[servicemgr] spawn complete modeld
+[sched] entering ring3 task id=8 rip=0x8000401f0a rsp=0x000000807fffe000
+[sched] ring3 jump armed task id=8
+[modeld] protected inference salon online
+[init] protected bootstrap event: service-ready:modeld
+[init] service modeld health=ready
+[init] protected bootstrap event: service-bound:modeld
+[servicemgr] launch /pkg/services/trainerd.elf
+[servicemgr] spawn begin trainerd
+[userland] resolve /pkg/services/trainerd.elf
+[userland] load trainerd
+[userland] launch trainerd
+[userland] image loaded trainerd
+[task] user-elf begin trainerd
+[task] user-elf addrspace ready
+[task] user-elf rela applied=140
+[task] user-elf entry=0x0000008000402ebf
+[task] user-elf stack ready
+[task] created user task id=9 name=trainerd cr3=0x7e48000 entry=0x8000402ebf rsp=0x000000807fffe000
+[userland] task created trainerd
+[userland] protected-strict seccomp applied trainerd
+[userland] graph bind sid=5 node=66
+[userland] graph bind complete trainerd
+[userland] launched trainerd id=9
+[userland] spawn complete trainerd
+[servicemgr] spawn complete trainerd
+[sched] entering ring3 task id=9 rip=0x8000402ebf rsp=0x000000807fffe000
+[sched] ring3 jump armed task id=9
+[trainerd] protected bounded work engine online
+[init] protected bootstrap event: service-ready:trainerd
+[init] service trainerd health=ready
+[servicemgr] launch /pkg/services/artifactsd.elf
+[servicemgr] spawn begin artifactsd
+[userland] resolve /pkg/services/artifactsd.elf
+[userland] load artifactsd
+[userland] launch artifactsd
+[userland] image loaded artifactsd
+[task] user-elf begin artifactsd
+[task] user-elf addrspace ready
+[task] user-elf rela applied=60
+[task] user-elf entry=0x0000008000400aad
+[task] user-elf stack ready
+[task] created user task id=10 name=artifactsd cr3=0x7e57000 entry=0x8000400aad rsp=0x000000807fffe000
+[userland] task created artifactsd
+[userland] protected-strict seccomp applied artifactsd
+[userland] graph bind sid=6 node=67
+[userland] graph bind complete artifactsd
+[userland] launched artifactsd id=10
+[userland] spawn complete artifactsd
+[servicemgr] spawn complete artifactsd
+[sched] entering ring3 task id=10 rip=0x8000400aad rsp=0x000000807fffe000
+[sched] ring3 jump armed task id=10
+[artifactsd] durable artifact catalog online
+[init] protected bootstrap event: service-ready:artifactsd
+[init] service artifactsd health=ready
+[servicemgr] launch /pkg/services/compositor.elf
+[servicemgr] spawn begin compositor
+[userland] resolve /pkg/services/compositor.elf
+[userland] load compositor
+[userland] launch compositor
+[userland] image loaded compositor
+[task] user-elf begin compositor
+[task] user-elf addrspace ready
+[task] user-elf rela applied=115
+[task] user-elf entry=0x0000008000402926
+[task] user-elf stack ready
+[task] created user task id=11 name=compositor cr3=0x7e64000 entry=0x8000402926 rsp=0x000000807fffe000
+[userland] task created compositor
+[userland] protected-strict seccomp applied compositor
+[userland] graph bind sid=8 node=69
+[userland] graph bind complete compositor
+[userland] launched compositor id=11
+[userland] spawn complete compositor
+[userland] compositor task registered for surface wakeup
+[servicemgr] spawn complete compositor
+[sched] entering ring3 task id=11 rip=0x8000402926 rsp=0x000000807fffe000
+[sched] ring3 jump armed task id=11
+[compositor] graph-shell compositor online
+[surface] allocated id=1 dim=1280x800 frames=1000
+[syscall] surface_create: sid=1 frames=1000 vaddr=0x00000080020b0000
+[gpu] register_surface sid=1 origin=0,0[compositor] desktop surface id=1 vaddr=0x80020b0000 pixels=1024000
+[compositor] preparing desktop pixel slice
+[compositor] desktop pixel slice ready
+[compositor] bootstrap frame seeded (light probe)
+[compositor] claiming display for bootstrap frame
+[claim_display] ENTRY
+[claim_display] caller check PASSED
+[claim_display] surface ownership VERIFIED
+[claim_display] CALLING claim_runtime_display()
+[desktop][claim] ENTRY
+
+[desktop][claim] GPU framebuffer verified
+
+[desktop][claim] calling set_background_surface()
+
+[desktop][claim] calling gpu_compositor::init()
+
+[desktop][claim] gpu_compositor::init() COMPLETED
+
+[desktop][claim] swapping RUNTIME_DISPLAY_CLAIMED atomic
+
+[desktop][claim] RUNTIME_DISPLAY_CLAIMED set=true, attaching runtime FB
+
+[desktop] display ownership transition: boot-fb -> virtio-gpu runtime
+
+[desktop][claim] RETURNING true
+
+[claim_display] claim_runtime_display() COMPLETED
+[claim_display] RETURNING success
+[compositor] display claim succeeded
+[compositor] preparing first desktop frame
+[init] protected bootstrap event: compositor-online
+[init] protected bootstrap event: service-bound:compositor
+[compositor] first frame stage=bootstrap-base
+[compositor] first frame stage=background-gradient
+[compositor] first frame stage=horizon-band
+[compositor] first frame surface=0
+[compositor] first frame surface=1
+[compositor] first frame surface=2
+[compositor] first frame surface=3
+[compositor] first frame surface=4
+[compositor] first frame surface=5
+[compositor] first frame surface=6
+[compositor] first frame surface=7
+[compositor] first frame surface=8
+[compositor] first frame stage=surfaces-done
+[compositor] first desktop frame rasterized
+[compositor] unified surface-present pipeline active
+[compositor] committing bootstrap frame
+[syscall] surface_commit entry sid=1 task=9 attempt=1 owner=9 runtime_claimed=1 compositor_declared=1
+[gpu] surface_commit sid=1 commit=1 registered
+[syscall] surface_commit sid=1 commit=1 wake display broker
+[compositor] bootstrap frame committed
+[compositor] first present ok
+[compositor] frame_count=1
+[ipc] created channel id=11 max_payload=64
+[ipc] channel -> graph node 82
+[syscall] input_register_window enter task=9 ch=11 x=0 y=0 w=1280 h=800
+[syscall] input_register_window ok
+[compositor] dedicated event channel armed
+[compositor] subscribing to frame-tick
+[desktop] compositor frame clock active
+
+[compositor] frame-tick subscribed
+[compositor] graph desktop ready surfaces=9 charts=5
+[compositor] first frame-tick received
+[compositor] frame_count=1 frame_tick_count=1
+[init] protected bootstrap event: compositor-display-claimed
+[init] protected bootstrap event: compositor-first-present
+[init] protected bootstrap event: compositor-frameclock-subscribed
+[init] protected bootstrap event: compositor-scene-ready
+[init] protected bootstrap event: service-ready:compositor
+[init] service compositor health=ready
+[init] protected ring3 fabric confirmed supervisors=2/2 services=6/6
+[task] created id=12 name=orchestrator stack=0x3401000...0x3501000 entry=0x000000000012ffc0
+[init] boot regression suite skipped for desktop handoff
+[init] research demos disabled by default (enable feature boot-demos)
+[init] skipping background-task quiesce for desktop handoff
+[init] handing off to desktop compositor
+[task] created id=13 idx=11 name=display entry=0x000000000011e060
+[graph] task node=86 name=display
+[desktop] spawned dedicated display task id=13 idx=11
+[init] dedicated display task spawned; parking init
+
+[Desktop::new] starting
+
+[desktop] compositor already registered at boot
+
+[desktop::task] display task online
+
+[desktop] event loop started
+
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[syscall] surface_commit entry sid=1 task=9 attempt=2 owner=9 runtime_claimed=1 compositor_declared=1
+[gpu] surface_commit sid=1 commit=2 registered
+[syscall] surface_commit sid=1 commit=2 wake display broker
+[compositor] frame_count=2
+[compositor] frame_count=2 frame_tick_count=2
+[compositor] frame_count=2 frame_tick_count=3
+[compositor] frame_count=2 frame_tick_count=4
+[compositor] frame_count=2 frame_tick_count=5
+[syscall] surface_commit entry sid=1 task=9 attempt=3 owner=9 runtime_claimed=1 compositor_declared=1
+[gpu] surface_commit sid=1 commit=3 registered
+[syscall] surface_commit sid=1 commit=3 wake display broker
+[compositor] frame_count=3
+[compositor] frame_count=3 frame_tick_count=6
+[compositor] frame_count=3 frame_tick_count=7
+[syscall] surface_commit entry sid=1 task=9 attempt=4 owner=9 runtime_claimed=1 compositor_declared=1
+[gpu] surface_commit sid=1 commit=4 registered
+[syscall] surface_commit sid=1 commit=4 wake display broker
+[compositor] frame_count=4
+[compositor] frame_count=4 frame_tick_count=8
+[compositor] frame_count=4 frame_tick_count=9
+[compositor] frame_count=4 frame_tick_count=10
+[compositor] frame_count=4 frame_tick_count=11
+[syscall] surface_commit entry sid=1 task=9 attempt=5 owner=9 runtime_claimed=1 compositor_declared=1
+[gpu] surface_commit sid=1 commit=5 registered
+[syscall] surface_commit sid=1 commit=5 wake display broker
+[compositor] frame_count=5
+[compositor] frame_count=5 frame_tick_count=12
+[compositor] frame_count=5 frame_tick_count=13
+[syscall] surface_commit entry sid=1 task=9 attempt=6 owner=9 runtime_claimed=1 compositor_declared=1
+[gpu] surface_commit sid=1 commit=6 registered
+[syscall] surface_commit sid=1 commit=6 wake display broker
+[compositor] frame_count=6
+[compositor] frame_count=6 frame_tick_count=14
+[compositor] frame_count=6 frame_tick_count=15
+[compositor] frame_count=6 frame_tick_count=16
+[syscall] surface_commit entry sid=1 task=9 attempt=7 owner=9 runtime_claimed=1 compositor_declared=1
+[gpu] surface_commit sid=1 commit=7 registered
+[syscall] surface_commit sid=1 commit=7 wake display broker
+[compositor] frame_count=7
+[syscall] surface_commit entry sid=1 task=9 attempt=8 owner=9 runtime_claimed=1 compositor_declared=1
+[gpu] surface_commit sid=1 commit=8 registered
+[syscall] surface_commit sid=1 commit=8 wake display broker
+[compositor] frame_count=8
+[syscall] surface_commit sid=1 commit=9 wake display broker
+[compositor] frame_count=9
+[syscall] surface_commit sid=1 commit=10 wake display broker
+[compositor] frame_count=10
+[syscall] surface_commit sid=1 commit=11 wake display broker
+[compositor] frame_count=11
+[syscall] surface_commit sid=1 commit=12 wake display broker
+[compositor] frame_count=12
+[syscall] surface_commit sid=1 commit=13 wake display broker
+[compositor] frame_count=13
+[syscall] surface_commit sid=1 commit=14 wake display broker
+[compositor] frame_count=14
+[syscall] surface_commit sid=1 commit=15 wake display broker
+[compositor] frame_count=15
+[gpu] surface_commit sid=1 commit=16 registered
+[syscall] surface_commit sid=1 commit=16 wake display broker
+[compositor] frame_count=16
+[hb] t=1000ms cur=11 disp=N comp=R commits sid1=16 sid2=0 sid3=0 attempts=16 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[syscall] surface_commit sid=1 commit=17 wake display broker
+[syscall] surface_commit sid=1 commit=18 wake display broker
+[gpu-compositor] scanout smoke flush full-screen
+
+[syscall] surface_commit sid=1 commit=19 wake display broker
+[syscall] surface_commit sid=1 commit=20 wake display broker
+[syscall] surface_commit sid=1 commit=21 wake display broker
+[syscall] surface_commit sid=1 commit=22 wake display broker
+[syscall] surface_commit sid=1 commit=23 wake display broker
+[syscall] surface_commit sid=1 commit=24 wake display broker
+[syscall] surface_commit sid=1 commit=25 wake display broker
+[syscall] surface_commit sid=1 commit=26 wake display broker
+[syscall] surface_commit sid=1 commit=27 wake display broker
+[syscall] surface_commit sid=1 commit=28 wake display broker
+[syscall] surface_commit sid=1 commit=29 wake display broker
+[syscall] surface_commit sid=1 commit=30 wake display broker
+[syscall] surface_commit sid=1 commit=31 wake display broker
+[gpu] surface_commit sid=1 commit=32 registered
+[syscall] surface_commit sid=1 commit=32 wake display broker
+[syscall] surface_commit sid=1 commit=33 wake display broker
+[syscall] surface_commit sid=1 commit=34 wake display broker
+[syscall] surface_commit sid=1 commit=35 wake display broker
+[syscall] surface_commit sid=1 commit=36 wake display broker
+[syscall] surface_commit sid=1 commit=37 wake display broker
+[syscall] surface_commit sid=1 commit=38 wake display broker
+[hb] t=2000ms cur=11 disp=N comp=R commits sid1=38 sid2=0 sid3=0 attempts=38 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[syscall] surface_commit sid=1 commit=39 wake display broker
+[syscall] surface_commit sid=1 commit=40 wake display broker
+[syscall] surface_commit sid=1 commit=41 wake display broker
+[syscall] surface_commit sid=1 commit=42 wake display broker
+[syscall] surface_commit sid=1 commit=43 wake display broker
+[syscall] surface_commit sid=1 commit=44 wake display broker
+[compositor] frame_count=44 frame_tick_count=120
+[syscall] surface_commit sid=1 commit=45 wake display broker
+[syscall] surface_commit sid=1 commit=46 wake display broker
+[syscall] surface_commit sid=1 commit=47 wake display broker
+[syscall] surface_commit sid=1 commit=48 wake display broker
+[syscall] surface_commit sid=1 commit=49 wake display broker
+[syscall] surface_commit sid=1 commit=50 wake display broker
+[syscall] surface_commit sid=1 commit=51 wake display broker
+[syscall] surface_commit sid=1 commit=52 wake display broker
+[syscall] surface_commit sid=1 commit=53 wake display broker
+[syscall] surface_commit sid=1 commit=54 wake display broker
+[syscall] surface_commit sid=1 commit=55 wake display broker
+[syscall] surface_commit sid=1 commit=56 wake display broker
+[syscall] surface_commit sid=1 commit=57 wake display broker
+[syscall] surface_commit sid=1 commit=58 wake display broker
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[desktop] compositor handoff complete
+
+[userland] resolve review-ai
+[userland] load review-ai
+[userland] launch review-ai
+[userland] image loaded review-ai
+[task] user-elf begin review-ai
+[task] user-elf addrspace ready
+[task] user-elf rela applied=193
+[task] user-elf entry=0x0000008000403389
+[task] user-elf stack ready
+[task] created user task id=14 name=review-ai cr3=0x8260000 entry=0x8000403389 rsp=0x000000807fffe000
+[userland] task created review-ai
+[userland] app-strict seccomp applied review-ai
+[graph] task node=87 name=review-ai
+[userland] launched review-ai id=14
+[userland] spawn complete review-ai
+[desktop] review AI surface autostarted
+
+[syscall] surface_commit sid=1 commit=59 wake display broker
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[syscall] surface_commit sid=1 commit=60 wake display broker
+[hb] t=3000ms cur=9 disp=R comp=N commits sid1=60 sid2=0 sid3=0 attempts=60 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[syscall] surface_commit sid=1 commit=61 wake display broker
+[syscall] surface_commit sid=1 commit=62 wake display broker
+[syscall] surface_commit sid=1 commit=63 wake display broker
+[gpu] surface_commit sid=1 commit=64 registered
+[syscall] surface_commit sid=1 commit=64 wake display broker
+[hb] t=4000ms cur=9 disp=R comp=N commits sid1=83 sid2=0 sid3=0 attempts=83 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[compositor] frame_count=86 frame_tick_count=240
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[hb] t=5000ms cur=9 disp=R comp=N commits sid1=105 sid2=0 sid3=0 attempts=105 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[compositor] frame_count=120
+[gpu] surface_commit sid=1 commit=128 registered
+[hb] t=6000ms cur=9 disp=R comp=N commits sid1=128 sid2=0 sid3=0 attempts=128 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[compositor] frame_count=129 frame_tick_count=360
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[hb] t=7000ms cur=9 disp=R comp=N commits sid1=150 sid2=0 sid3=0 attempts=150 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[compositor] frame_count=172 frame_tick_count=480
+[hb] t=8000ms cur=9 disp=R comp=N commits sid1=172 sid2=0 sid3=0 attempts=172 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[hb] t=9000ms cur=9 disp=R comp=N commits sid1=196 sid2=0 sid3=0 attempts=196 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[compositor] frame_count=217 frame_tick_count=600
+[hb] t=10000ms cur=9 disp=R comp=N commits sid1=218 sid2=0 sid3=0 attempts=218 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[compositor] frame_count=240
+[hb] t=11000ms cur=9 disp=R comp=N commits sid1=240 sid2=0 sid3=0 attempts=240 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[gpu] surface_commit sid=1 commit=256 registered
+[compositor] frame_count=258 frame_tick_count=720
+[hb] t=12000ms cur=9 disp=R comp=N commits sid1=262 sid2=0 sid3=0 attempts=262 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[hb] t=13000ms cur=11 disp=N comp=R commits sid1=284 sid2=0 sid3=0 attempts=284 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[compositor] frame_count=300 frame_tick_count=840
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[hb] t=14000ms cur=9 disp=R comp=N commits sid1=306 sid2=0 sid3=0 attempts=306 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[hb] t=15000ms cur=9 disp=R comp=N commits sid1=326 sid2=0 sid3=0 attempts=326 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[compositor] frame_count=341 frame_tick_count=960
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[hb] t=16000ms cur=9 disp=R comp=N commits sid1=349 sid2=0 sid3=0 attempts=349 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[compositor] frame_count=360
+[hb] t=17000ms cur=9 disp=R comp=N commits sid1=371 sid2=0 sid3=0 attempts=371 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[compositor] frame_count=384 frame_tick_count=1080
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[hb] t=18000ms cur=11 disp=N comp=R commits sid1=393 sid2=0 sid3=0 attempts=393 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[hb] t=19000ms cur=11 disp=N comp=R commits sid1=416 sid2=0 sid3=0 attempts=416 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[compositor] frame_count=427 frame_tick_count=1200
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[hb] t=20000ms cur=11 disp=N comp=R commits sid1=438 sid2=0 sid3=0 attempts=438 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[hb] t=21000ms cur=11 disp=N comp=R commits sid1=460 sid2=0 sid3=0 attempts=460 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[compositor] frame_count=470 frame_tick_count=1320
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[compositor] frame_count=480
+[hb] t=22000ms cur=9 disp=R comp=N commits sid1=484 sid2=0 sid3=0 attempts=484 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[hb] t=23000ms cur=9 disp=R comp=N commits sid1=507 sid2=0 sid3=0 attempts=507 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[gpu] surface_commit sid=1 commit=512 registered
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[compositor] frame_count=516 frame_tick_count=1440
+[hb] t=24000ms cur=11 disp=N comp=R commits sid1=530 sid2=0 sid3=0 attempts=530 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[hb] t=25000ms cur=11 disp=N comp=R commits sid1=552 sid2=0 sid3=0 attempts=552 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[compositor] frame_count=558 frame_tick_count=1560
+[hb] t=26000ms cur=11 disp=N comp=R commits sid1=574 sid2=0 sid3=0 attempts=574 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0
+[gpu-compositor] damage flush rect=0,0 1280x800 cmds=2
+[gpu-compositor] minimal scene: bg=1 cursor=0 active_surfaces=1
+[hb] t=27000ms cur=9 disp=R comp=N commits sid1=596 sid2=0 sid3=0 attempts=596 fail_owner=0 fail_missing=0 fail_present=0 ptr_total=0 ptr_comp=0 ptr_win=0

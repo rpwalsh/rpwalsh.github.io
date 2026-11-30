@@ -1,0 +1,95 @@
+{
+  "castlehale": [
+    {
+      "file": "castlehale-storefront.jpg",
+      "source_url": "https://castlehalepress.com/",
+      "caption": "Publishing storefront",
+      "alt": "Castlehale Press storefront with Johna Walsh, the Stanton trilogy, and retailer distribution links",
+      "captured": "2026-11-30",
+      "browser_viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "capture_clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1348,
+        "height": 836
+      },
+      "width": 1348,
+      "height": 836,
+      "size_bytes": 122037,
+      "method": "Actual Chromium cloud browser screenshot of public production website; cropped through documented screenshot clip. No content changes or synthetic UI."
+    },
+    {
+      "file": "castlehale-book-detail.jpg",
+      "source_url": "https://castlehalepress.com/books/windy-hill",
+      "caption": "Edition and direct sales",
+      "alt": "Windy Hill detail page with its cover, synopsis, sample reader button, and paperback and EPUB purchase options",
+      "captured": "2026-11-30",
+      "browser_viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "capture_clip": {
+        "x": 64,
+        "y": 290,
+        "width": 1240,
+        "height": 660
+      },
+      "width": 1240,
+      "height": 660,
+      "size_bytes": 92477,
+      "method": "Actual Chromium cloud browser screenshot of public production website; cropped through documented screenshot clip. No content changes or synthetic UI."
+    },
+    {
+      "file": "castlehale-sample-reader.jpg",
+      "source_url": "https://castlehalepress.com/books/windy-hill",
+      "caption": "Read before buying",
+      "alt": "The Windy Hill sample reader showing Chapter One in an accessible modal",
+      "captured": "2026-11-30",
+      "browser_viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "capture_clip": {
+        "x": 216,
+        "y": 320,
+        "width": 932,
+        "height": 904
+      },
+      "width": 932,
+      "height": 904,
+      "size_bytes": 117673,
+      "method": "Actual Chromium cloud browser screenshot of public production website; cropped through documented screenshot clip. No content changes or synthetic UI."
+    }
+  ],
+  "laplacianos": {
+    "project": "LaplacianOS",
+    "repository": "https://github.com/devgrrl/LaplacianOS",
+    "source_commit": "8ab327b003af85dfc686abad8ddeabab06b3c5f0",
+    "captured_utc": "2026-11-30T09:37:46.568121+00:00",
+    "architecture": "x86_64",
+    "firmware": "OVMF 2025.02 UEFI",
+    "emulator": "QEMU 10.0.13, q35, TCG, 512 MiB RAM",
+    "toolchain": "rustc 1.102.0-nightly (2be539647 2026-11-29)",
+    "capture_kind": "Screenshot of a browser serial-log viewer displaying exact selected lines from the captured QEMU UART output. This is not a guest framebuffer screenshot.",
+    "selection": "Boot stage progress, core boot completion, first health=ready for each native service, and compositor handoff; selected in emitted order with duplicate identical lines omitted.",
+    "local_build_adjustments": [
+      "Cargo manifest inheritance was corrected from license.workspace to license-file.workspace to follow the existing root LICENSE declaration; no runtime source was modified.",
+      "Identical kernel and package artifacts were also copied to GRAPHOSK.BIN and GRAPHOSP.PKG because the loader filename constants retain those legacy names, although log labels and boot scripts use LAPOSK.BIN and LAPOSP.PKG."
+    ],
+    "source_unchanged": "All kernel and userspace Rust implementation files are unchanged from source commit.",
+    "runtime_result": "Kernel boot completed, init/servicemgr/graphd/sysd/modeld/trainerd/artifactsd/compositor reported health=ready; desktop compositor handoff completed.",
+    "limits": "The QEMU framebuffer screendumps were visually corrupted in this host environment; the selected asset uses the genuine serial boot log and makes no framebuffer appearance claim.",
+    "serial_sha256": "53f55705229f8c07cf22068d07a33e1ec1ccdf299c80891ee7b7cc88386ff4c6",
+    "published_image": "laplacianos-uefi-boot.png",
+    "published_image_dimensions": {
+      "width": 1600,
+      "height": 900
+    },
+    "published_log": "laplacianos-boot.txt",
+    "published_log_sha256": "52d870a89217539289dd69ed8adc599481480fe3f827b0357337b8648bb44438",
+    "published_image_selection": "Wide view begins at stage 09 and ends at compositor handoff; the complete cleaned boot log is retained alongside it."
+  }
+}

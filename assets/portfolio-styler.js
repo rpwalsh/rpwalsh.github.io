@@ -430,6 +430,59 @@ export const portfolioStyles = {
     },
     "flexShrink": 0
   },
+  "showcaseGallery": {
+    "display": "block",
+    "minWidth": 0,
+    "background": "#100e12",
+    "borderTop": "1px solid rgba(244, 237, 242, 0.15)",
+    "flexShrink": 0,
+    "borderRadius": "0 0 0.65rem 0.65rem",
+    "overflow": "hidden",
+    "&::part(grid)": {
+      "gridTemplateColumns": "minmax(0,1.8fr) minmax(0,1fr) !important",
+      "alignItems": "start",
+      "gap": "1px !important"
+    },
+    "&:not(:defined)": {
+      "display": "grid",
+      "gridTemplateColumns": "minmax(0,1.8fr) minmax(0,1fr)",
+      "gap": "1px"
+    },
+    "@container (max-width: 640px)": {
+      "&::part(grid)": {
+        "gridTemplateColumns": "minmax(0,1fr) !important"
+      },
+      "&:not(:defined)": {
+        "gridTemplateColumns": "minmax(0,1fr)"
+      }
+    }
+  },
+  "showcaseFeature": {
+    "gridColumn": "1 / -1"
+  },
+  "showcaseShot": {
+    "display": "block",
+    "minWidth": 0,
+    "margin": 0,
+    "background": "#100e12"
+  },
+  "showcaseLink": {
+    "display": "block",
+    "minWidth": 0,
+    "color": "inherit"
+  },
+  "showcaseImage": {
+    "display": "block",
+    "width": "100%",
+    "height": "auto"
+  },
+  "showcaseCaption": {
+    "display": "block",
+    "padding": "0.65rem 1rem",
+    "--_size": "0.9rem",
+    "--_line": 1.45,
+    "--_color": "#c7bac4"
+  },
   "screenshot": {
     "display": "block",
     "width": "100%",
