@@ -8,12 +8,11 @@ export const portfolioStyles = {
     "background": "linear-gradient(155deg, rgba(255,255,255,.095), rgba(255,255,255,.018) 46%, rgba(255,255,255,.045))",
     "backdropFilter": "blur(24px) saturate(140%)",
     "WebkitBackdropFilter": "blur(24px) saturate(140%)",
-    "border": "1px solid rgba(255,255,255,.18)",
-    "borderTopColor": "rgba(255,255,255,.34)",
-    "borderRadius": "1.5rem",
-    "boxShadow": "0 24px 64px -24px rgba(0,0,0,.55)",
+    "border": "1px solid rgba(244, 237, 242, 0.15)",
+    "borderRadius": "0.85rem",
+    "boxShadow": "none",
     "marginBlock": "0",
-    "padding": "clamp(1.25rem,2.4vw,2rem)"
+    "padding": "clamp(1rem,2vw,1.6rem)"
   },
   "aboutHeading": {
     "display": "block",
@@ -28,7 +27,7 @@ export const portfolioStyles = {
   "aboutBody": {
     "display": "block",
     "fontFamily": "Georgia, Cambria, serif",
-    "fontStyle": "italic",
+    "fontStyle": "normal",
     "--_size": "clamp(1.2rem,1.65vw,1.5rem)",
     "--_line": 1.65,
     "--_color": "#d9c5a7",
@@ -574,14 +573,22 @@ export const portfolioStyles = {
       }
     },
     "&:focus-within": {
-      "outline": "2px solid var(--portfolio-action-accent)",
-      "outlineOffset": "3px"
+      "outline": "none",
+      "& span": {
+        "boxShadow": "0 0 0 2px var(--portfolio-action-accent), 0 0 16px rgba(var(--portfolio-action-rgb),.24)"
+      }
     },
     "&:active": {
       "& span": {
         "transform": "translateY(0) scale(.98)",
         "background": "rgba(var(--portfolio-action-rgb),.22)"
       }
+    },
+    "&::part(link):focus-visible": {
+      "outline": "none"
+    },
+    "&:focus-visible": {
+      "outline": "none"
     }
   },
   "heroButton": {
@@ -618,8 +625,8 @@ export const portfolioStyles = {
       "background": "rgba(var(--portfolio-action-rgb),.22)"
     },
     "&::part(button):focus-visible": {
-      "outline": "2px solid var(--portfolio-action-accent)",
-      "outlineOffset": "3px"
+      "outline": "none",
+      "boxShadow": "0 0 0 2px var(--portfolio-action-accent), 0 0 16px rgba(var(--portfolio-action-rgb),.24)"
     }
   },
   "publicationDialog": {
