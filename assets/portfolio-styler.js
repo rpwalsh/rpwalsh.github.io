@@ -46,6 +46,7 @@ export const portfolioStyles = {
     "display": "block",
     "fontFamily": "Georgia, Cambria, serif",
     "fontStyle": "normal",
+    "textWrap": "pretty",
     "--_size": "clamp(1.2rem,1.65vw,1.5rem)",
     "--_line": 1.65,
     "--_color": "#d9c5a7",
