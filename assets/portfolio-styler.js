@@ -755,21 +755,33 @@ export const portfolioStyles = {
   "deepButton": {
     "display": "inline-flex",
     "flexShrink": 0,
+    "alignItems": "center",
+    "color": "#ffffff",
+    "fontSize": ".95rem",
+    "fontWeight": 550,
+    "lineHeight": 1.55,
     "&::part(button)": {
-      "border": "1px solid #67c8bd",
-      "color": "#ffffff",
-      "background": "rgba(103,200,189,.04)",
-      "minHeight": "32px",
-      "padding": "0.35rem 0.65rem",
-      "transition": "background 180ms ease, box-shadow 180ms ease"
+      "appearance": "none",
+      "border": "0 !important",
+      "background": "transparent !important",
+      "boxShadow": "none !important",
+      "color": "#ffffff !important",
+      "padding": "0 !important",
+      "minHeight": "0 !important",
+      "height": "auto",
+      "font": "inherit",
+      "textDecoration": "underline",
+      "textUnderlineOffset": "3px",
+      "borderRadius": 0
     },
     "&::part(button):hover": {
-      "background": "rgba(103,200,189,.14)",
-      "boxShadow": "0 0 12px rgba(103,200,189,.15)"
+      "color": "#ffffff !important",
+      "background": "transparent !important",
+      "textDecorationThickness": "2px"
     },
     "&::part(button):focus-visible": {
       "outline": "2px solid #67c8bd",
-      "outlineOffset": "2px"
+      "outlineOffset": "3px"
     }
   },
   "deepDialog": {

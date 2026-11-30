@@ -460,16 +460,28 @@
 .portfolio-resumeReader-yx3g3b{background:#211d23}
 .portfolio-deepButton-1mxai44{display:inline-flex}
 .portfolio-deepButton-1kr4nhn{flex-shrink:0}
-.portfolio-deepButton-1pns0dw::part(button){border:1px solid #67c8bd}
-.portfolio-deepButton-8kcz5::part(button){color:#ffffff}
-.portfolio-deepButton-6vb9eu::part(button){background:rgba(103,200,189,.04)}
-.portfolio-deepButton-1fq2wwn::part(button){min-height:32px}
-.portfolio-deepButton-18j6nhl::part(button){padding:0.35rem 0.65rem}
-.portfolio-deepButton-fb43pe::part(button){transition:background 180ms ease, box-shadow 180ms ease}
-.portfolio-deepButton-sx2jzr::part(button):hover{background:rgba(103,200,189,.14)}
-.portfolio-deepButton-1f66k8::part(button):hover{box-shadow:0 0 12px rgba(103,200,189,.15)}
+.portfolio-deepButton-ys4vqx{align-items:center}
+.portfolio-deepButton-nxtfg7{color:#ffffff}
+.portfolio-deepButton-1yjwe21{font-size:.95rem}
+.portfolio-deepButton-13e7ewu{font-weight:550}
+.portfolio-deepButton-ovunyt{line-height:1.55}
+.portfolio-deepButton-1ihg5t7::part(button){appearance:none}
+.portfolio-deepButton-1f1uc94::part(button){border:0 !important}
+.portfolio-deepButton-1jjeae0::part(button){background:transparent !important}
+.portfolio-deepButton-w8lhr7::part(button){box-shadow:none !important}
+.portfolio-deepButton-11n1ft4::part(button){color:#ffffff !important}
+.portfolio-deepButton-19zdvzb::part(button){padding:0 !important}
+.portfolio-deepButton-1ue4kyl::part(button){min-height:0 !important}
+.portfolio-deepButton-a0n22t::part(button){height:auto}
+.portfolio-deepButton-y5kk89::part(button){font:inherit}
+.portfolio-deepButton-ijrbto::part(button){text-decoration:underline}
+.portfolio-deepButton-1hiegvy::part(button){text-underline-offset:3px}
+.portfolio-deepButton-1xzwoeb::part(button){border-radius:0}
+.portfolio-deepButton-16a3wwg::part(button):hover{color:#ffffff !important}
+.portfolio-deepButton-1w0gneo::part(button):hover{background:transparent !important}
+.portfolio-deepButton-18hd0vq::part(button):hover{text-decoration-thickness:2px}
 .portfolio-deepButton-1uk0qz8::part(button):focus-visible{outline:2px solid #67c8bd}
-.portfolio-deepButton-qzhcj1::part(button):focus-visible{outline-offset:2px}
+.portfolio-deepButton-ezoork::part(button):focus-visible{outline-offset:3px}
 .portfolio-deepDialog-1wle51v{--ui-color-surface:#1c181e}
 .portfolio-deepDialog-185bcy7::part(dialog){width:min(94vw, 1120px) !important}
 .portfolio-deepDialog-w3d7ll::part(dialog){max-height:92dvh}
