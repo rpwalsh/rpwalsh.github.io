@@ -17,7 +17,6 @@ function renderBook(book) {
   const cover = el("img", {"data-publication-cover": "", src: book.cover, alt: book.title + " cover", width: book.width, height: book.height, loading: "lazy", decoding: "async"});
   card.append(cover, title);
   if (book.subtitle) card.append(el("ui-typography", {"data-publication-meta": "", variant:"body"}, book.subtitle));
-  if (book.status !== "published") card.append(el("ui-typography", {"data-publication-meta": "", variant:"body"}, "Forthcoming"));
   return card;
 }
 function close() {
@@ -41,7 +40,7 @@ export async function openPublications() {
   if (!loading) {
     const status = byId("publications-status");
     status.textContent = "Loading catalog…";
-    loading = fetch(new URL("./portfolio-publications.json?v=2", import.meta.url)).then(response => {
+    loading = fetch(new URL("./portfolio-publications.json?v=3", import.meta.url)).then(response => {
       if (!response.ok) throw Error("Catalog unavailable");
       return response.json();
     }).then(books => {

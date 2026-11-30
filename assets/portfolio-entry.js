@@ -40,7 +40,7 @@ if (isRiskLabRoute(new URLSearchParams(location.search))) {
     installCaseStudyReader();
     const button = document.getElementById("publications-button");
     button?.addEventListener("click", () => {
-      void import("./portfolio-publications.js?v=2").then(module => module.openPublications()).catch(error => console.error("Publications unavailable", error));
+      void import("./portfolio-publications.js?v=3").then(module => module.openPublications()).catch(error => console.error("Publications unavailable", error));
     });
     document.documentElement.dataset.portfolioReady = "ready";
   } catch (error) {

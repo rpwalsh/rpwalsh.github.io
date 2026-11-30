@@ -6,7 +6,6 @@
     "cover": "https://castlehalepress.com/assets/books/technical-interview-field-manual-foundations-47a5b826cfed.webp",
     "width": 1100,
     "height": 1700,
-    "status": "published",
     "seriesTitle": "Technical Interview Field Manual"
   },
   {
@@ -16,7 +15,6 @@
     "cover": "https://castlehalepress.com/assets/books/technical-interview-field-manual-vol-2-0d7176bb000e.webp",
     "width": 1100,
     "height": 1700,
-    "status": "published",
     "seriesTitle": "Technical Interview Field Manual"
   },
   {
@@ -26,7 +24,6 @@
     "cover": "https://castlehalepress.com/assets/books/technical-interview-field-manual-vol-3-78a75f221984.webp",
     "width": 1100,
     "height": 1700,
-    "status": "published",
     "seriesTitle": "Technical Interview Field Manual"
   },
   {
@@ -36,7 +33,6 @@
     "cover": "https://castlehalepress.com/assets/books/human-factors-and-soft-skills-600823a44eca.webp",
     "width": 1100,
     "height": 1700,
-    "status": "published",
     "seriesTitle": "Technical Interview Field Manual"
   },
   {
@@ -46,7 +42,6 @@
     "cover": "https://castlehalepress.com/assets/books/booting-a-rust-kernel-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Building Operating Systems with LaplacianOS"
   },
   {
@@ -56,7 +51,6 @@
     "cover": "https://castlehalepress.com/assets/books/memory-processes-and-kernel-services-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Building Operating Systems with LaplacianOS"
   },
   {
@@ -66,7 +60,6 @@
     "cover": "https://castlehalepress.com/assets/books/graph-native-operating-systems-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Building Operating Systems with LaplacianOS"
   },
   {
@@ -76,7 +69,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-operating-system-verification-handbook-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Building Operating Systems with LaplacianOS"
   },
   {
@@ -86,7 +78,6 @@
     "cover": "https://castlehalepress.com/assets/books/evidence-uncertainty-and-causal-models-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Causal Analysis and Evidence Systems"
   },
   {
@@ -96,7 +87,6 @@
     "cover": "https://castlehalepress.com/assets/books/temporal-causal-graphs-and-root-cause-analysis-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Causal Analysis and Evidence Systems"
   },
   {
@@ -106,7 +96,6 @@
     "cover": "https://castlehalepress.com/assets/books/evidence-preserving-reasoning-and-decision-systems-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Causal Analysis and Evidence Systems"
   },
   {
@@ -116,7 +105,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-analysts-verification-handbook-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Causal Analysis and Evidence Systems"
   },
   {
@@ -126,7 +114,6 @@
     "cover": "https://castlehalepress.com/assets/books/electromagnetic-coupling-in-digital-systems-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Electromagnetic Information Security"
   },
   {
@@ -136,7 +123,6 @@
     "cover": "https://castlehalepress.com/assets/books/unintended-emissions-and-side-channel-measurement-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Electromagnetic Information Security"
   },
   {
@@ -146,7 +132,6 @@
     "cover": "https://castlehalepress.com/assets/books/electromagnetic-immunity-and-sensor-integrity-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Electromagnetic Information Security"
   },
   {
@@ -156,7 +141,6 @@
     "cover": "https://castlehalepress.com/assets/books/emc-test-methods-and-evidence-reporting-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Electromagnetic Information Security"
   },
   {
@@ -166,7 +150,6 @@
     "cover": "https://castlehalepress.com/assets/books/microcontrollers-and-real-time-firmware-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Embedded Systems and Vehicle Networks"
   },
   {
@@ -176,7 +159,6 @@
     "cover": "https://castlehalepress.com/assets/books/can-bus-and-obd-ii-engineering-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Embedded Systems and Vehicle Networks"
   },
   {
@@ -186,7 +168,6 @@
     "cover": "https://castlehalepress.com/assets/books/diagnostic-protocols-and-reliable-gateways-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Embedded Systems and Vehicle Networks"
   },
   {
@@ -196,7 +177,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-embedded-protocol-analysis-handbook-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Embedded Systems and Vehicle Networks"
   },
   {
@@ -206,7 +186,6 @@
     "cover": "https://castlehalepress.com/assets/books/every-command-counts-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Engineering Shared Worlds"
   },
   {
@@ -216,7 +195,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-world-survives-a-restart-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Engineering Shared Worlds"
   },
   {
@@ -226,7 +204,6 @@
     "cover": "https://castlehalepress.com/assets/books/one-world-many-views-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Engineering Shared Worlds"
   },
   {
@@ -236,7 +213,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-multiplayer-failure-lab-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Engineering Shared Worlds"
   },
   {
@@ -246,7 +222,6 @@
     "cover": "https://castlehalepress.com/assets/books/time-series-and-forecasting-foundations-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Predictive Systems and Digital Twins"
   },
   {
@@ -256,7 +231,6 @@
     "cover": "https://castlehalepress.com/assets/books/multivariate-forecasting-and-digital-twins-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Predictive Systems and Digital Twins"
   },
   {
@@ -266,7 +240,6 @@
     "cover": "https://castlehalepress.com/assets/books/spatial-event-models-and-predictive-systems-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Predictive Systems and Digital Twins"
   },
   {
@@ -276,7 +249,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-forecast-validation-handbook-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Predictive Systems and Digital Twins"
   },
   {
@@ -286,7 +258,6 @@
     "cover": "https://castlehalepress.com/assets/books/radio-science-and-signal-generation-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "RF Systems and Electromagnetic Deception"
   },
   {
@@ -296,7 +267,6 @@
     "cover": "https://castlehalepress.com/assets/books/replay-spoofing-and-threat-emulation-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "RF Systems and Electromagnetic Deception"
   },
   {
@@ -306,7 +276,6 @@
     "cover": "https://castlehalepress.com/assets/books/distributed-rf-systems-and-counter-deception-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "RF Systems and Electromagnetic Deception"
   },
   {
@@ -316,7 +285,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-rf-red-and-blue-team-laboratory-manual-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "RF Systems and Electromagnetic Deception"
   },
   {
@@ -326,7 +294,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-byte-that-changed-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Reverse Engineering for Interoperability"
   },
   {
@@ -336,7 +303,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-shape-of-a-binary-file-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Reverse Engineering for Interoperability"
   },
   {
@@ -346,7 +312,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-round-trip-that-lied-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Reverse Engineering for Interoperability"
   },
   {
@@ -356,7 +321,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-dm-1702-codeplug-workbench-v3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Reverse Engineering for Interoperability"
   },
   {
@@ -366,7 +330,6 @@
     "cover": "https://castlehalepress.com/assets/books/passive-rf-sensing-and-blind-system-identification-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Sensing and Inverse Problems"
   },
   {
@@ -376,7 +339,6 @@
     "cover": "https://castlehalepress.com/assets/books/hf-propagation-and-ionospheric-inverse-problems-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Sensing and Inverse Problems"
   },
   {
@@ -386,7 +348,6 @@
     "cover": "https://castlehalepress.com/assets/books/array-signal-processing-and-direction-finding-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Sensing and Inverse Problems"
   },
   {
@@ -396,7 +357,6 @@
     "cover": "https://castlehalepress.com/assets/books/cyclostationary-signal-analysis-and-rf-fingerprinting-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Sensing and Inverse Problems"
   },
   {
@@ -406,7 +366,6 @@
     "cover": "https://castlehalepress.com/assets/books/synthetic-aperture-radar-image-formation-and-autofocus-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Sensing and Inverse Problems"
   },
   {
@@ -416,7 +375,6 @@
     "cover": "https://castlehalepress.com/assets/books/underwater-acoustic-inversion-and-matched-field-processing-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Sensing and Inverse Problems"
   },
   {
@@ -426,7 +384,6 @@
     "cover": "https://castlehalepress.com/assets/books/integrated-navigation-with-inertial-sensors-and-signals-of-opportunity-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Sensing and Inverse Problems"
   },
   {
@@ -436,7 +393,6 @@
     "cover": "https://castlehalepress.com/assets/books/full-waveform-lidar-and-tensor-reconstruction-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Sensing and Inverse Problems"
   },
   {
@@ -446,7 +402,6 @@
     "cover": "https://castlehalepress.com/assets/books/sampling-harmonics-and-spectral-analysis-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Spectral and Multivariate Signal Analysis"
   },
   {
@@ -456,7 +411,6 @@
     "cover": "https://castlehalepress.com/assets/books/tensor-decomposition-and-multivariate-signals-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Spectral and Multivariate Signal Analysis"
   },
   {
@@ -466,7 +420,6 @@
     "cover": "https://castlehalepress.com/assets/books/helixx-regime-detection-and-signal-fusion-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Spectral and Multivariate Signal Analysis"
   },
   {
@@ -476,7 +429,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-spectral-methods-laboratory-handbook-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Spectral and Multivariate Signal Analysis"
   },
   {
@@ -486,7 +438,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-go-volume-1-3ea96ab91bcd.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced"
   },
   {
@@ -496,7 +447,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-go-volume-2-45ef7e62deb1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced"
   },
   {
@@ -506,7 +456,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-go-volume-3-abc03b6d5792.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced"
   },
   {
@@ -516,7 +465,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-code-review-field-guide-subject-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced"
   },
   {
@@ -526,7 +474,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-software-architecture-volume-1-76fd8521087c.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced Software Design"
   },
   {
@@ -536,7 +483,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-systems-design-volume-2-6fc537766a9d.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced Software Design"
   },
   {
@@ -546,7 +492,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-software-design-patterns-volume-3-4968d4b56121.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced Software Design"
   },
   {
@@ -556,7 +501,6 @@
     "cover": "https://castlehalepress.com/assets/books/symbols-status-and-software-subject-v3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced Software Design"
   },
   {
@@ -566,7 +510,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-aspnet-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: ASP.NET Core Service Engineering"
   },
   {
@@ -576,7 +519,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-aspnet-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: ASP.NET Core Service Engineering"
   },
   {
@@ -586,7 +528,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-aspnet-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: ASP.NET Core Service Engineering"
   },
   {
@@ -596,7 +537,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-aspnet-core-operations-handbook-subject-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: ASP.NET Core Service Engineering"
   },
   {
@@ -606,7 +546,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-agentic-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Agentic Programming"
   },
   {
@@ -616,7 +555,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-agentic-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Agentic Programming"
   },
   {
@@ -626,7 +564,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-agentic-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Agentic Programming"
   },
   {
@@ -636,7 +573,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-human-in-the-loop-subject-v4.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Agentic Programming"
   },
   {
@@ -646,7 +582,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-angular-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Angular Application Engineering"
   },
   {
@@ -656,7 +591,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-angular-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Angular Application Engineering"
   },
   {
@@ -666,7 +600,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-angular-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Angular Application Engineering"
   },
   {
@@ -676,7 +609,6 @@
     "cover": "https://castlehalepress.com/assets/books/agile-without-the-theater-subject-v5.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Angular Application Engineering"
   },
   {
@@ -686,7 +618,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-appsec-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Application Security"
   },
   {
@@ -696,7 +627,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-appsec-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Application Security"
   },
   {
@@ -706,7 +636,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-appsec-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Application Security"
   },
   {
@@ -716,7 +645,6 @@
     "cover": "https://castlehalepress.com/assets/books/why-people-bypass-security-subject-v4.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Application Security"
   },
   {
@@ -726,7 +654,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-backend-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Backend Engineering"
   },
   {
@@ -736,7 +663,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-backend-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Backend Engineering"
   },
   {
@@ -746,7 +672,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-backend-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Backend Engineering"
   },
   {
@@ -756,7 +681,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-production-incident-playbook-subject-v3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Backend Engineering"
   },
   {
@@ -766,7 +690,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-c-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: C Development"
   },
   {
@@ -776,7 +699,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-c-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: C Development"
   },
   {
@@ -786,7 +708,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-c-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: C Development"
   },
   {
@@ -796,7 +717,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-c-memory-debugging-handbook-subject-v3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: C Development"
   },
   {
@@ -806,7 +726,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-csharp-volume-1-ea227e09a6d1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced: C# Development"
   },
   {
@@ -816,7 +735,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-csharp-volume-2-a319eb8212b9.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced: C# Development"
   },
   {
@@ -826,7 +744,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-csharp-volume-3-c835f12e9743.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced: C# Development"
   },
   {
@@ -836,7 +753,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-politics-of-software-subject-v4.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: C# Development"
   },
   {
@@ -846,7 +762,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-cpp-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: C++ Development"
   },
   {
@@ -856,7 +771,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-cpp-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: C++ Development"
   },
   {
@@ -866,7 +780,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-cpp-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: C++ Development"
   },
   {
@@ -876,7 +789,6 @@
     "cover": "https://castlehalepress.com/assets/books/modern-cpp-tooling-subject-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: C++ Development"
   },
   {
@@ -886,7 +798,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-frontend-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Frontend Engineering"
   },
   {
@@ -896,7 +807,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-frontend-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Frontend Engineering"
   },
   {
@@ -906,7 +816,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-frontend-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Frontend Engineering"
   },
   {
@@ -916,7 +825,6 @@
     "cover": "https://castlehalepress.com/assets/books/human-computer-interaction.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Frontend Engineering"
   },
   {
@@ -926,7 +834,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-full-stack-volume-1-84e3b5b0ff5e.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced: Full-Stack Development"
   },
   {
@@ -936,7 +843,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-full-stack-volume-2-dec6931fcf64.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced: Full-Stack Development"
   },
   {
@@ -946,7 +852,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-full-stack-volume-3-1bdbf97abbdd.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced: Full-Stack Development"
   },
   {
@@ -956,7 +861,6 @@
     "cover": "https://castlehalepress.com/assets/books/climbing-the-engineering-ladder-subject-v3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Full-Stack Development"
   },
   {
@@ -966,7 +870,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-javascript-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: JavaScript Development"
   },
   {
@@ -976,7 +879,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-javascript-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: JavaScript Development"
   },
   {
@@ -986,7 +888,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-javascript-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: JavaScript Development"
   },
   {
@@ -996,7 +897,6 @@
     "cover": "https://castlehalepress.com/assets/books/testing-reality-subject-v5.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: JavaScript Development"
   },
   {
@@ -1006,7 +906,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-llm-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: LLM & RAG Engineering"
   },
   {
@@ -1016,7 +915,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-llm-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: LLM & RAG Engineering"
   },
   {
@@ -1026,7 +924,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-llm-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: LLM & RAG Engineering"
   },
   {
@@ -1036,7 +933,6 @@
     "cover": "https://castlehalepress.com/assets/books/evaluating-language-model-systems-subject-v3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: LLM & RAG Engineering"
   },
   {
@@ -1046,7 +942,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-middleware-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Middleware Engineering"
   },
   {
@@ -1056,7 +951,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-middleware-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Middleware Engineering"
   },
   {
@@ -1066,7 +960,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-middleware-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Middleware Engineering"
   },
   {
@@ -1076,7 +969,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-coordination-problem-subject-v3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Middleware Engineering"
   },
   {
@@ -1086,7 +978,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-node-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Node.js Development"
   },
   {
@@ -1096,7 +987,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-node-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Node.js Development"
   },
   {
@@ -1106,7 +996,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-node-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Node.js Development"
   },
   {
@@ -1116,7 +1005,6 @@
     "cover": "https://castlehalepress.com/assets/books/nodejs-under-load-subject-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Node.js Development"
   },
   {
@@ -1126,7 +1014,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-php-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: PHP Development"
   },
   {
@@ -1136,7 +1023,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-php-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: PHP Development"
   },
   {
@@ -1146,7 +1032,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-php-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: PHP Development"
   },
   {
@@ -1156,7 +1041,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-web-we-built-subject-v3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: PHP Development"
   },
   {
@@ -1166,7 +1050,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-python-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Python Development"
   },
   {
@@ -1176,7 +1059,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-python-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Python Development"
   },
   {
@@ -1186,7 +1068,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-python-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Python Development"
   },
   {
@@ -1196,7 +1077,6 @@
     "cover": "https://castlehalepress.com/assets/books/practical-python-automation-subject-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Python Development"
   },
   {
@@ -1206,7 +1086,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-react-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: React Application Engineering"
   },
   {
@@ -1216,7 +1095,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-react-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: React Application Engineering"
   },
   {
@@ -1226,7 +1104,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-react-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: React Application Engineering"
   },
   {
@@ -1236,7 +1113,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-ux-field-guide-subject-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: React Application Engineering"
   },
   {
@@ -1246,7 +1122,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-rust-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Rust Development"
   },
   {
@@ -1256,7 +1131,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-rust-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Rust Development"
   },
   {
@@ -1266,7 +1140,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-rust-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Rust Development"
   },
   {
@@ -1276,7 +1149,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-rust-ownership-clinic-subject-v3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Rust Development"
   },
   {
@@ -1286,7 +1158,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-sql-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: SQL Development"
   },
   {
@@ -1296,7 +1167,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-sql-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: SQL Development"
   },
   {
@@ -1306,7 +1176,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-sql-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: SQL Development"
   },
   {
@@ -1316,7 +1185,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-sql-performance-field-guide.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: SQL Development"
   },
   {
@@ -1326,7 +1194,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-research-volume-1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Security Research"
   },
   {
@@ -1336,7 +1203,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-research-volume-2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Security Research"
   },
   {
@@ -1346,7 +1212,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-research-volume-3.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Security Research"
   },
   {
@@ -1356,7 +1221,6 @@
     "cover": "https://castlehalepress.com/assets/books/saints-of-the-dial-tone-subject-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: Security Research"
   },
   {
@@ -1366,7 +1230,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-typescript-volume-1-2e8e1cd6b801.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced: TypeScript Development"
   },
   {
@@ -1376,7 +1239,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-typescript-volume-2-a7fa6f5ddeb5.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced: TypeScript Development"
   },
   {
@@ -1386,7 +1248,6 @@
     "cover": "https://castlehalepress.com/assets/books/stay-practiced-typescript-volume-3-7cdc30e13138.webp",
     "width": 1100,
     "height": 1650,
-    "status": "published",
     "seriesTitle": "Stay Practiced: TypeScript Development"
   },
   {
@@ -1396,7 +1257,6 @@
     "cover": "https://castlehalepress.com/assets/books/technical-writing-for-engineers-subject-v2.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Stay Practiced: TypeScript Development"
   },
   {
@@ -1406,7 +1266,6 @@
     "cover": "https://castlehalepress.com/assets/books/graph-theory-for-event-systems-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Streaming Graph Intelligence"
   },
   {
@@ -1416,7 +1275,6 @@
     "cover": "https://castlehalepress.com/assets/books/firehose-ingestion-and-graph-construction-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Streaming Graph Intelligence"
   },
   {
@@ -1426,7 +1284,6 @@
     "cover": "https://castlehalepress.com/assets/books/temporal-graph-classification-and-anomaly-detection-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Streaming Graph Intelligence"
   },
   {
@@ -1436,7 +1293,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-graph-intelligence-workbench-v1.webp",
     "width": 1100,
     "height": 1650,
-    "status": "metadata",
     "seriesTitle": "Streaming Graph Intelligence"
   },
   {
@@ -1446,7 +1302,6 @@
     "cover": "https://castlehalepress.com/assets/books/first-signal-across-the-ravine-front.webp",
     "width": 780,
     "height": 1170,
-    "status": "manuscript",
     "seriesTitle": "Survival Radio"
   },
   {
@@ -1456,7 +1311,6 @@
     "cover": "https://castlehalepress.com/assets/books/shortwave-from-salvage-front.webp",
     "width": 780,
     "height": 1170,
-    "status": "manuscript",
     "seriesTitle": "Survival Radio"
   },
   {
@@ -1466,7 +1320,6 @@
     "cover": "https://castlehalepress.com/assets/books/voice-beyond-the-ridge-front.webp",
     "width": 780,
     "height": 1170,
-    "status": "manuscript",
     "seriesTitle": "Survival Radio"
   },
   {
@@ -1476,7 +1329,6 @@
     "cover": "https://castlehalepress.com/assets/books/the-field-operators-bench-book-front.webp",
     "width": 780,
     "height": 1170,
-    "status": "manuscript",
     "seriesTitle": "Survival Radio"
   }
 ]
