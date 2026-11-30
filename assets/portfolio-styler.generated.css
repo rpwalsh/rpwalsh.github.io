@@ -272,37 +272,12 @@
 .portfolio-mediaGrid-1y0xoc1::part(grid){gap:1px !important}
 @container (max-width: 640px){.portfolio-mediaGrid-2o0y2i::part(grid){grid-template-columns:minmax(0,1fr) !important}}
 .portfolio-mediaGrid-1kr4nhn{flex-shrink:0}
-.portfolio-showcaseGallery-tuo7q{display:block}
-.portfolio-showcaseGallery-1kp1fs5{min-width:0}
-.portfolio-showcaseGallery-1d7ajyp{background:#100e12}
-.portfolio-showcaseGallery-14mmrmf{border-top:1px solid rgba(244, 237, 242, 0.15)}
-.portfolio-showcaseGallery-1kr4nhn{flex-shrink:0}
-.portfolio-showcaseGallery-1vmj4q5{border-radius:0 0 0.65rem 0.65rem}
-.portfolio-showcaseGallery-68kujn{overflow:hidden}
-.portfolio-showcaseGallery-1o3ka4t::part(grid){grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) !important}
-.portfolio-showcaseGallery-1kdk2py::part(grid){align-items:start}
-.portfolio-showcaseGallery-1y0xoc1::part(grid){gap:1px !important}
-.portfolio-showcaseGallery-lpi238:not(:defined){display:grid}
-.portfolio-showcaseGallery-1xqud5f:not(:defined){grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
-.portfolio-showcaseGallery-ivb7pz:not(:defined){gap:1px}
-@container (max-width: 640px){.portfolio-showcaseGallery-2o0y2i::part(grid){grid-template-columns:minmax(0,1fr) !important}}
-@container (max-width: 640px){.portfolio-showcaseGallery-17zp0f6:not(:defined){grid-template-columns:minmax(0,1fr)}}
-.portfolio-showcaseFeature-fswc3v{grid-column:1 / -1}
-.portfolio-showcaseShot-tuo7q{display:block}
-.portfolio-showcaseShot-1kp1fs5{min-width:0}
-.portfolio-showcaseShot-1h8mzav{margin:0}
-.portfolio-showcaseShot-1d7ajyp{background:#100e12}
 .portfolio-showcaseLink-tuo7q{display:block}
 .portfolio-showcaseLink-1kp1fs5{min-width:0}
 .portfolio-showcaseLink-1r806bh{color:inherit}
 .portfolio-showcaseImage-tuo7q{display:block}
 .portfolio-showcaseImage-1duwhd3{width:100%}
 .portfolio-showcaseImage-f2rdxn{height:auto}
-.portfolio-showcaseCaption-tuo7q{display:block}
-.portfolio-showcaseCaption-n6epws{padding:0.65rem 1rem}
-.portfolio-showcaseCaption-1ksqt4c{--_size:0.9rem}
-.portfolio-showcaseCaption-1evhcre{--_line:1.45}
-.portfolio-showcaseCaption-q6pepi{--_color:#c7bac4}
 .portfolio-screenshot-tuo7q{display:block}
 .portfolio-screenshot-1duwhd3{width:100%}
 .portfolio-screenshot-f2rdxn{height:auto}

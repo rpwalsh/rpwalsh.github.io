@@ -1,25 +1,24 @@
 {
   "castlehale": [
     {
-      "file": "castlehale-storefront.jpg",
-      "source_url": "https://castlehalepress.com/",
-      "caption": "Publishing storefront",
-      "alt": "Castlehale Press storefront with Johna Walsh, the Stanton trilogy, and retailer distribution links",
+      "file": "castlehale-fiction-catalog.jpg",
+      "source_url": "https://castlehalepress.com/fiction",
       "captured": "2026-11-30",
       "browser_viewport": {
         "width": 1363,
         "height": 936
       },
       "capture_clip": {
-        "x": 0,
-        "y": 0,
-        "width": 1348,
-        "height": 836
+        "x": 20,
+        "y": 126,
+        "width": 1312,
+        "height": 820
       },
-      "width": 1348,
-      "height": 836,
-      "size_bytes": 122037,
-      "method": "Actual Chromium cloud browser screenshot of public production website; cropped through documented screenshot clip. No content changes or synthetic UI."
+      "width": 1312,
+      "height": 820,
+      "size_bytes": 146358,
+      "alt": "Castlehale Press fiction catalog with the three Stanton novels, reading samples, retailer links and direct purchase options",
+      "method": "Actual public production-page Chromium screenshot, cropped with documented screenshot API. All three cover images and fonts loaded; no personal portraits, cursor glow, UI edits, or synthesized content."
     },
     {
       "file": "castlehale-book-detail.jpg",
