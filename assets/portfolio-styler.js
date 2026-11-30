@@ -722,6 +722,35 @@ export const portfolioStyles = {
         "gridTemplateColumns": "repeat(2,minmax(0,1fr)) !important"
       }
     }
+  },
+  "resumeDialog": {
+    "--ui-color-surface": "#1c181e",
+    "&::part(dialog)": {
+      "width": "min(94vw, 1050px) !important",
+      "maxHeight": "94dvh",
+      "border": "1px solid rgba(244,237,242,.26)",
+      "color": "#d9c5a7"
+    },
+    "&::part(header)": {
+      "background": "#1c181e",
+      "padding": "0.75rem 1rem"
+    },
+    "&::part(body)": {
+      "padding": "0.75rem",
+      "minHeight": 0
+    },
+    "&::part(footer)": {
+      "display": "none"
+    }
+  },
+  "resumeReader": {
+    "display": "block",
+    "width": "100%",
+    "height": "min(73dvh, 1000px)",
+    "minHeight": "240px",
+    "border": "0",
+    "borderRadius": "0.35rem",
+    "background": "#211d23"
   }
 };
 

@@ -441,3 +441,20 @@
 .portfolio-publicationDialog-1v7vlmy [data-publication-meta]{--_line:1.4}
 .portfolio-publicationDialog-6iji8l [data-publication-meta]{--_color:#c7bac4}
 @media (max-width: 740px){.portfolio-publicationDialog-olqu33 ui-grid[data-publication-grid]::part(grid){grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+.portfolio-resumeDialog-1wle51v{--ui-color-surface:#1c181e}
+.portfolio-resumeDialog-o63g0r::part(dialog){width:min(94vw, 1050px) !important}
+.portfolio-resumeDialog-m9shn7::part(dialog){max-height:94dvh}
+.portfolio-resumeDialog-ib7due::part(dialog){border:1px solid rgba(244,237,242,.26)}
+.portfolio-resumeDialog-1tae0mc::part(dialog){color:#d9c5a7}
+.portfolio-resumeDialog-ygtszs::part(header){background:#1c181e}
+.portfolio-resumeDialog-12lp7gm::part(header){padding:0.75rem 1rem}
+.portfolio-resumeDialog-5vzlia::part(body){padding:0.75rem}
+.portfolio-resumeDialog-ziigju::part(body){min-height:0}
+.portfolio-resumeDialog-d5quzo::part(footer){display:none}
+.portfolio-resumeReader-tuo7q{display:block}
+.portfolio-resumeReader-1duwhd3{width:100%}
+.portfolio-resumeReader-s2ch4{height:min(73dvh, 1000px)}
+.portfolio-resumeReader-187ol0c{min-height:240px}
+.portfolio-resumeReader-vrh0s7{border:0}
+.portfolio-resumeReader-16mlhw3{border-radius:0.35rem}
+.portfolio-resumeReader-yx3g3b{background:#211d23}

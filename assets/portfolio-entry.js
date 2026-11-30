@@ -17,6 +17,25 @@ if (isRiskLabRoute(new URLSearchParams(location.search))) {
     await import("./ui-runtime-C2Z4G-P4.js");
     await Promise.all(["ui-card", "ui-stack", "ui-grid", "ui-typography", "ui-button", "ui-link", "ui-dialog"].map(tag => customElements.whenDefined(tag)));
     if (document.fonts) await Promise.race([document.fonts.load("400 1rem Parisienne").catch(() => {}), new Promise(resolve => setTimeout(resolve, 700))]);
+    const resumeButton = document.getElementById("resume-button");
+    const resumeDialog = document.getElementById("resume-dialog");
+    const resumeReader = document.getElementById("resume-reader");
+    let resumeInert = [];
+    resumeButton?.addEventListener("click", () => {
+      if (resumeDialog.open) return;
+      resumeInert = [...resumeDialog.parentElement.children].filter(node => node !== resumeDialog && !node.inert);
+      for (const node of resumeInert) node.inert = true;
+      if (!resumeReader.hasAttribute("src")) resumeReader.src = resumeReader.dataset.src;
+      resumeDialog.hidden = false;
+      resumeDialog.open = true;
+      resumeDialog.shadowRoot?.querySelector("[part=close]")?.focus();
+    });
+    resumeDialog?.addEventListener("ui-close", () => {
+      resumeDialog.hidden = true;
+      for (const node of resumeInert) node.inert = false;
+      resumeInert = [];
+      resumeButton?.focus();
+    });
     const button = document.getElementById("publications-button");
     button?.addEventListener("click", () => {
       void import("./portfolio-publications.js").then(module => module.openPublications()).catch(error => console.error("Publications unavailable", error));
