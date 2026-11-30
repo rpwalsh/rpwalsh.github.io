@@ -3,6 +3,7 @@ export function installCaseStudyReader() {
   const cases = {
     castlehale: { title: "Castlehale Press", filename: "Castlehale_Press_Engineering_Case_Study.pdf" },
     stay: { title: "StayPracticed", filename: "StayPracticed_Engineering_Case_Study.pdf" },
+    risklab: { title: "RiskLab", filename: "RiskLab_Engineering_Case_Study.pdf" },
   };
   const triggers = [...document.querySelectorAll("[data-case-study]")].filter(trigger => cases[trigger.dataset.caseStudy]);
   const dialog = document.getElementById("case-study-dialog");

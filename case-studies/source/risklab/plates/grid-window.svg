@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="460" viewBox="0 0 1064 460">
+<title>Vanilla advanced-grid row window</title><desc>Illustrative calculation for 500 rows at 40 pixels each, viewport height 240 pixels, scroll offset 16800 pixels. Four preceding and four following rows surround six visible rows. Mounted zero-based rows 416 through 429 occupy the interval with exclusive end 430. Top spacer is 16640 pixels and bottom spacer is 2800 pixels. Spacer lengths are shown with compression breaks.</desc>
+<rect width="1064" height="460" fill="#FCFBF8"/>
+<defs><pattern id="row-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+<path d="M0 4H8" stroke="#D9DCE3" stroke-width="0.8"/></pattern></defs>
+<text x="24" y="29" font-family="Open Sans,sans-serif" font-size="22" font-weight="600" fill="#2D3043" text-anchor="start">VANILLA ADVANCED GRID</text>
+<text x="24" y="59" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">Compressed scroll extent</text>
+<text x="344" y="29" font-family="Open Sans,sans-serif" font-size="22" font-weight="600" fill="#2D3043" text-anchor="start">14 MOUNTED ROWS</text>
+<text x="344" y="59" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">Zero-based indices</text>
+<text x="730" y="29" font-family="Open Sans,sans-serif" font-size="22" font-weight="600" fill="#2D3043" text-anchor="start">WINDOW CALCULATION</text>
+<text x="730" y="59" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">Illustrative example</text>
+<path d="M24 73L300 73" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<path d="M344 73L710 73" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<path d="M730 73L1040 73" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<text x="34" y="101" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">N = 500</text>
+<rect x="34" y="115" width="76" height="292" fill="url(#row-hatch)" stroke="#626879" stroke-width="1.2"/>
+<rect x="34" y="237" width="76" height="28" fill="#EEF1F7" stroke="#526A9C" stroke-width="1.5"/>
+<rect x="34" y="245" width="76" height="12" fill="#526A9C" stroke="#526A9C" stroke-width="1.2"/>
+<path d="M30 175 L53 182 L76 175 L114 182 L114 194 L76 187 L53 194 L30 187 Z" fill="#FCFBF8" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<path d="M34 176 L53 182 L76 176 L110 182" fill="none" stroke="#626879" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M34 187 L53 193 L76 187 L110 193" fill="none" stroke="#626879" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M30 336 L53 343 L76 336 L114 343 L114 355 L76 348 L53 355 L30 348 Z" fill="#FCFBF8" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<path d="M34 337 L53 343 L76 337 L110 343" fill="none" stroke="#626879" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M34 348 L53 354 L76 348 L110 354" fill="none" stroke="#626879" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M110 148L124 148" fill="none" stroke="#626879" stroke-width="1" stroke-linecap="square"/>
+<text x="132" y="139" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">Top spacer</text>
+<text x="132" y="168" font-family="Open Sans,sans-serif" font-size="22" font-weight="400" fill="#2D3043" text-anchor="start">16,640 px</text>
+<path d="M110 251L124 251" fill="none" stroke="#526A9C" stroke-width="1" stroke-linecap="square"/>
+<text x="132" y="247" font-family="Open Sans,sans-serif" font-size="22" font-weight="400" fill="#526A9C" text-anchor="start">416-429</text>
+<text x="132" y="276" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">14 mounted</text>
+<path d="M110 380L124 380" fill="none" stroke="#626879" stroke-width="1" stroke-linecap="square"/>
+<text x="132" y="369" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">Bottom spacer</text>
+<text x="132" y="398" font-family="Open Sans,sans-serif" font-size="22" font-weight="400" fill="#2D3043" text-anchor="start">2,800 px</text>
+<text x="354" y="94" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">Index</text>
+<text x="430" y="94" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">Track</text>
+<rect x="344" y="100" width="240" height="308" fill="#FCFBF8" stroke="#2D3043" stroke-width="1.2"/>
+<rect x="344" y="188" width="240" height="132" fill="#EEF1F7" stroke="none" stroke-width="0"/>
+<path d="M414 100L414 408" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<text x="378" y="117" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="middle">416</text>
+<text x="430" y="117" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">TRK-416</text>
+<path d="M344 122L584 122" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="378" y="139" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="middle">417</text>
+<text x="430" y="139" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">TRK-417</text>
+<path d="M344 144L584 144" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="378" y="161" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="middle">418</text>
+<text x="430" y="161" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">TRK-418</text>
+<path d="M344 166L584 166" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="378" y="183" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="middle">419</text>
+<text x="430" y="183" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">TRK-419</text>
+<path d="M344 188L584 188" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="378" y="205" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="middle">420</text>
+<text x="430" y="205" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="start">TRK-420</text>
+<path d="M344 210L584 210" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="378" y="227" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="middle">421</text>
+<text x="430" y="227" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="start">TRK-421</text>
+<path d="M344 232L584 232" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="378" y="249" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="middle">422</text>
+<text x="430" y="249" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="start">TRK-422</text>
+<path d="M344 254L584 254" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="378" y="271" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="middle">423</text>
+<text x="430" y="271" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="start">TRK-423</text>
+<path d="M344 276L584 276" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="378" y="293" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="middle">424</text>
+<text x="430" y="293" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="start">TRK-424</text>
+<path d="M344 298L584 298" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="378" y="315" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="middle">425</text>
+<text x="430" y="315" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="start">TRK-425</text>
+<path d="M344 320L584 320" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="378" y="337" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="middle">426</text>
+<text x="430" y="337" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">TRK-426</text>
+<path d="M344 342L584 342" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="378" y="359" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="middle">427</text>
+<text x="430" y="359" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">TRK-427</text>
+<path d="M344 364L584 364" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="378" y="381" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="middle">428</text>
+<text x="430" y="381" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">TRK-428</text>
+<path d="M344 386L584 386" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="378" y="403" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="middle">429</text>
+<text x="430" y="403" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">TRK-429</text>
+<rect x="344" y="188" width="240" height="132" fill="none" stroke="#526A9C" stroke-width="2"/>
+<path d="M604 188L604 320" fill="none" stroke="#526A9C" stroke-width="1.2" stroke-linecap="square"/>
+<path d="M599 188L609 188" fill="none" stroke="#526A9C" stroke-width="1.2" stroke-linecap="square"/>
+<path d="M599 320L609 320" fill="none" stroke="#526A9C" stroke-width="1.2" stroke-linecap="square"/>
+<text x="620" y="236" font-family="Open Sans,sans-serif" font-size="22" font-weight="600" fill="#526A9C" text-anchor="start">6 visible</text>
+<text x="620" y="265" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="start">240 px</text>
+<text x="620" y="294" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="start">420-425</text>
+<text x="730" y="106" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#2D3043" text-anchor="start">N = 500 · H = 240 px</text>
+<text x="730" y="136" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#2D3043" text-anchor="start">h = 40 px · S = 16,800 px</text>
+<path d="M730 153L1040 153" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<text x="730" y="185" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#2D3043" text-anchor="start">start = max(0, floor(S/h) - 4)</text>
+<text x="730" y="216" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="start">        = 420 - 4 = 416</text>
+<text x="730" y="256" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#2D3043" text-anchor="start">end = min(N, start + ceil(H/h) + 8)</text>
+<text x="730" y="287" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="start">      = 416 + 6 + 8 = 430</text>
+<path d="M730 309L1040 309" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<text x="730" y="341" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#2D3043" text-anchor="start">Top: 416 × 40 = 16,640 px</text>
+<text x="730" y="372" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#2D3043" text-anchor="start">Bottom: 70 × 40 = 2,800 px</text>
+<text x="730" y="403" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">end = 430 is exclusive</text>
+<path d="M24 425L1040 425" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<text x="24" y="451" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">Defaults: h 38 px, H 420 px. Row windowing requires virtualized and pageSize 0.</text>
+</svg>

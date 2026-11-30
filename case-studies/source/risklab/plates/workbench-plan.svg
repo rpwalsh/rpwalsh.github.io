@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="460" viewBox="0 0 1064 460">
+<title>Workbench plan and saved view</title><desc>An orthographic interface plan distinguishes global query, time and severity from the alerts panel&#x27;s local owner filter. The inspector reads selection.entityId. A version 1 saved-view specimen records the same state. Selector subscriptions isolate unrelated consumers.</desc>
+<rect width="1064" height="460" fill="#FCFBF8"/>
+<defs><pattern id="row-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+<path d="M0 4H8" stroke="#D9DCE3" stroke-width="0.8"/></pattern></defs>
+<text x="24" y="29" font-family="Open Sans,sans-serif" font-size="24" font-weight="600" fill="#2D3043" text-anchor="start">WORKBENCH PLAN</text>
+<text x="714" y="29" font-family="Open Sans,sans-serif" font-size="24" font-weight="600" fill="#2D3043" text-anchor="start">SAVED VIEW · v1</text>
+<path d="M24 44L674 44" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<path d="M714 44L1040 44" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<rect x="24" y="66" width="650" height="286" fill="#FCFBF8" stroke="#2D3043" stroke-width="1.4"/>
+<rect x="24" y="66" width="86" height="286" fill="#F1F2F5" stroke="none" stroke-width="0"/>
+<path d="M110 66L110 352" fill="none" stroke="#626879" stroke-width="1.1" stroke-linecap="square"/>
+<path d="M110 169L674 169" fill="none" stroke="#626879" stroke-width="1.1" stroke-linecap="square"/>
+<path d="M454 169L454 352" fill="none" stroke="#626879" stroke-width="1.1" stroke-linecap="square"/>
+<text x="42" y="100" font-family="Open Sans,sans-serif" font-size="22" font-weight="600" fill="#2D3043" text-anchor="start">Ops</text>
+<path d="M42 129L90 129" fill="none" stroke="#D9DCE3" stroke-width="2" stroke-linecap="square"/>
+<path d="M42 147L79 147" fill="none" stroke="#D9DCE3" stroke-width="2" stroke-linecap="square"/>
+<path d="M42 190L90 190" fill="none" stroke="#D9DCE3" stroke-width="2" stroke-linecap="square"/>
+<path d="M42 208L79 208" fill="none" stroke="#D9DCE3" stroke-width="2" stroke-linecap="square"/>
+<path d="M42 251L90 251" fill="none" stroke="#D9DCE3" stroke-width="2" stroke-linecap="square"/>
+<path d="M42 269L79 269" fill="none" stroke="#D9DCE3" stroke-width="2" stroke-linecap="square"/>
+<path d="M24 112L28 112" fill="none" stroke="#526A9C" stroke-width="3" stroke-linecap="square"/>
+<path d="M24 112L24 166" fill="none" stroke="#526A9C" stroke-width="3" stroke-linecap="square"/>
+<text x="126" y="92" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">Query</text>
+<text x="126" y="120" font-family="Open Sans,sans-serif" font-size="22" font-weight="400" fill="#2D3043" text-anchor="start">service:payments</text>
+<text x="539" y="92" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">Time</text>
+<text x="539" y="120" font-family="Open Sans,sans-serif" font-size="22" font-weight="400" fill="#2D3043" text-anchor="start">24h</text>
+<path d="M126 131L658 131" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<path d="M119 140L119 159" fill="none" stroke="#526A9C" stroke-width="2" stroke-linecap="square"/>
+<text x="126" y="156" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="start">severity = critical</text>
+<text x="658" y="156" font-family="Open Sans,sans-serif" font-size="20" font-weight="600" fill="#526A9C" text-anchor="end">GLOBAL</text>
+<rect x="126" y="185" width="312" height="61" fill="#FCFBF8" stroke="#D9DCE3" stroke-width="1"/>
+<text x="140" y="212" font-family="Open Sans,sans-serif" font-size="22" font-weight="600" fill="#2D3043" text-anchor="start">Latency</text>
+<text x="140" y="236" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">collapse state</text>
+<rect x="400" y="198" width="25" height="25" fill="#FCFBF8" stroke="#D9DCE3" stroke-width="1"/>
+<path d="M406 210.5L419 210.5" fill="none" stroke="#626879" stroke-width="1.5" stroke-linecap="square"/>
+<rect x="126" y="257" width="312" height="78" fill="#FCFBF8" stroke="#D9DCE3" stroke-width="1"/>
+<text x="140" y="284" font-family="Open Sans,sans-serif" font-size="22" font-weight="600" fill="#2D3043" text-anchor="start">Alerts</text>
+<text x="424" y="284" font-family="Open Sans,sans-serif" font-size="20" font-weight="600" fill="#A44C70" text-anchor="end">PANEL</text>
+<path d="M134 301L134 320" fill="none" stroke="#A44C70" stroke-width="2" stroke-linecap="square"/>
+<text x="140" y="316" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#A44C70" text-anchor="start">owner = platform</text>
+<text x="470" y="198" font-family="Open Sans,sans-serif" font-size="22" font-weight="600" fill="#2D3043" text-anchor="start">Inspector</text>
+<path d="M470 210L658 210" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<text x="470" y="241" font-family="Open Sans,sans-serif" font-size="24" font-weight="400" fill="#2D3043" text-anchor="start">Server 42</text>
+<text x="470" y="271" font-family="Liberation Mono,monospace" font-size="21" font-weight="400" fill="#526A9C" text-anchor="start">srv-42</text>
+<text x="470" y="306" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">selection.entityId</text>
+<path d="M470 319L658 319" fill="none" stroke="#526A9C" stroke-width="1" stroke-linecap="square"/>
+<circle cx="470" cy="319" r="2.2" fill="#526A9C"/>
+<path d="M110 357L110 373" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<path d="M674 357L674 373" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<path d="M110 367L674 367" fill="none" stroke="#626879" stroke-width="0.9" stroke-linecap="square"/>
+<path d="M106 371L114 363" fill="none" stroke="#626879" stroke-width="1.0" stroke-linecap="square"/>
+<path d="M670 371L678 363" fill="none" stroke="#626879" stroke-width="1.0" stroke-linecap="square"/>
+<text x="392" y="392" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="middle">Query, global filters and time share the workspace</text>
+<text x="24" y="418" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#2D3043" text-anchor="start">React selectors subscribe to specific state values.</text>
+<text x="24" y="444" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">A selection change leaves the query consumer alone.</text>
+<path d="M714 66L714 359" fill="none" stroke="#D9DCE3" stroke-width="1.1" stroke-linecap="square"/>
+<text x="730" y="89" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">query</text>
+<text x="730" y="116" font-family="Open Sans,sans-serif" font-size="22" font-weight="400" fill="#2D3043" text-anchor="start">service:payments</text>
+<path d="M730 128L1040 128" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="730" y="153" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="start">filters.severity</text>
+<text x="730" y="180" font-family="Open Sans,sans-serif" font-size="22" font-weight="400" fill="#2D3043" text-anchor="start">critical</text>
+<path d="M730 192L1040 192" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="730" y="219" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">timeWindow.preset</text>
+<text x="1040" y="219" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#2D3043" text-anchor="end">24h</text>
+<text x="730" y="250" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">selection.entityId</text>
+<text x="1040" y="250" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#526A9C" text-anchor="end">srv-42</text>
+<path d="M730 263L1040 263" fill="none" stroke="#D9DCE3" stroke-width="0.8" stroke-linecap="square"/>
+<text x="730" y="289" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#A44C70" text-anchor="start">panels.alerts.filters.owner</text>
+<text x="730" y="316" font-family="Open Sans,sans-serif" font-size="22" font-weight="400" fill="#2D3043" text-anchor="start">platform</text>
+<text x="730" y="347" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">panels.latency.collapsed</text>
+<text x="730" y="374" font-family="Open Sans,sans-serif" font-size="22" font-weight="400" fill="#2D3043" text-anchor="start">false</text>
+<path d="M714 394L1040 394" fill="none" stroke="#D9DCE3" stroke-width="0.9" stroke-linecap="square"/>
+<text x="714" y="421" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#2D3043" text-anchor="start">Restore the same investigation.</text>
+<text x="714" y="447" font-family="Open Sans,sans-serif" font-size="20" font-weight="400" fill="#626879" text-anchor="start">One state; one restore action.</text>
+</svg>

@@ -1,0 +1,174 @@
+{
+  "title": "RiskLab: Engineering the analytical workbench",
+  "author": "Sarah Mackenzie Walsh",
+  "pages": [
+    {
+      "kicker": "The platform",
+      "title": "Engineering the analytical\nworkbench",
+      "deck": "Independent libraries for analytical workbenches, from application state and chart geometry to style compilation, icon generation and scenario templates.",
+      "table": {
+        "headers": ["Package family", "Engineering responsibility"],
+        "widths": [106, 422],
+        "rows": [
+          ["UI", "Controls, analytical grids and coordinated workbench state"],
+          ["Charts", "Data transformation, geometry, rendering and interaction"],
+          ["Styler", "Atomic styles, variants, themes, extraction and hydration"],
+          ["Icons", "Authored vector geometry, modifiers and generated distribution"],
+          ["Mission", "Scenario contracts, templates and application scaffolding"]
+        ]
+      },
+      "paragraphs": [
+        "I built RiskLab around a recurring application problem: analytical software needs more than a collection of controls. A user moves between a query, a time window, a chart, a table and an inspector while trying to understand the same situation. The engineering has to preserve that context through every interaction.",
+        "The package family covers the recurring work beneath those applications. UI supplies controls and workbench behavior. Charts owns analytical geometry and interaction. Styler compiles presentation rules, and Icons generates a consistent vector vocabulary. Mission assembles scenario contracts and application starters from the UI and chart packages.",
+        "I kept those responsibilities independently consumable. An application can adopt the chart engine without adopting the workbench. A static page can compile styles and use an icon sprite without importing an application framework. Seven UI surfaces provide integrations for vanilla Web Components, React, Vue, Svelte, Angular, Lit and Solid.",
+        "The separation also shapes deployment. UI and charts execute in the browser. Styles can be collected during a build or server render, and icon geometry can ship as static assets. Mission generates editable application files with explicit configuration.",
+        "The interesting architecture appears in the details: a selection retains its identity after sorting; adjacent terrain tiles retain the same surface normal; a hydrated style retains its conflict key. This study follows those decisions from application state down to geometry and generated assets, then shows the packages working together in actual consumers."
+      ]
+    },
+    {
+      "kicker": "Framework integration",
+      "title": "One contract, native integration",
+      "deck": "Seven UI surfaces express analytical state through native lifecycles and reactive models.",
+      "body_first": true,
+      "table": {
+        "headers": ["Surface", "State and lifecycle boundary"],
+        "widths": [106, 422],
+        "row_padding": 26,
+        "rows": [
+          ["React", "Stable provider store and useSyncExternalStore selectors"],
+          ["Vue", "Provided store, reactive ref and unmount cleanup"],
+          ["Svelte", "Context, writable state and derived panel stores"],
+          ["Angular", "Provider-scoped service, signals and computed state"],
+          ["Solid", "Context, signals, memoized panel state and cleanup"],
+          ["Vanilla", "Custom elements resolve a store and manage subscriptions"],
+          ["Lit", "Custom-element lifecycle hooks refresh and release subscriptions"]
+        ]
+      },
+      "paragraphs": [
+        "A framework boundary is a responsibility boundary. React consumers expect hooks and providers. Vue consumers expect reactive values and injection. Custom elements need connection, disconnection and event behavior that makes sense in the browser. I preserved those integration conventions while keeping the workbench’s state vocabulary consistent.",
+        "The model names query, filters, time window, selection, comparison and panel state explicitly. Framework-local implementations carry the same reducer semantics into their own lifecycle. In React, the provider creates one store and supplies that stable object through context. A selector subscribes to the value a component actually needs. Vue and Solid mirror store updates into their reactive primitives and release the subscription when the provider unmounts.",
+        "Vanilla children can receive a store directly or resolve their nearest workbench shell. Their events bubble across the shadow boundary, so an application can handle a selection using normal browser event delegation. Lit components use their own lifecycle hooks to refresh subscriptions and request rendering. Theme variables provide a separate integration surface for component appearance and workbench geometry.",
+        "Interaction behavior belongs inside the relevant component implementation. The React dialog records prior focus, contains keyboard navigation, handles Escape and restores focus on cleanup. Sortable table headers expose their sort direction and respond to keyboard activation. The consumer retains control of application routing, data access and domain decisions."
+      ]
+    },
+    {
+      "kicker": "Coordinated application state",
+      "title": "Save the investigation’s context",
+      "deck": "A saved view records the question, its scope and the selected evidence together.",
+      "plate": "workbench-plan.pdf",
+      "plate_height": 218,
+      "column_break_after": 2,
+      "caption": "A composed workbench specimen. Global filters, panel filters and selection have separate state addresses.",
+      "paragraphs": [
+        "A useful workbench remembers more than the arrangement of its panels. A saved view contains the query, global filters, time window, selected entity or point, comparison settings and panel state. The versioned representation gives the application one object it can name, serialize and restore. Version one carries these fields together, with panel identifiers keeping local state attached to the right component. The consumer chooses where that object is persisted.",
+        "Scope is explicit. A severity filter for the whole investigation lives in the global filter map. An owner filter for the alerts panel lives under that panel’s identifier. Changing the owner does not silently change another panel’s interpretation of severity. A selection can carry an entity identifier, a series identifier, a point identifier and display metadata, allowing the inspector to follow the selected item.",
+        "The reducer replaces the part of state that changes while preserving unrelated references. In React, a query-only subscriber therefore keeps the same selected value when the user chooses a different entity. A component can subscribe to the entire state or use a narrower selector. The subscription follows the values that the component actually displays.",
+        "Panel collapse state follows the same ownership rule. A panel with an identifier inside a provider uses the corresponding shared state. Other panels can retain their own local state. The component remains useful in both a coordinated workbench and a smaller page that needs only a collapsible section.",
+        "Query controls record analytical intent. The host application interprets that intent, loads data and updates its visualizations. Keeping that decision with the consumer makes the workbench reusable across financial analysis, infrastructure monitoring and other domains with different query languages and access rules."
+      ]
+    },
+    {
+      "kicker": "Data ownership and bounded rendering",
+      "title": "Keep row identity through change",
+      "deck": "Sorting, paging and scrolling have different costs. The grid makes ownership of data operations explicit and limits the rows mounted in the viewport.",
+      "plate": "grid-window.pdf",
+      "plate_height": 218,
+      "caption": "Vanilla advanced-grid windowing, calculated for 500 rows. Spacer rows preserve the full scroll extent.",
+      "paragraphs": [
+        "A grid can look correct while applying an operation twice. If a server has already supplied page three, a second client-side slice can erase the page. React DataGrid makes sorting, filtering and pagination independently selectable as client or server operations. Server pagination renders the supplied rows and uses the total row count to describe navigation.",
+        "The concrete case is small enough to inspect: two supplied rows, page index three, a page size of two and a total of one hundred display as rows seven and eight of one hundred. Server sorting reports the requested model while preserving the supplied ordering. Controlled models give the application responsibility for accepting a change and returning the next state.",
+        "Selection is an identity problem. The React grid stores selected row identifiers, then projects those identifiers onto the currently displayed rows. A consumer can supply its own identity function or use a row’s identifier. That keeps selection attached to the record when local sorting moves its position. Refreshed server records can carry the same durable identifiers across replacement arrays.",
+        "The vanilla advanced grid addresses a different cost: mounted rows. With windowing enabled and pagination disabled, it calculates a slice from scroll offset, viewport height and row height. Four preceding rows and an extended trailing range provide overscan. Table spacer rows represent the omitted extent; scroll position is restored around rendering. Sticky headers and left-pinned columns remain part of the table geometry.",
+        "Windowing bounds the rendered slice. Search, filtering and sorting still operate on the processed data, and CSV export includes all processed rows. The distinction keeps display optimization from changing which records belong to an exported result."
+      ]
+    },
+    {
+      "kicker": "Analytical geometry",
+      "title": "From samples to contour segments",
+      "deck": "A chart’s visible geometry is the result of numerical choices that need to remain explainable.",
+      "plate": "contour-cells.pdf",
+      "plate_height": 218,
+      "caption": "Two independent saddle cells at threshold 4. Their corner classifications match, but the mean changes the segment pairing.",
+      "paragraphs": [
+        "RiskLab Charts separates data preparation from the renderer that draws it. Numeric conversion retains the original point fields and adds usable numeric coordinates. Sorting is limited to chart families where numeric horizontal order is meaningful. Category bars retain their supplied order, and positive and negative stacks accumulate on separate sides of zero.",
+        "The contour renderer makes this separation tangible. For each grid cell, it classifies the four corners against a threshold. When an edge crosses that threshold, linear interpolation places the crossing between its endpoints. The drawing joins those calculated positions with straight contour segments.",
+        "A saddle cell has two high corners and two low corners on opposite diagonals. Its corner mask alone leaves two possible pairings. RiskLab compares the four-corner mean with the threshold to choose the pairing. In the illustrated examples, the same mask produces different connections because one mean is below four and the other is above it. The drawing exposes an actual branch in the geometry algorithm.",
+        "Statistical overlays have concrete input rules. Regression filters horizontal and vertical values as observation pairs, then samples the fitted function for display. LOESS selects nearby samples, applies tricube distance weights and fits a local line. MACD calculates its signal average after trimming the derived line’s warm-up prefix. Those choices determine which observations contribute to the result.",
+        "For dense series, the data pipeline offers opt-in reduction through largest-triangle sampling or a minimum-and-maximum envelope. Reduction belongs to data preparation, where its effect on the supplied samples can be understood before a renderer draws them.",
+        "The engine can draw ordinary charts through SVG or Canvas2D while retaining its data and scale contracts. SVG expresses marks as vector elements; Canvas draws through an immediate-mode surface. The choice of drawing backend changes how geometry reaches the screen, while the numerical work remains an identifiable part of the chart implementation."
+      ]
+    },
+    {
+      "kicker": "Spatial rendering",
+      "title": "Keep terrain seams continuous",
+      "deck": "Shared samples and globally calculated normals let adjacent GPU tiles describe one surface.",
+      "plate": "terrain-seam.pdf",
+      "plate_height": 218,
+      "caption": "A 129-by-129 grid forms four tiles. Shared boundary samples and normals are copied into both adjacent buffers.",
+      "paragraphs": [
+        "Terrain rendering begins with coordinates and elevations. The scene converts those observations into a grid, maps horizontal ranges into world dimensions and normalizes displayed height. Lighting normals are calculated over that global grid before the geometry is divided into tiles. The sequence matters because a tile edge still needs the slope on both sides.",
+        "A full tile has sixty-five vertices along each edge and advances by sixty-four grid cells. The next tile therefore starts on the previous tile’s final row or column. Both tiles copy their boundary positions, normals, colors and elevation values from the same global sample. A seam is shared geometry represented in two local buffers.",
+        "Each cell becomes two indexed triangles with a consistent diagonal. A full tile contains 4,225 vertices and 8,192 triangles, keeping its local indices within sixteen-bit range. The implementation can use thirty-two-bit indices when the corresponding WebGL extension is available. Separate buffers hold positions, normals, colors, normalized elevation, triangle indices and the grid’s wireframe edges.",
+        "Normal calculation uses the horizontal world scale and neighboring displayed heights. Vertical exaggeration and water-level treatment are incorporated before those normals are produced. That keeps lighting tied to the surface being drawn. Shader operations then use the supplied values for terrain color, lighting, water and contour presentation.",
+        "The scene owns its WebGL resources and camera behavior independently of the application framework. Buffer construction handles the geometry; subsequent drawing can apply the current view and projection. This is the useful rendering boundary: applications provide observations and configuration, while the scene preserves the relationship between samples, topology and the surface the user sees."
+      ]
+    },
+    {
+      "kicker": "Compiled presentation",
+      "title": "Style compilation survives hydration",
+      "deck": "A restored class needs its identity and conflict metadata as well as its CSS text.",
+      "plate": "style-hydration.pdf",
+      "plate_height": 218,
+      "caption": "The client changes red to blue while retaining padding. The registry keeps all three CSS rules.",
+      "paragraphs": [
+        "RiskLab Styler treats presentation as a compilation problem. It walks named style objects, carrying nested selectors and conditions down to individual declaration leaves. Numeric values acquire units according to their role: lengths become pixels, durations become milliseconds, angles become degrees, and explicitly unitless properties remain unitless.",
+        "A declaration’s signature includes its property, value, conditions and selectors. The registry hashes that signature and combines it with a configured prefix and label to name the class. It retains the full signature to detect collisions. Repeated declarations with the same naming context reuse an existing rule, giving generated output a reproducible identity.",
+        "Composition needs a second key. A conflict key retains the property, selectors and conditions while leaving out the value. When two managed classes address that same key, the later class wins. Changing a button’s color can therefore replace its earlier color class while preserving its padding class. The stylesheet can retain rules that other elements still use.",
+        "Server collection uses an isolated registry. Its hydration payload carries the class name, CSS text, signature and conflict key into the browser. The client can adopt the existing style element and continue composing styles with the same information. The red-to-blue example demonstrates why class names alone would lose the meaning needed for a later override.",
+        "Nested conditions remain part of both keys. A declaration inside a media condition or a different selector occupies its own composition scope. The registry can therefore retain distinct rules for the same property in different contexts.",
+        "The compiler also accepts an explicit style-document format and emits CSS with class and animation manifests. Variant recipes, compound choices and variable contracts keep presentation decisions structured. On this portfolio, the build uses a server collector to generate the stylesheet and matching class names before the page is served."
+      ]
+    },
+    {
+      "kicker": "A geometric vocabulary",
+      "title": "Draw the grammar, generate the family",
+      "deck": "One authored vector body can serve several visual forms and distribution formats.",
+      "plate": "icon-grammar.pdf",
+      "plate_height": 218,
+      "caption": "The actual database glyph and its modifiers. Construction stays on a 24-unit frame; delivery formats reuse the same geometry.",
+      "paragraphs": [
+        "RiskLab Icons starts with authored geometry. Paths, lines, circles and rounded rectangles define 105 base glyphs. Five forms of each base produce 525 named icons across sixteen categories. The generator applies the same coordinate frame and stroke treatment, so the collection can grow through explicit rules instead of repeated manual export work.",
+        "The geometry uses a twenty-four-unit view box and a base stroke width of 1.75 units. SVG wrappers provide current-color strokes, rounded caps and rounded joins, including when consuming a sprite symbol. Circle and square variants scale the base inside an enclosing shape. Add and check variants append a badge with a defined center and radius. The drawing shows those dimensions on an actual glyph.",
+        "The same body is emitted into an individual SVG file, a namespaced sprite symbol and a typed registry. Applications can select the delivery form that fits their page without maintaining separate artwork. A sprite reference reduces repeated markup in a document; a standalone SVG remains useful in a build or asset pipeline; the rendering API constructs an icon from a named registry entry.",
+        "The wrapper carries behavior that geometry alone cannot express. Current color lets an icon inherit its surrounding text color. Decorative output can remain hidden from assistive technology, while a labeled rendering can expose an image role and accessible name. The rendering surface controls size and stroke without requiring a second version of the drawing.",
+        "Searchable metadata makes the vocabulary practical to use. Names, categories and tags support discovery, while the generated registry keeps names available to typed consumers. The portfolio uses the sprite directly, including its navigation and external-link symbols. This is a small asset system with a complete route from geometric authorship to application delivery."
+      ]
+    },
+    {
+      "kicker": "Application assembly",
+      "title": "Assemble the application",
+      "deck": "Mission combines scenario models, starter plans and working examples of library integration.",
+      "image": "assets/portfolio/risklab-mission.jpg",
+      "caption": "RiskLab Mission’s spatial demonstration combines terrain, tracks and operational overlays.",
+      "paragraphs": [
+        "RiskLab Mission makes application composition explicit. Ten templates cover operational overview, track analysis, sensor fleets, alert triage, replay, environmental operations, spectrum awareness, networks, infrastructure and case evidence. Each definition names its panel roles, routes, specializations and feature defaults.",
+        "The scaffold planner accepts a template, framework, specialization, data scale and layout choices. It returns files, dependencies, configuration and next steps. File writing is separate. The React plan places configuration and scenario data in dedicated modules, so product choices remain explicit.",
+        "The headless scenario generator builds seeded sensors, tracks, observations, events, alerts and evidence with shared identifiers. Developers can exercise an investigation across related records. The React starter composes workbench controls and chart components; its entity, event and evidence lists set selection for the inspector. Data adapters provide a place to connect the consumer’s own systems.",
+        "The spatial demonstration develops the rendering side further, combining terrain, tracks and operational overlays. Starter packages provide application structure; the demonstration makes the visual capabilities available for direct inspection. Both give engineers a concrete starting point for adoption.",
+        "This portfolio supplies another working combination. RiskLab Web Components provide controls and dialogs. Styler generates presentation classes and the stylesheet, and the icon sprite supplies visual symbols. Each application selects the packages it needs and connects them through explicit contracts."
+      ]
+    },
+    {
+      "kicker": "The engineering result",
+      "title": "Reusable engineering, delivered as software",
+      "deck": "The result is a set of usable libraries, application starters and working demonstrations.",
+      "closing_art": true,
+      "paragraphs": [
+        "RiskLab packages recurring application work into software that other engineers can adopt. I designed the contracts, implemented the interfaces and rendering mechanisms, built the style and icon tooling, and assembled consumers that exercise those choices. The work spans application architecture, numerical geometry, browser behavior and build tooling.",
+        "The common discipline is preserving meaning across a boundary. A row keeps its identity when sorting changes its position. A saved view keeps the investigation’s scope. A terrain seam keeps its geometry and lighting. A hydrated class keeps the information needed for the next composition.",
+        "The packages give consumers specific points of control: framework lifecycle, data-operation ownership, renderer configuration, style documents and vector delivery. Adoption can be incremental. Teams can begin with one library, combine several, or build a workbench around their existing applications and data.",
+        "The finished work is available as reusable software with working examples. The portfolio demonstrates part of the stack. For an engineering team, the value is practical: familiar integrations, explicit responsibilities and mechanisms that remain understandable as an application grows and its requirements change."
+      ]
+    }
+  ]
+}
