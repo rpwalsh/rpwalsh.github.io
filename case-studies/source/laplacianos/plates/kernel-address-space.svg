@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="460" viewBox="0 0 1064 460" role="img" aria-labelledby="title">
+<title id="title">LaplacianOS: private user mappings, ELF segment permissions and lazy allocation</title>
+<rect x="0" y="0" width="1064" height="460" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">PRIVATE VIRTUAL MEMORY WITH PHYSICAL PAGES ON DEMAND</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="85" fill="#426B71" font-family="DejaVu Sans" font-size="23" font-weight="700" text-anchor="start">USER SLOT: 512 GiB</text>
+<text x="66" y="118" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">Stack top: 0x807fffe000</text>
+<rect x="66" y="131" width="418" height="43" fill="#E7EEEC" stroke="none" stroke-width="1"/>
+<text x="84" y="159" fill="#426B71" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">8 KiB initially committed</text>
+<rect x="66" y="177" width="418" height="63" fill="#F1EBDD" stroke="none" stroke-width="1"/>
+<text x="84" y="204" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">2,040 KiB demand-zero</text>
+<text x="84" y="230" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">512 pages reserved in total</text>
+<rect x="66" y="243" width="418" height="31" fill="#F2E7E9" stroke="none" stroke-width="1"/>
+<text x="84" y="266" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">4 KiB unmapped guard</text>
+<line x1="46" y1="131" x2="46" y2="240" stroke="#426B71" stroke-width="2"/>
+<line x1="39" y1="131" x2="53" y2="131" stroke="#426B71" stroke-width="2"/>
+<line x1="39" y1="240" x2="53" y2="240" stroke="#426B71" stroke-width="2"/>
+<line x1="66" y1="285" x2="484" y2="285" stroke="#D9DCE3" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="66" y="297" width="418" height="35" fill="#F1EBDD" stroke="none" stroke-width="1"/>
+<text x="84" y="321" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">File and anonymous mmap regions</text>
+<rect x="66" y="346" width="418" height="39" fill="#E7EEEC" stroke="none" stroke-width="1"/>
+<text x="84" y="373" fill="#263944" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start">ELF at 0x8000400000</text>
+<text x="66" y="410" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Kernel mappings: supervisor-only</text>
+<line x1="520" y1="76" x2="520" y2="410" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="552" y="85" fill="#A98C57" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">PACKAGED ELF PERMISSIONS</text>
+<text x="552" y="123" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">PT_LOAD</text>
+<text x="800" y="123" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">Flags</text>
+<text x="925" y="123" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">Pages</text>
+<line x1="552" y1="136" x2="1038" y2="136" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="552" y="169" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start">TEXT + RODATA</text>
+<text x="822" y="169" fill="#263944" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start">5</text>
+<text x="925" y="169" fill="#426B71" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">RX</text>
+<line x1="552" y1="184" x2="1038" y2="184" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="552" y="217" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start">DATA + BSS</text>
+<text x="822" y="217" fill="#263944" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start">6</text>
+<text x="925" y="217" fill="#426B71" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">RW, NX</text>
+<line x1="552" y1="232" x2="1038" y2="232" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="552" y="274" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start">File-backed pages are copied.</text>
+<text x="552" y="309" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start">Pure BSS tail is demand-zero.</text>
+<text x="552" y="362" fill="#A98C57" font-family="DejaVu Sans" font-size="23" font-weight="700" text-anchor="start">96 MiB compositor heap</text>
+<text x="552" y="394" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">reserves virtual memory in BSS.</text>
+<line x1="26" y1="427" x2="1038" y2="427" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="451" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Per task: 256 VM areas; 32,768 owned 4 KiB frames, including page tables.</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img">
+<title>Observations with units and bounded history</title><desc>A ring of 128 observation slots retains the latest 32 for the regression window. A worked display write over one quarter of a 1920 by 1080 surface after 16 ticks yields exact Q16 cadence, bandwidth and coverage values.</desc>
+<rect width="1064" height="450" fill="#fcfbf8"/>
+<text x="34" y="38" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944" opacity="1">Measure first; preserve the unit</text>
+<line x1="34" y1="58" x2="1030" y2="58" stroke="#d8dfdf" stroke-width="1.4"/>
+<text x="34" y="91" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#426b71" opacity="1">BOUNDED HISTORY</text>
+<text x="190" y="119" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944" opacity="1">next write</text>
+<polygon points="185.000,126.000 195.000,126.000 190.000,136.000" fill="#263944" opacity="1" stroke="none"/>
+<path d="M192.450,137.026 A117,117 0 0 1 232.500,144.992 L221.603,172.943 A87,87 0 0 0 191.822,167.019 Z" stroke="none" stroke-width="0" fill="#a98c57" opacity="0.22"/>
+<path d="M237.028,146.867 A117,117 0 0 1 270.981,169.554 L250.216,191.207 A87,87 0 0 0 224.969,174.337 Z" stroke="none" stroke-width="0" fill="#a98c57" opacity="0.22"/>
+<path d="M274.446,173.019 A117,117 0 0 1 297.133,206.972 L269.663,219.031 A87,87 0 0 0 252.793,193.784 Z" stroke="none" stroke-width="0" fill="#a98c57" opacity="0.22"/>
+<path d="M299.008,211.500 A117,117 0 0 1 306.974,251.550 L276.981,252.178 A87,87 0 0 0 271.057,222.397 Z" stroke="none" stroke-width="0" fill="#a98c57" opacity="0.22"/>
+<path d="M306.974,256.450 A117,117 0 0 1 299.008,296.500 L271.057,285.603 A87,87 0 0 0 276.981,255.822 Z" stroke="none" stroke-width="0" fill="#a98c57" opacity="0.22"/>
+<path d="M297.133,301.028 A117,117 0 0 1 274.446,334.981 L252.793,314.216 A87,87 0 0 0 269.663,288.969 Z" stroke="none" stroke-width="0" fill="#a98c57" opacity="0.22"/>
+<path d="M270.981,338.446 A117,117 0 0 1 237.028,361.133 L224.969,333.663 A87,87 0 0 0 250.216,316.793 Z" stroke="none" stroke-width="0" fill="#a98c57" opacity="0.22"/>
+<path d="M232.500,363.008 A117,117 0 0 1 192.450,370.974 L191.822,340.981 A87,87 0 0 0 221.603,335.057 Z" stroke="none" stroke-width="0" fill="#a98c57" opacity="0.22"/>
+<path d="M187.550,370.974 A117,117 0 0 1 147.500,363.008 L158.397,335.057 A87,87 0 0 0 188.178,340.981 Z" stroke="none" stroke-width="0" fill="#a98c57" opacity="0.22"/>
+<path d="M142.972,361.133 A117,117 0 0 1 109.019,338.446 L129.784,316.793 A87,87 0 0 0 155.031,333.663 Z" stroke="none" stroke-width="0" fill="#a98c57" opacity="0.22"/>
+<path d="M105.554,334.981 A117,117 0 0 1 82.867,301.028 L110.337,288.969 A87,87 0 0 0 127.207,314.216 Z" stroke="none" stroke-width="0" fill="#a98c57" opacity="0.22"/>
+<path d="M80.992,296.500 A117,117 0 0 1 73.026,256.450 L103.019,255.822 A87,87 0 0 0 108.943,285.603 Z" stroke="none" stroke-width="0" fill="#a98c57" opacity="0.22"/>
+<path d="M73.026,251.550 A117,117 0 0 1 80.992,211.500 L108.943,222.397 A87,87 0 0 0 103.019,252.178 Z" stroke="none" stroke-width="0" fill="#426b71" opacity="1"/>
+<path d="M82.867,206.972 A117,117 0 0 1 105.554,173.019 L127.207,193.784 A87,87 0 0 0 110.337,219.031 Z" stroke="none" stroke-width="0" fill="#426b71" opacity="1"/>
+<path d="M109.019,169.554 A117,117 0 0 1 142.972,146.867 L155.031,174.337 A87,87 0 0 0 129.784,191.207 Z" stroke="none" stroke-width="0" fill="#426b71" opacity="1"/>
+<path d="M147.500,144.992 A117,117 0 0 1 187.550,137.026 L188.178,167.019 A87,87 0 0 0 158.397,172.943 Z" stroke="none" stroke-width="0" fill="#426b71" opacity="1"/>
+<text x="190" y="245" font-family="DejaVu Sans" font-size="46" font-weight="500" text-anchor="middle" fill="#263944" opacity="1">128</text>
+<text x="190" y="277" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944" opacity="1">observations</text>
+<text x="190" y="308" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#426b71" opacity="1">32 for fit</text>
+<text x="190" y="397" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944" opacity="1">16 segments × 8 slots</text>
+<line x1="370" y1="79" x2="370" y2="405" stroke="#d8dfdf" stroke-width="1.4"/>
+<text x="410" y="91" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#426b71" opacity="1">WORKED DISPLAY INPUT</text>
+<text x="410" y="128" font-family="DejaVu Sans" font-size="23" font-weight="400" text-anchor="start" fill="#263944" opacity="1">1,920 × 1,080 pixels</text>
+<text x="410" y="164" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944" opacity="1">518,400 written · 16 ticks elapsed</text>
+<text x="410" y="205" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#263944" opacity="1">MEASUREMENT</text>
+<text x="665" y="205" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#263944" opacity="1">VALUE</text>
+<text x="894" y="205" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#263944" opacity="1">STORED Q16</text>
+<text x="410" y="249" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944" opacity="1">Write cadence</text>
+<text x="665" y="249" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">62.5 / s</text>
+<text x="1018" y="249" font-family="DejaVu Sans Mono" font-size="20" font-weight="500" text-anchor="end" fill="#426b71" opacity="1">4,096,000</text>
+<line x1="410" y1="263" x2="1030" y2="263" stroke="#d8dfdf" stroke-width="1.4"/>
+<text x="410" y="297" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944" opacity="1">Write bandwidth</text>
+<text x="665" y="297" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">123.5962 MiB/s</text>
+<text x="1018" y="297" font-family="DejaVu Sans Mono" font-size="20" font-weight="500" text-anchor="end" fill="#426b71" opacity="1">8,100,000</text>
+<line x1="410" y1="311" x2="1030" y2="311" stroke="#d8dfdf" stroke-width="1.4"/>
+<text x="410" y="345" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944" opacity="1">Coverage</text>
+<text x="665" y="345" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">0.25</text>
+<text x="1018" y="345" font-family="DejaVu Sans Mono" font-size="20" font-weight="500" text-anchor="end" fill="#426b71" opacity="1">16,384</text>
+<line x1="410" y1="359" x2="1030" y2="359" stroke="#d8dfdf" stroke-width="1.4"/>
+<text x="410" y="397" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">try_lock: admit or count contention</text>
+<line x1="34" y1="413" x2="1030" y2="413" stroke="#d8dfdf" stroke-width="1.4"/>
+<text x="34" y="441" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944" opacity="1">History wraps at 128; histogram frequencies remain cumulative.</text>
+</svg>

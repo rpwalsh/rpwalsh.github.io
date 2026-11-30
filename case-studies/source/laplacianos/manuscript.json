@@ -1,0 +1,543 @@
+{
+  "title": "LaplacianOS",
+  "pages": [
+    {
+      "page": 1,
+      "kicker": "System architecture",
+      "title": "LaplacianOS\nPrediction as an OS primitive",
+      "deck": "A native Rust operating system with bounded predictive state, protected services and a complete graphics path across x86-64 and AArch64.",
+      "body_first": true,
+      "table": {
+        "headers": [
+          "Inside the system",
+          "Architectural responsibility"
+        ],
+        "widths": [
+          130,
+          398
+        ],
+        "row_padding": 17,
+        "rows": [
+          [
+            "Execution · 2–8",
+            "Typed boot handoff, private memory, channel rights, task lifetime and bounded network storage"
+          ],
+          [
+            "Prediction · 9–14",
+            "Kernel records, sensor history, timestamped forecasts, control policy and persistent graph analysis"
+          ],
+          [
+            "Presentation · 15–19",
+            "Owned surfaces, software rasterization, interpreted shaders and native application contracts"
+          ]
+        ]
+      },
+      "paragraphs": [
+        "I built LaplacianOS to make predictive state part of an operating system’s own architecture. The system retains observations, computes bounded estimates and exposes those estimates to control policy while continuing to own memory, tasks, messaging and devices. Its implementation reaches from firmware entry to protected services and native pixel production. The x86-64 and AArch64 builds both boot into the common service fabric and protected compositor.",
+        "The central design decision is to give each kind of work an explicit owner. The kernel keeps typed records for its objects and relationships. A bounded telemetry twin retains sensor histories and forecasts. A separate protected graph service maintains analytical knowledge, mutation history and snapshots. Their capacities, clocks and update rules are different because their operational responsibilities are different.",
+        "Prediction has a concrete numerical shape. Sensor samples use fixed-point values with explicit domains and timer coordinates. Recent smoothed observations define a regression window; eight future coordinates receive estimates and residual-scaled intervals. A support score combines retained sample count with recent prediction error. The observations remain available with the estimates.",
+        "Control has its own boundary. A kernel orchestrator combines network progress, service state and a thermal-pressure model to select a bounded receive-poll cadence. The ordinary task scheduler retains its dispatch policy. Longer analytical jobs run in protected services, where graph queries, mutation acknowledgments and persisted state can be handled without turning interrupt handling into an open-ended graph computation.",
+        "The rest of the operating system gives that design somewhere to execute. A versioned boot record spans both machine architectures. Private page tables, explicit channel rights and deferred task reclamation carry ownership into runtime behavior. Shared surfaces and a native software graphics stack connect protected applications to display transport. This case study follows those implemented contracts, from the first resource handoff to the pixels a service presents."
+      ]
+    },
+    {
+      "page": 2,
+      "kicker": "State ownership",
+      "title": "Three kinds of state, three owners",
+      "deck": "Kernel objects, sensor history and analytical knowledge use distinct stores, clocks and update rules within the same operating system.",
+      "table": {
+        "headers": [
+          "Contract",
+          "Kernel arena",
+          "Telemetry twin",
+          "Protected graphd"
+        ],
+        "widths": [
+          99,
+          143,
+          143,
+          143
+        ],
+        "row_padding": 13,
+        "rows": [
+          [
+            "Retained state",
+            "8,192 node slots; 32,768 edge slots",
+            "32 sensors; 128 samples each; 8 forecast horizons",
+            "128 nodes; 256 edges; 256 journal entries"
+          ],
+          [
+            "Time coordinate",
+            "Mutation generation",
+            "Timer ticks attached to observations",
+            "Logical operation clock"
+          ],
+          [
+            "Primary work",
+            "Typed objects, relationships and adjacency",
+            "Observation admission, smoothing and prediction",
+            "Analytical queries, mutations and snapshots"
+          ],
+          [
+            "Update boundary",
+            "Kernel allocation and graph operations",
+            "Nonblocking telemetry hooks",
+            "Protected service messages and VFS writes"
+          ]
+        ]
+      },
+      "caption": "Each store has its own capacity and meaning of time. Keeping those contracts explicit prevents a shared graph vocabulary from hiding different runtime guarantees.",
+      "paragraphs": [
+        "The kernel arena describes objects the operating system owns. Tasks, services, channels and related records have typed identities and directed relationships. A graph mutation advances a generation, giving other kernel operations a coordinate for the object state they observed. Adjacency storage supports bounded access to those relationships. This is the structural account of the machine’s runtime objects. The generation measures change in this store; it does not express elapsed time or a sensor sampling interval.",
+        "The telemetry twin owns a numerical history. A sensor record retains its domain, timestamped observations, smoothed values, forecasts and error state. Display writes and allocator activity provide concrete inputs; interrupt and messaging paths contribute their own measurements. Admission uses a nonblocking lock attempt, so a busy predictor cannot make a producer wait for graph or forecast work. The retained history has a fixed capacity.",
+        "The analytical graph belongs to a protected service. Its node and edge arrays, mutation journal and snapshot format support request-driven queries and longer work from other services. Its operation clock advances with service activity. Restoration happens before the graph service announces readiness, and mutation events follow the snapshot-write step. These rules make the service’s own retained state and update sequence visible to its callers. Graph queries identify the generation they examined; journal queries report whether the requested changes remain in retained history.",
+        "The division keeps a useful question attached to every result: which owner produced it, and under which clock and capacity? A sensor forecast refers to sampled values and future timer coordinates. A graph query refers to the analytical service’s generation. An IPC operation consults the task’s capability set. The shared operating environment connects these responsibilities through explicit calls and messages while each owner preserves the meaning of its own state. Reading each coordinate with its owner keeps an object transition, a physical observation and a service request distinct."
+      ]
+    },
+    {
+      "page": 3,
+      "kicker": "Boot architecture",
+      "title": "Two boots, one typed handoff",
+      "deck": "Firmware conventions differ; a versioned memory contract gives the shared kernel one precise description of its starting resources.",
+      "plate": "kernel-boot-contract.pdf",
+      "caption": "Both entry paths use the same 104-byte BootInfo v5 layout. Firmware data and architecture-specific startup code populate the fields used by the shared kernel.",
+      "paragraphs": [
+        "On x86-64, a UEFI application reads the kernel ELF and package image from the firmware filesystem, loads the executable segments, records graphics output and exits boot services. The transfer crosses a calling-convention boundary: the UEFI build uses the Microsoft x64 ABI, while the kernel expects System V. An assembly jump places the BootInfo pointer in RDI before entering the kernel.",
+        "AArch64 enters through a raw Image header with the device-tree pointer in x0. Assembly preserves that pointer in initialized data before clearing BSS, retaining the discovery data needed to find RAM. Entry at EL2 drops to EL1; an EL1 entry continues directly. The kernel synthesizes BootInfo from discovered RAM, the linked kernel extent and embedded package image. Initialization requires hardware entropy and attaches a display through VirtIO-GPU.",
+        "Both paths use BootInfo version 5: a 104-byte, C-compatible layout carrying framebuffer geometry and pixel format, a physical memory-region array, the ACPI root pointer, the kernel image range, boot-module descriptors and the package-store extent. The entry gate treats a version mismatch, size mismatch or absent memory map as fatal. Other fields remain independently diagnosable. ARM can supply an empty firmware framebuffer because its display attaches through a runtime driver.",
+        "Before general allocation, the kernel reserves its image, the handoff record and memory-map storage, staged modules, the package image and firmware structures. x86 also protects the low-memory area; ARM protects the device tree that supplied its discovery data. Page tables, frame allocation, kernel stacks and heap setup establish the environment for protected tasks. Both machines can then enter the shared service bootstrap, with explicit records of usable memory, occupied ranges and the package containing their executable services."
+      ]
+    },
+    {
+      "page": 4,
+      "kicker": "Protected virtual memory",
+      "title": "An address space for each process",
+      "deck": "Private page tables, ELF permissions and demand allocation separate a program’s address range from the physical memory it consumes.",
+      "plate": "kernel-address-space.pdf",
+      "caption": "Schematic virtual layout, not to scale. The 2 MiB stack reservation includes the initial 8 KiB commitment. A separate unmapped guard marks its lower boundary.",
+      "paragraphs": [
+        "Each protected process owns a private page-table root. Shared kernel mappings remain supervisor-only, allowing interrupts and system calls to execute kernel code while the process is active. User mappings occupy a 512 GiB virtual slot beginning at 0x8000000000. This address range reserves names without allocating RAM. Before execution, the scheduler installs the selected root and the task’s kernel entry stack.",
+        "The ELF loader checks segment sizes, file bounds, virtual ranges and the relocated entry address. Packaged programs link their text at 0x8000400000. Their linker places text and read-only data in a PT_LOAD segment with flags 5, producing readable executable pages, and writable data in a segment with flags 6, producing writable non-executable pages. The loader copies file-backed portions into owned frames and applies those permissions to the hardware mappings.",
+        "The pure BSS tail becomes a lazy virtual-memory region. The compositor’s 96 MiB static heap demonstrates the benefit: reserving its address range does not require touching every physical page during launch. The first eligible access allocates a zeroed page through the common fault handler. AArch64 translates data-abort status into the protection and write flags used by this address-space layer.",
+        "The user stack initially commits two 4 KiB pages inside a 512-page reservation. Remaining pages materialize on access; an unmapped guard lies below the reservation. Each address space tracks at most 256 virtual-memory areas and 32,768 owned frames, a 128 MiB budget including page tables. Destroying it releases external mapping references, swap records and every owned frame. Allocation and lifetime accounting belong to the same object, so a failed load or completed process can return its committed memory."
+      ]
+    },
+    {
+      "page": 5,
+      "kicker": "Channel authority",
+      "title": "Delegate channel rights",
+      "deck": "A channel UUID identifies the destination; a bounded capability set determines which operations a task may perform on it.",
+      "plate": "kernel-ipc-authority.pdf",
+      "caption": "The delegation gate requires MANAGE and every requested permission. The specimen shows a permitted reduction and two rejected requests.",
+      "paragraphs": [
+        "Inside the kernel, a channel has a UUID; the system-call interface translates its compact integer alias back to that identity. Each task carries up to 64 capability entries, with independent SEND, RECV and MANAGE bits per channel. Sending and receiving check the relevant bit before operating on the queue. A channel’s name identifies its destination. Reading messages still requires RECV, and changes to another task’s permissions require MANAGE.",
+        "For callers outside the privileged kernel slot, delegation requires MANAGE on the channel and possession of every requested bit. A holder of SEND, RECV and MANAGE can grant SEND to a worker. A worker holding only SEND cannot forward that permission because it lacks MANAGE. A holder of SEND and MANAGE cannot grant RECV, because it does not hold RECV itself. The target task must exist, the channel must resolve, and the target’s capability set must have room for a new entry.",
+        "Revocation removes selected bits from the named target, then clears those channel permissions from other holders, exempting the granter from the subsequent sweep. Its scope is channel-wide. Grant and revoke operations emit typed graph observations connecting the granter, channel and target. The task capability set supplies the access check, while the graph records authority changes for inspection. System-call profiles determine the caller’s permitted operations.",
+        "The channel table contains 64 entries; each created channel allocates a 16-slot ring. Every slot contains a 24-byte header and up to 256 payload bytes. The header carries the tag, payload length, reply endpoint and current graph generation. Full queues reject sends, and oversized payloads fail before copying. A successful receive consumes one slot, copying only what fits in the supplied destination. User channel creation has a quota of 32."
+      ]
+    },
+    {
+      "page": 6,
+      "kicker": "Task lifetime",
+      "title": "Exit before reclaiming memory",
+      "deck": "Scheduling chooses runnable work; task state and deferred reclamation preserve the memory still needed to complete that choice.",
+      "plate": "kernel-task-lifetime.pdf",
+      "caption": "Explicit exit changes the task state first. The scheduler moves execution before the reaper returns the old stack and releases owned frames.",
+      "paragraphs": [
+        "The task table holds 64 records; saved CPU contexts occupy a separate static array. Context addresses remain stable without holding the metadata lock across a switch. Each record carries a monotonically assigned task identity, state, priority, kernel stack, address-space root and IPC wait state. Protected tasks also retain user entry and stack pointers. The scheduler installs the selected kernel entry stack and page-table root before restoring its saved context through the architecture-specific switch routine.",
+        "Dispatch resets a fixed ten-tick quantum. The main x86 and ARM generic timers run at a nominal 1 kHz, giving that path a ten-millisecond slice. Selection falls back to the highest task priority, rotating among ready tasks at that priority. The x86 multiprocessor path activates queues after secondary processors start: up to sixteen CPUs each own four 256-entry priority queues. Ordinary enqueues use the normal level. An empty local queue can steal up to half a busy peer queue when it exceeds two entries.",
+        "A channel wait records the destination UUID; a matching wake makes the task ready again. Timed sleeps use fixed deadline tables, and joins record the task identity being awaited. Explicit exit and a kernel task returning through its trampoline converge on one teardown path. It marks the current task dead, clears its IPC wait state and wakes blocked joiners. The stack still contains the code performing this transition, so marking the task dead cannot also free that stack.",
+        "The scheduler stages the outgoing stack for cleanup and switches to another ready context, or to the saved boot context when none remains. Once execution has moved, deferred processing places the old task in a 32-entry reaper queue. The reaper returns its 1 MiB kernel stack to the pool and clears the task record; dropping the owned address space releases committed frames. The slot can then hold another task with a new identity. Logical completion, the last use of the old stack and memory reclamation occur in that order."
+      ]
+    },
+    {
+      "page": 7,
+      "kicker": "Service bootstrap",
+      "title": "Launch the protected service fabric",
+      "deck": "A graph manifest names executable services, launch roles and dependencies, then drives a shared bootstrap sequence on both architectures.",
+      "table": {
+        "headers": [
+          "Phase",
+          "Launcher",
+          "Protected images"
+        ],
+        "widths": [
+          113,
+          91,
+          324
+        ],
+        "row_padding": 16,
+        "rows": [
+          [
+            "Bootstrap",
+            "kernel",
+            "init"
+          ],
+          [
+            "Conductor",
+            "init",
+            "servicemgr"
+          ],
+          [
+            "Critical services",
+            "servicemgr",
+            "graphd · sysd"
+          ],
+          [
+            "Optional services",
+            "servicemgr",
+            "modeld · trainerd · artifactsd · compositor · sshd · netd"
+          ]
+        ]
+      },
+      "caption": "The service manager starts critical services before optional services. Within each launch phase, it follows the order of service declarations in the graph manifest.",
+      "paragraphs": [
+        "The package image carries executable services and their graph manifest. Each declaration names an image, criticality and launch role; dependencies connect named services. Parsing rejects duplicate names, unknown dependency endpoints, invalid roles and malformed entries. The kernel assigns an ordinal service identifier within the manifest and derives a UUID from each service name. That identity connects the declaration, registry binding and inbox even as a new task instance receives its own task identity.",
+        "Boot first reserves the named control inboxes and checks the packaged images. Preflight requires a regular, nonempty file with the ELF signature; the address-space loader performs the detailed executable mapping work when the task is created. The kernel launches protected init, which launches the protected service manager. The manager runs a critical pass for graphd and sysd, waits through its bounded startup loop, then runs the optional pass for modeld, trainerd, artifactsd, compositor, sshd and netd. Readiness messages and recorded registry launch state both contribute to progress through this sequence.",
+        "The kernel loads each service ELF into a private address space, creates the task, assigns its system-call profile, grants IPC permissions and records the task in the graph and registry. A service receives RECV and MANAGE for its own inbox and SEND routes for bootstrap control. Manifest dependencies add SEND permission to their targets; the service manager receives SEND access to the declared services. Programs under the application package path receive the application profile, while service images receive the protected-service profile. The spawn path makes each of these assignments.",
+        "The two phases also give startup failures a defined meaning. Missing optional services can leave the fabric in a degraded state, while a critical failure prevents the normal ready result. The kernel’s bootstrap path can perform one shutdown-and-retry cycle before recording the remaining outcome for the desktop handoff. A separate singleton check prevents duplicate compositor and launcher instances during retries or repeated launches. Both architectures enter this same service sequence after their platform initialization, so package contents and service identities remain common while firmware discovery, interrupt setup and device transports stay architecture-specific."
+      ]
+    },
+    {
+      "page": 8,
+      "kicker": "Network resources",
+      "title": "Bound the network’s storage",
+      "deck": "Device rings, socket ownership and transport buffers expose distinct capacities, with explicit behavior when a caller reaches each boundary.",
+      "table": {
+        "headers": [
+          "Resource",
+          "Capacity",
+          "Stored work"
+        ],
+        "widths": [
+          122,
+          105,
+          301
+        ],
+        "row_padding": 11,
+        "rows": [
+          [
+            "Socket table",
+            "64 entries",
+            "UUID, owning task and connection state"
+          ],
+          [
+            "TCP connections",
+            "16",
+            "4,096 receive bytes per connection"
+          ],
+          [
+            "TCP listeners",
+            "8",
+            "4 pending accepts per listener"
+          ],
+          [
+            "UDP bindings",
+            "16",
+            "2,048 receive bytes per binding"
+          ],
+          [
+            "VirtIO RX storage",
+            "x86: 256 buffers; ARM: 64",
+            "1,524 bytes per buffer: 10-byte device header + 1,514-byte frame"
+          ],
+          [
+            "Loopback pending",
+            "1 payload",
+            "Up to 1,536 bytes per pending payload; an occupied destination buffer rejects new data"
+          ]
+        ]
+      },
+      "caption": "These are storage and table limits in the implemented paths. Device queue configuration determines the active descriptor count within the platform allocation.",
+      "paragraphs": [
+        "x86-64 uses a VirtIO PCI driver with legacy and modern transports; AArch64 uses VirtIO MMIO. Both pass Ethernet frames into the same kernel dispatcher for ARP and IPv4 processing. The device layer owns descriptor rings and frame buffers; socket and transport layers own connection state. These separate allocations distinguish the cost of receiving a frame from retaining its application data after processing.",
+        "Socket handles are UUIDs bound to a task-table owner. Bind, connect, send, receive, listen and accept locate the matching owner and handle before changing the socket. The table holds 64 records. Loopback provides a compact example of the storage boundary: a send copies at most 1,536 bytes into the destination’s pending buffer; a second send while it remains occupied fails and increments the dropped-packet count. Receiving consumes the pending payload, copying what fits in the caller’s buffer. A handle, a destination port and available receive storage are therefore independent conditions for delivery.",
+        "TCP keeps sixteen connection records, each with a 4,096-byte linear receive buffer. Receiving appends only the bytes that fit; an application read compacts the remaining bytes for the next read. A send handles at most 1,460 bytes and returns that count so the caller can advance through a larger write. Passive open uses eight listener records and four pending accepts per listener. UDP has sixteen receive bindings with 2,048 bytes each, and its packet builder refuses an outgoing payload larger than 1,472 bytes before packet construction.",
+        "VirtIO reserves 256 receive buffers on x86 and 64 on ARM, each holding the ten-byte device header plus a 1,514-byte Ethernet frame. Completed descriptors return to the available ring for reuse. Interrupt handling and the orchestrator’s receive polling feed this path. Network statistics retain link state and transmit, receive, loopback and drop counts, giving the rest of the system observations of traffic and progress. Each layer limits its own stored work."
+      ]
+    },
+    {
+      "page": 9,
+      "kicker": "Typed kernel graph",
+      "title": "A typed record for each kernel object",
+      "deck": "Typed records preserve system identity and relationships, while bounded adjacency makes the local structure available for inspection.",
+      "plate": "prediction-typed-graph.pdf",
+      "caption": "Worked boot specimen: kernel ownership and containment become directed relations. The node record carries identity, provenance and adjacency in 64 bytes.",
+      "paragraphs": [
+        "Kernel objects enter a typed graph during system initialization. Boot seeding registers the bootstrap CPU, display surface and reserved memory ranges, connecting them to the kernel through ownership or containment relations. Task creation stores a graph identity in the task control block. The bootstrap registry adds stable service identities, dependencies and observed communication edges. Subsystems retain control of their objects.",
+        "A node occupies sixty-four bytes. Thirty-eight node kinds and thirty-six edge kinds distinguish the records. Its identifier and UUID distinguish identity from classification; kind and flags describe its role. A creator identifier and creation generation retain origin. Weighted incoming and outgoing degrees sit beside two adjacency heads. A fifty-six-byte edge retains endpoints, relation kind, flags, Q16 weight, creation generation and adjacency links. Physical range extents remain in the memory subsystem, keeping the graph focused on identity and relationships.",
+        "The arena reserves 8,192 node slots and 32,768 edge slots in static storage. Allocation uses a free-slot stack and an identifier-to-slot map. Under the arena mutex, insertion links an edge into the source's outgoing list and destination's incoming list, then updates their weighted degrees with saturating arithmetic. A neighborhood walk follows those intrusive links to visit relevant adjacency. Insertion reports storage exhaustion to its caller.",
+        "The specimen relates three objects to the kernel. Ownership and containment remain distinct edge kinds even where their adjacency entries share a unit weight. One is stored as 65,536; three outgoing unit relations contribute 196,608 to the kernel node's weighted degree. Mutation generation orders these records independently of sensor timer ticks. Type, direction, weight and clock remain explicit inputs for every calculation that examines this structure."
+      ]
+    },
+    {
+      "page": 10,
+      "kicker": "Observed state",
+      "title": "Observations carry units",
+      "deck": "Subsystem hooks admit bounded observations with explicit units, timestamps and loss accounting before any forecast is calculated.",
+      "plate": "prediction-observation-ring.pdf",
+      "caption": "Worked display input at 1,000 ticks per second. Ring segments show storage capacity and overwrite order; the figures are arithmetic examples.",
+      "paragraphs": [
+        "The telemetry twin receives observations where activity occurs. The frame allocator supplies allocated and total frame counts. Display writes supply affected pixels, written bytes and surface size. The timer hook counts periodic interrupts and admits their cadence. Sensor kind, boot-relative timestamp and Q16 value distinguish a quarter of memory capacity from a quarter of screen coverage, even when their numerical representations match.",
+        "On a 1,920 by 1,080 surface, a quarter-screen write touches 518,400 pixels and transfers 2,073,600 bytes. Sixteen ticks after the previous write, the 1,000-tick clock gives 62.5 writes per second and 123.59619140625 MiB per second. Coverage is one quarter. Stored Q16 values are 4,096,000, 8,100,000 and 16,384 respectively. This measures write cadence, including partial updates. A first or equal-tick write records zero cadence and bandwidth.",
+        "Each sensor retains 128 timestamped observations in an overwriting ring, with raw and smoothed values stored together. Forecasting selects the newest thirty-two. A separate sixteen-bin histogram accumulates descriptive frequencies over the sensor's declared domain; these frequencies persist as the ring wraps. The twin holds thirty-two sensors, each reserving eight future values and eight interval half-widths alongside its retained history, smoothing and error state.",
+        "Hooks attempt the twin lock and return immediately on contention, incrementing a counter instead of waiting inside an interrupt or allocator operation. The timer drains its accumulated count with atomic compare-and-exchange. A display hook can admit three measurements under one lock acquisition. After sixty-four successful hook invocations, the twin reviews alarms and coherence across sensors. Individual forecast updates follow each eligible observation, independently of that review cadence."
+      ]
+    },
+    {
+      "page": 11,
+      "kicker": "Forecast arithmetic",
+      "title": "Predict at explicit time coordinates",
+      "deck": "Timestamped regression produces eight future values, while residual spread and observed prediction error remain explicit parts of the result.",
+      "plate": "prediction-forecast.pdf",
+      "caption": "Worked utilization sequence processed with the implemented integer arithmetic. The fitted signal is the EMA; the shaded band shows residual-scaled half-widths.",
+      "paragraphs": [
+        "A new observation first checks the preceding one-step prediction. The twin compares it with the raw arrival and updates an absolute-error average using a Q16 coefficient of 13,107. It smooths the signal with coefficient 6,554, retaining a wide intermediate and rounding before the fixed-point shift. Raw and smoothed values enter history together. At eight samples, regression begins over the newest thirty-two smoothed observations, or the available subset.",
+        "Regression uses actual timestamps, subtracting the first selected timestamp before computing integer means, centered time variance and time-value covariance with wide signed arithmetic. Eight future points advance from the newest timestamp by the observations' average spacing, with a minimum step of one tick. Zero time variance yields the mean. Predictions are clamped to the unsigned storage range. This preserves the distinction between a sensor's declared domain and the arithmetic's representable values.",
+        "Each horizon receives an interval half-width. Residual squared error is divided by the regression degrees of freedom, then scaled for sample count and distance from the fitted time center. Integer square root and the factor forty-nine over twenty-five produce the width. Later horizons can widen with distance. The plot distinguishes raw arrivals, smoothed values and the fitted extension: regression models the EMA, while subsequent raw arrivals determine recent one-step error.",
+        "Support combines sample count with recent prediction error. Sample support reaches one at thirty-two observations; absolute error reduces it in proportion to the sensor's declared domain width. Here, sixteen observations supply a factor of one half. Error of 9,284 Q16 units produces support of 28,126 out of 65,536, approximately 0.4292. The temperature-hint path uses this score to select its forecast or current smoothed value, retaining an explicit basis for that choice."
+      ]
+    },
+    {
+      "page": 12,
+      "kicker": "Bounded control",
+      "title": "A policy selects the polling cadence",
+      "deck": "The orchestrator combines network progress, service health and a modeled thermal hint into an explicitly bounded polling policy.",
+      "table": {
+        "headers": [
+          "Policy stage",
+          "Condition",
+          "Polling result"
+        ],
+        "widths": [
+          128,
+          272,
+          128
+        ],
+        "row_padding": 18,
+        "rows": [
+          [
+            "Starting cadence",
+            "No response or recovery trigger",
+            "4 ticks"
+          ],
+          [
+            "Network turnaround",
+            "Link ready; TX advances while RX stays unchanged",
+            "1 tick"
+          ],
+          [
+            "Service recovery",
+            "One or more services are failed",
+            "1 tick"
+          ],
+          [
+            "Thermal modifier",
+            "Utilization-derived pressure is hot or critical",
+            "At least 2 ticks"
+          ],
+          [
+            "Final bound",
+            "Applied after the preceding rules",
+            "1–16 ticks"
+          ]
+        ]
+      },
+      "caption": "Rules apply in sequence. A fast-poll condition with a hot thermal hint selects two ticks. Without a response or recovery trigger, the ordinary cadence remains four.",
+      "paragraphs": [
+        "A kernel orchestrator task evaluates polling policy every twenty timer ticks. It reads the twin's scheduling hint, network counters and service health, comparing transmit and receive counts with the preceding evaluation. It stores the resulting interval atomically for consumption by its receive-drain loop. Input sampling, decision cadence and execution stay together in a bounded control path that applies the selected interval to actual network work.",
+        "The policy begins with four ticks between polls. If the link is ready and transmitted packets advance while received packets remain unchanged, it selects one tick to prioritize network turnaround. A failed service also selects one tick, placing recovery activity on the more responsive cadence. The thermal modifier then raises that interval to at least two ticks when pressure is hot or critical. The pressure comes from the twin's utilization-derived temperature model. A final clamp confines the result to one through sixteen ticks. Rule order makes simultaneous conditions resolve to a definite action.",
+        "The hint classifies warm, hot and critical pressure from the available predicted or smoothed temperature. Display, memory and timer observations retain their own forecasts and alarms; the polling rule names the inputs it consumes. The orchestrator also computes a quantum recommendation, while core dispatch retains its deterministic ten-tick slice. Keeping those responsibilities explicit exposes the recommendation alongside the selected polling interval without changing the scheduler's dispatch mechanism.",
+        "At the polling deadline, the orchestrator invokes the network receive poll and advances the deadline by the selected interval. A faster policy can bring an existing deadline forward instead of waiting for the previous cadence to expire. Every hundred ticks, it emits a telemetry frame containing the interval, suggested quantum, sent, received and dropped packet counts, running and failed service counts, thermal pressure, alarms, coherence, hint availability and contention accounting. The frame records the conditions behind the selected action."
+      ]
+    },
+    {
+      "page": 13,
+      "kicker": "Persistent analytical state",
+      "title": "Restore the graph before readiness",
+      "deck": "Protected graphd owns a separate bounded graph, mutation journal and persistent snapshot, with readiness tied to successful restoration.",
+      "table": {
+        "headers": [
+          "Snapshot region",
+          "Stored capacity",
+          "Bytes"
+        ],
+        "widths": [
+          190,
+          230,
+          108
+        ],
+        "row_padding": 18,
+        "rows": [
+          [
+            "Header",
+            "Version, generation, next ID and journal length",
+            "32"
+          ],
+          [
+            "Node slots",
+            "128 records × 56 bytes",
+            "7,168"
+          ],
+          [
+            "Edge slots",
+            "256 records × 56 bytes",
+            "14,336"
+          ],
+          [
+            "Journal slots",
+            "256 records × 40 bytes",
+            "10,240"
+          ],
+          [
+            "Complete envelope",
+            "Fixed serialized snapshot",
+            "31,776"
+          ]
+        ]
+      },
+      "caption": "The snapshot serializes fixed slots and retained journal entries. Its analytical graph has its own identifiers and generation, separate from the kernel arena.",
+      "paragraphs": [
+        "Protected graphd runs in ring three and owns its analytical state: 128 node slots, 256 edge slots, a 256-entry mutation journal and eight ranked results per query. This graph has identifiers, generation and a mutation stream separate from the kernel arena. Nodes retain kind, flags, signed weight, parent, provenance and creation or update time. Edges retain direction, kind, weight and provenance. A logical operation clock supplies ordering as requests arrive, keeping the service's state coordinate independent of physical elapsed time.",
+        "An edge requires two active endpoints. Deactivating a node also deactivates its incident edges, keeping active topology closed. For additions with nonzero provenance, graphd recognizes an existing node by provenance, kind and parent, or an existing edge by provenance, kind and endpoints. Repeated acquisition work can recover that existing identity. A newly applied mutation increments generation and journals its kind, object, time and provenance. Acknowledgements return the result, graph generation and resolved object identifier so callers can continue from an explicit state.",
+        "The snapshot occupies 31,776 bytes. A versioned header precedes node slots, edge slots and retained journal entries in logical order. At startup, graphd opens saved state through the virtual filesystem and checks the complete envelope before decoding. A missing snapshot starts an empty graph; a rejected snapshot withholds readiness. After a mutation, graphd writes and closes the snapshot before publishing its subscriber event. The fixed envelope makes required storage independent of current occupancy and preserves the bounded journal alongside active records.",
+        "Once the journal's 256 slots fill, new changes replace the oldest entries. A drift query reports retained mutations, node and edge deltas, and whether its starting generation predates available history. The service also answers scored neighborhoods, kind-filtered queries and structural summaries. Trainer jobs issue mutations one at a time, using acknowledgements to resolve later references. Persistence, query work and history retention stay under one service's ownership, with messages carrying requests and their resolved state back to callers."
+      ]
+    },
+    {
+      "page": 14,
+      "kicker": "Numerical graph state",
+      "title": "Compute a bounded spectral query",
+      "deck": "A structural query runs a bounded fixed-point Laplacian calculation in graphd and returns its numerical summary with the graph generation.",
+      "plate": "prediction-laplacian.pdf",
+      "caption": "Worked three-node path. The symmetric, unweighted Laplacian has dominant eigenvalue three; the fixed-point specimen reaches its eigenvector after one normalization.",
+      "paragraphs": [
+        "Graphd's structural query calculates over its active graph. The protected trainer requests it for a spectral job and uses the returned eigenvalue, energy and checksum to complete that work. The service owns the fixed arrays and executes the calculation in its address space. Responses carry active node and edge counts, maximum degree and generation, identifying the analytical state that produced the numerical result. The operator has a real request and response path.",
+        "Each active stored edge contributes an undirected incidence to an unweighted combinatorial Laplacian. The operator subtracts neighboring values from degree times the current node value. Direction and weight remain in the stored records, while this structural view measures incidence topology. The three-node path has endpoint degrees of one and middle degree two: diagonal values one, two and one, with negative unit entries at connected pairs and zeros elsewhere.",
+        "The solver starts with alternating positive and negative Q16 values and performs twelve power iterations. Each applies the Laplacian and rescales its output to unit maximum magnitude. Wide intermediates preserve signed products; the final Rayleigh quotient estimates the dominant eigenvalue. One normalization of the worked path gives one half, minus one, one half. The matrix multiplies that vector by three, so later iterations retain the mode and return a Q16 eigenvalue of 196,608.",
+        "The numerical fields retain distinct meanings. Trace is twice the active edge count for this loop-free specimen, giving four; maximum degree is two. Energy sums squared components of the operator image and retains that scale in the response. A structural checksum and mutation generation accompany the result. The journal separately describes population changes and mutations, allowing a caller to compare topology, the dominant-mode estimate and retained history at the same versioned analytical state."
+      ]
+    },
+    {
+      "page": 15,
+      "kicker": "Protected presentation",
+      "title": "Own pixels; authorize presentation",
+      "deck": "Shared pixel memory carries the image; checked surface identifiers carry presentation requests across the protection boundary.",
+      "plate": "graphics-surface-ownership.pdf",
+      "caption": "The owner writes shared pages and commits their identifier. The kernel checks access and coalesces pending requests, while display claim requires the registered compositor.",
+      "paragraphs": [
+        "The protected compositor claims its service inbox, creates a 1280 × 800 pixel surface and maps the returned address as a mutable pixel slice. A display-claim syscall connects that surface to the kernel presenter. It accepts only the registered compositor task and a surface that task owns. After the handoff, the process paints desktop panels and its pointer, then commits the surface identifier. Desktop content and presentation authority therefore have distinct owners.",
+        "The kernel allocates physical pages, maps them into the creating task and records the owner, dimensions, stride and format. Its surface table has 32 slots and a 16 MiB limit per surface. Commit checks the caller against the recorded owner before queuing the identifier. Repeated commits for an already pending surface coalesce. The message identifies ready storage; image bytes remain in the shared pages.",
+        "Keyboard, pointer and frame-tick messages arrive through a dedicated event channel. Input and control requests update focus, inspector visibility, theme and interaction state; the regular painting branch runs on a frame tick. The kernel ticker separately drains pending identifiers, advances window springs and composes the frame. Its periodic path requests full-screen composition. Input handling, owner painting and kernel presentation remain separate responsibilities with their own cadence.",
+        "The presenter sorts background, shadow, window, overlay and cursor work by layer, then reads surfaces through their physical frame records. CPU blits apply placement, scale and opacity into the scanout buffer before virtio transfer and flush operations. Applications commit their own surfaces without taking over the display. Processes own image content, the kernel checks access and combines visible layers, and the driver transports the completed pixels."
+      ]
+    },
+    {
+      "page": 16,
+      "kicker": "Native software graphics",
+      "title": "Turn geometry into pixels",
+      "deck": "Typed commands, shaders and ordered passes expose how the CPU renders pixels.",
+      "plate": "graphics-raster-coverage.pdf",
+      "caption": "The executed 4 × 4 example writes eight samples. Color marks coverage; the shader outputs blue.",
+      "paragraphs": [
+        "LaplacianOS produces pixels on the CPU. Applications can paint a mapped Canvas, while the native graphics API encodes resources, pipeline state and drawing operations as typed commands. The kernel accepts submissions from the registered compositor task, with a 512 KiB buffer limit. Its software executor retains image, depth and buffer resources behind stable handles, performs the drawing operations and passes the resulting pixels to virtio scanout.",
+        "The GL SDK adds a programmable software pipeline. Vertex results undergo six-plane clipping, perspective division and viewport mapping. Edge functions test pixel centers; a top-left rule resolves shared boundaries. Varyings interpolate with reciprocal clip-space w. Scissor, stencil and depth tests precede fragment execution; surviving output updates depth, blends color and applies write masks. Targets store packed BGRA32 color with separate floating-point depth and optional stencil, making each fragment operation’s destination explicit. The illustrated indexed triangle writes eight samples into its 4 × 4 target.",
+        "Offscreen window targets pair textures with framebuffer attachments. The UI renderer draws each window’s batch into its texture, then the SDK compositor emits textured geometry for the final target. Stable z order, clipping and opacity combine the surfaces. The desktop demonstration uses four such targets plus an overlay. Its host-rendered image runs the same software drawing code and requires no host graphics driver.",
+        "The compositor library declares typed resources and named reads and writes for each frame pass. Its desktop builder appends background, downsample, blur, shadow, composite, bloom, tone-map, vignette and present; compilation preserves that order. A separate scene library supplies parented nodes, transforms and materials. These libraries describe rendering work explicitly, while the active protected desktop painter uses its owned shared surface."
+      ]
+    },
+    {
+      "page": 17,
+      "kicker": "Programmable graphics",
+      "title": "Execute shader syntax as typed values",
+      "deck": "The GL SDK interprets shader source locally, binding attributes, uniforms and textures to executable syntax trees on the CPU.",
+      "plate": "graphics-shader-execution.pdf",
+      "caption": "The uniform read resolves to green, and the executed point draw writes exactly target coordinate (2, 2).",
+      "paragraphs": [
+        "The GL SDK retains vertex and fragment source, records declarations and links stage interfaces. At draw time, Context assembles attributes, uniforms, textures and buffer-backed uniform data into a GlslShader. Parsing turns expressions and statements into an abstract syntax tree. The interpreter evaluates that structure for each vertex and fragment invocation, connecting graphics state to transformed positions and output values through local CPU computation.",
+        "Values include scalars, vectors, matrices, arrays and named structures. The syntax tree retains variable reads, arithmetic, assignment, calls, branches and loops. Each invocation receives lexical scope maps, uniform bindings, textures and function definitions. Lookup searches local scopes before uniforms; assignment updates a binding or creates an output in the current scope. Uniform values belong to the program’s bound state; local variables belong to the invocation. A fresh environment isolates each vertex or fragment execution.",
+        "In the worked example, the vertex shader copies (0, 0, 0, 1) into gl_Position. The application binds u_color to (0, 1, 0, 1), and the fragment body assigns it to gl_FragColor. The syntax tree contains a variable target and a variable read. Executing this point draw on the 4 × 4 target writes exactly one green pixel, at (2, 2). After the uniform lookup, the interpreter stores a four-component output value. The target packs the RGBA color as BGRA32 word 0xff00ff00. Every other pixel keeps its initial zero value.",
+        "The interpreter executes user functions, control flow, math and texture sampling. Individual loops have iteration guards; strict declaration validation is optional. Rasterization supplies interpolated varyings and analytic derivatives for direct varying references and swizzles. Fragment discard, color outputs and optional depth feed the target operations. Through the shared Shader interface, the rasterizer accepts either native Rust shaders or interpreted GLSL programs."
+      ]
+    },
+    {
+      "page": 18,
+      "kicker": "Native application contracts",
+      "title": "A small native application contract",
+      "deck": "Windows, events, drawing primitives and named services connect native applications through explicit ownership and bounded workspace records.",
+      "table": {
+        "headers": [
+          "Contract",
+          "Data and responsibility"
+        ],
+        "widths": [
+          126,
+          402
+        ],
+        "row_padding": 11,
+        "rows": [
+          [
+            "Window",
+            "Owned surface ID, mapped pixels, dimensions and a claimed input channel"
+          ],
+          [
+            "Key and PointerMove",
+            "Pressed state, ASCII and HID usage; pointer x, y and button bits"
+          ],
+          [
+            "FrameTick",
+            "A now_ms event for pacing rendering and animation"
+          ],
+          [
+            "UI state",
+            "Focus, buttons, lists, dialogs and supplied graph, timeline or inspector data"
+          ],
+          [
+            "Workspace context",
+            "Scope, focus, source and kind in /tmp/graph-workspace.ctx"
+          ]
+        ]
+      },
+      "caption": "Window owns pixels and input; native UI state, named services and VFS records connect applications.",
+      "paragraphs": [
+        "The native application SDK starts with a small Window abstraction. Opening a window creates an owned shared surface, registers its hit-test rectangle and subscribes its claimed input channel to frame ticks. Failed input registration releases the newly allocated surface before returning to the caller. The application draws through a Canvas borrowed from the mapped pixel address, then presents the surface identifier. Keyboard focus is requested explicitly after the first frame. Event polling is nonblocking and decodes compact keyboard, pointer and timing messages into typed values. This keeps the application loop close to its actual resources: pixels to update, events to consume and a surface to present.",
+        "The UI SDK adds drawing and interaction state. Geometry and theme tokens support panels, controls, rows and charts; focus, button, list and dialog helpers translate events into visible changes. Native graph, timeline and inspector views accept arrays of nodes, edges, points or fields. Applications supply those values and decide when they change. Drawing and interaction share native state, with no browser runtime between the application and its surface. Frame events provide a place to advance animations and publish the next image.",
+        "Files and the editor connect the visible workspace to VFS operations. Files reads directory entries and bounded previews, exposes places such as Graph, Boot, Data and Temp, and starts associated applications by name. The editor reads and saves file contents. A small shared context record carries scope, focused path, source and kind in /tmp/graph-workspace.ctx, allowing the next application to begin with the same folder or selected item. Named service lookups provide availability information before launch or interaction. These links make workspace continuity explicit while each application keeps its own surface and event loop.",
+        "These contracts span both architectures. The SDK emits x86 interrupt calls or ARM supervisor calls into common kernel responsibilities for surfaces, input, channels and files. Trapping and display transport stay below the Window and event types. Rendering coordination remains visible: a shared Canvas provides direct pixel access, so applications choose their buffering and update discipline. The interface gives native tools a consistent foundation while retaining explicit ownership, pacing and service dependencies."
+      ]
+    },
+    {
+      "page": 19,
+      "kicker": "Executable graphics",
+      "title": "Compose complete native surfaces",
+      "deck": "Four window textures and a final overlay share one native software rendering pipeline.",
+      "image": "case-studies/source/laplacianos/screens/laplacianos-sdk-demo.png",
+      "caption": "The native GL SDK desktop scene rendered into a 1280 × 800 framebuffer. Panel labels and displayed values belong to the supplied demonstration scene.",
+      "paragraphs": [
+        "The desktop demonstration gives offscreen rendering a visible purpose. Four window surfaces are drawn into their own texture-backed framebuffers, then placed into a final target. Terminal text, dashboard panels, a store surface and a graph view share the same native rendering machinery. A final overlay spans the composed windows.",
+        "Each surface becomes a reusable image with a defined size and identity. The desktop pass can position, clip and blend it without asking the window to redraw every primitive into the final target. Z ordering and opacity become composition decisions, while the window retains responsibility for the content already written into its texture.",
+        "Text follows the same resource model. The renderer uploads an ASCII glyph atlas as a texture and uses it when drawing the scene’s labels. Geometry, texture sampling, blending and target storage remain ordinary executable operations in the software pipeline. The resulting image exercises their integration in one visible output.",
+        "This separation also makes the renderer useful outside a booted desktop. A host process can supply color and depth storage and execute the unchanged scene through the same SDK. The protected operating-system path adds task ownership, presentation authority and display transport around its own surfaces. Rendering code and operating-system integration can therefore be examined at the boundary each one owns."
+      ],
+      "image_crop": [
+        24,
+        34,
+        1232,
+        700
+      ]
+    },
+    {
+      "page": 20,
+      "kicker": "The engineering result",
+      "title": "Prediction with defined boundaries",
+      "deck": "A machine can represent its own state while keeping computation, ownership and control explicit.",
+      "closing_art": true,
+      "paragraphs": [
+        "I built LaplacianOS to let a machine use its own recent behavior while keeping observation and control bounded. Three cooperating stores implement that decision. The kernel arena records runtime objects and relationships. The telemetry twin retains timestamped sensor history and fixed-point forecasts. Protected graphd owns analytical requests, mutation history and snapshots. Defined capacities, ordering rules and update boundaries give each caller a precise contract.",
+        "The numerical results remain connected to the state that produced them. Sensor samples carry units and timer coordinates; the retained ring holds raw and smoothed values alongside prediction error. Forecasts name eight future coordinates and expose a support score. A structural query returns the graph generation it examined and completes a fixed twelve-iteration calculation. This makes prediction inspectable through ordinary program state, with memory use and computational work bounded by the implementation.",
+        "The same discipline governs execution. Both boot paths populate the common resource handoff. Protected processes own their mappings, channels carry explicit rights and task exit precedes memory reclamation. A native application writes an owned surface, then presents its identifier through the system-call boundary. The kernel checks authority and transports those pixels to the display. Memory, messages and surfaces remain attached to the task or service responsible for their use.",
+        "Prediction becomes operational through those existing mechanisms. The kernel admits observations without blocking their producers, the protected graph service answers bounded analytical requests, and the orchestrator applies its selected polling cadence to live network work. Native rendering supplies the graphical application layer. Integrating these paths across x86-64 and AArch64 gives the system a complete route through observed activity, retained state, numerical estimates and authorized action."
+      ]
+    }
+  ]
+}

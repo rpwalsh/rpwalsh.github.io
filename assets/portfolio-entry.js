@@ -36,7 +36,7 @@ if (isRiskLabRoute(new URLSearchParams(location.search))) {
       resumeInert = [];
       resumeButton?.focus();
     });
-    const { installCaseStudyReader } = await import("./portfolio-case-study.js?v=5");
+    const { installCaseStudyReader } = await import("./portfolio-case-study.js?v=6");
     installCaseStudyReader();
     const button = document.getElementById("publications-button");
     button?.addEventListener("click", () => {

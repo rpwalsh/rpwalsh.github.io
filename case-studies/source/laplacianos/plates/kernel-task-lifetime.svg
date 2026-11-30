@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img" aria-labelledby="title">
+<title id="title">LaplacianOS: task state, active context and deferred memory reclamation</title>
+<rect x="0" y="0" width="1064" height="450" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">A DEAD TASK RETAINS ITS STACK UNTIL EXECUTION HAS MOVED</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="400" y="88" fill="#426B71" font-family="DejaVu Sans" font-size="23" font-weight="700" text-anchor="middle">exit</text>
+<line x1="400" y1="101" x2="400" y2="359" stroke="#D9DCE3" stroke-width="1.4" stroke-dasharray="4 5"/>
+<text x="650" y="88" fill="#426B71" font-family="DejaVu Sans" font-size="23" font-weight="700" text-anchor="middle">switch</text>
+<line x1="650" y1="101" x2="650" y2="359" stroke="#D9DCE3" stroke-width="1.4" stroke-dasharray="4 5"/>
+<text x="850" y="88" fill="#426B71" font-family="DejaVu Sans" font-size="23" font-weight="700" text-anchor="middle">reap</text>
+<line x1="850" y1="101" x2="850" y2="359" stroke="#D9DCE3" stroke-width="1.4" stroke-dasharray="4 5"/>
+<text x="26" y="152" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">CPU context</text>
+<rect x="210" y="126" width="438" height="38" fill="#F2E7E9" stroke="none" stroke-width="1"/>
+<text x="430.0" y="152" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">outgoing task</text>
+<rect x="650" y="126" width="386" height="38" fill="#E7EEEC" stroke="none" stroke-width="1"/>
+<text x="844.0" y="152" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">successor task</text>
+<text x="26" y="217" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Task record</text>
+<rect x="210" y="191" width="188" height="38" fill="#E7EEEC" stroke="none" stroke-width="1"/>
+<text x="305.0" y="217" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Running</text>
+<rect x="400" y="191" width="448" height="38" fill="#F2E7E9" stroke="none" stroke-width="1"/>
+<text x="625.0" y="217" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Dead</text>
+<rect x="850" y="191" width="186" height="38" fill="#F1EBDD" stroke="none" stroke-width="1"/>
+<text x="944.0" y="217" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">slot reusable</text>
+<text x="26" y="282" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Kernel stack</text>
+<rect x="210" y="256" width="438" height="38" fill="#F2E7E9" stroke="none" stroke-width="1"/>
+<text x="430.0" y="282" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">current kernel stack</text>
+<rect x="650" y="256" width="198" height="38" fill="#F1EBDD" stroke="none" stroke-width="1"/>
+<text x="750.0" y="282" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">retained</text>
+<rect x="850" y="256" width="186" height="38" fill="#E7EEEC" stroke="none" stroke-width="1"/>
+<text x="944.0" y="282" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">pool</text>
+<text x="26" y="347" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Private frames</text>
+<rect x="210" y="321" width="638" height="38" fill="#F1EBDD" stroke="none" stroke-width="1"/>
+<text x="530.0" y="347" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">address space still owns its frames</text>
+<rect x="850" y="321" width="186" height="38" fill="#E7EEEC" stroke="none" stroke-width="1"/>
+<text x="944.0" y="347" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">released</text>
+<line x1="26" y1="382" x2="1038" y2="382" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="411" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Task exit changes state immediately. Reclamation runs after the context switch.</text>
+<text x="26" y="439" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">64 task slots; 1 MiB kernel stack per task; 32 entries in the reaper queue.</text>
+</svg>

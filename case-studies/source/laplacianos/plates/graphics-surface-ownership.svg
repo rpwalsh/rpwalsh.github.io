@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="460" viewBox="0 0 1064 460" role="img" aria-labelledby="title desc">
+<title id="title">LaplacianOS surface ownership and shared pixel storage</title>
+<desc id="desc">The owner writes an address-space mapping of shared physical pixel pages. The kernel retains the owner and frame list, checks commits, coalesces pending surface identifiers, and composites pixels to virtio scanout. Display claim requires the registered compositor and its own surface.</desc>
+<rect x="0" y="0" width="1064" height="460" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start" xml:space="preserve">ONE SURFACE, TWO ADDRESS-SPACE VIEWS</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#d9dce0" stroke-width="1.5"/>
+<text x="26" y="84" fill="#426b71" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">OWNER TASK</text>
+<text x="370" y="84" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">SHARED PHYSICAL PAGES</text>
+<text x="716" y="84" fill="#a98c57" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">KERNEL PRESENTER</text>
+<rect x="26" y="105" width="294" height="155" fill="#e8efed" stroke="none" stroke-width="1"/>
+<rect x="26" y="105" width="5" height="155" fill="#426b71" stroke="none" stroke-width="1"/>
+<text x="44" y="135" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Canvas or desktop painter</text>
+<text x="44" y="173" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">mapped pixel address</text>
+<text x="44" y="209" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">surface_id + dimensions</text>
+<text x="44" y="243" fill="#426b71" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">writes pixels</text>
+<rect x="370" y="112" width="86" height="126" fill="#fcfbf8" stroke="#426b71" stroke-width="1.5"/>
+<rect x="370" y="112" width="86" height="29" fill="#e8efed" stroke="none" stroke-width="1"/>
+<line x1="382" y1="153" x2="444" y2="153" stroke="#d9dce0" stroke-width="3"/>
+<line x1="382" y1="169" x2="444" y2="169" stroke="#d9dce0" stroke-width="3"/>
+<line x1="382" y1="185" x2="444" y2="185" stroke="#d9dce0" stroke-width="3"/>
+<line x1="382" y1="201" x2="444" y2="201" stroke="#d9dce0" stroke-width="3"/>
+<text x="413" y="135" fill="#426b71" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">4 KiB</text>
+<rect x="467" y="112" width="86" height="126" fill="#fcfbf8" stroke="#426b71" stroke-width="1.5"/>
+<rect x="467" y="112" width="86" height="29" fill="#e8efed" stroke="none" stroke-width="1"/>
+<line x1="479" y1="153" x2="541" y2="153" stroke="#d9dce0" stroke-width="3"/>
+<line x1="479" y1="169" x2="541" y2="169" stroke="#d9dce0" stroke-width="3"/>
+<line x1="479" y1="185" x2="541" y2="185" stroke="#d9dce0" stroke-width="3"/>
+<line x1="479" y1="201" x2="541" y2="201" stroke="#d9dce0" stroke-width="3"/>
+<text x="510" y="135" fill="#426b71" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">4 KiB</text>
+<rect x="564" y="112" width="86" height="126" fill="#fcfbf8" stroke="#426b71" stroke-width="1.5"/>
+<rect x="564" y="112" width="86" height="29" fill="#e8efed" stroke="none" stroke-width="1"/>
+<line x1="576" y1="153" x2="638" y2="153" stroke="#d9dce0" stroke-width="3"/>
+<line x1="576" y1="169" x2="638" y2="169" stroke="#d9dce0" stroke-width="3"/>
+<line x1="576" y1="185" x2="638" y2="185" stroke="#d9dce0" stroke-width="3"/>
+<line x1="576" y1="201" x2="638" y2="201" stroke="#d9dce0" stroke-width="3"/>
+<text x="607" y="135" fill="#426b71" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">4 KiB</text>
+<text x="370" y="264" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">BGRA32 pixel storage</text>
+<line x1="323" y1="181" x2="365" y2="181" stroke="#426b71" stroke-width="1.8"/>
+<polygon points="365,181 358.0,177.15 358.0,184.85" fill="#426b71" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="654" y1="181" x2="704" y2="181" stroke="#a98c57" stroke-width="1.8"/>
+<polygon points="704,181 697.0,177.15 697.0,184.85" fill="#a98c57" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="716" y="131" fill="#263944" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start" xml:space="preserve">SurfaceRecord</text>
+<text x="716" y="171" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">owner_task · surface_id</text>
+<text x="716" y="207" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">width · height · stride</text>
+<text x="716" y="243" fill="#a98c57" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">physical frame list</text>
+<line x1="26" y1="286" x2="1038" y2="286" stroke="#d9dce0" stroke-width="1.5"/>
+<text x="26" y="317" fill="#426b71" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">surface_commit(id)</text>
+<text x="373" y="317" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">caller = owner</text>
+<text x="716" y="317" fill="#a98c57" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">128-slot pending queue</text>
+<line x1="26" y1="341" x2="1038" y2="341" stroke="#263944" stroke-width="1.8"/>
+<polygon points="1038,341 1031.0,337.15 1031.0,344.85" fill="#263944" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="26" cy="341" r="4" fill="#263944" stroke="none" stroke-width="1"/>
+<circle cx="373" cy="341" r="4" fill="#263944" stroke="none" stroke-width="1"/>
+<circle cx="716" cy="341" r="4" fill="#263944" stroke="none" stroke-width="1"/>
+<text x="716" y="368" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Repeated IDs coalesce</text>
+<text x="26" y="397" fill="#b87585" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">DISPLAY CLAIM</text>
+<text x="242" y="397" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">registered compositor + its owned surface</text>
+<line x1="26" y1="413" x2="1038" y2="413" stroke="#d9dce0" stroke-width="1.5"/>
+<text x="26" y="444" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Frame tick: drain commits → layered CPU blits → virtio transfer and flush</text>
+</svg>

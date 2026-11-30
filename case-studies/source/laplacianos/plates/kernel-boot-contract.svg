@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img" aria-labelledby="title">
+<title id="title">LaplacianOS: two entry paths and the 104-byte BootInfo v5 contract</title>
+<rect x="0" y="0" width="1064" height="450" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">TWO ENTRY PATHS SHARE ONE FIXED HANDOFF LAYOUT</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="88" fill="#426B71" font-family="DejaVu Sans" font-size="25" font-weight="700" text-anchor="start">x86-64: UEFI</text>
+<text x="26" y="122" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start">Load kernel ELF + package image</text>
+<text x="26" y="157" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">ExitBootServices; BootInfo* in RDI</text>
+<line x1="532" y1="77" x2="532" y2="169" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="562" y="88" fill="#A98C57" font-family="DejaVu Sans" font-size="25" font-weight="700" text-anchor="start">AArch64: raw Image</text>
+<text x="562" y="122" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start">Preserve x0 = DTB before clearing BSS</text>
+<text x="562" y="157" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">EL2 to EL1; RAM from the device tree</text>
+<line x1="26" y1="185" x2="1038" y2="185" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="220" fill="#263944" font-family="DejaVu Sans" font-size="24" font-weight="700" text-anchor="start">BootInfo v5</text>
+<text x="1038" y="220" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="end">104 bytes in C layout</text>
+<text x="26.0" y="253" fill="#426B71" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">0</text>
+<rect x="26.0" y="268" width="77.84615384615385" height="48" fill="#E7EEEC" stroke="none" stroke-width="1"/>
+<line x1="26.0" y1="268" x2="26.0" y2="316" stroke="#FCFBF8" stroke-width="2"/>
+<text x="64.92307692307693" y="299" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">ABI</text>
+<text x="103.84615384615385" y="253" fill="#426B71" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">8</text>
+<rect x="103.84615384615385" y="268" width="233.53846153846155" height="48" fill="#E7EEEC" stroke="none" stroke-width="1"/>
+<line x1="103.84615384615385" y1="268" x2="103.84615384615385" y2="316" stroke="#FCFBF8" stroke-width="2"/>
+<text x="220.61538461538464" y="299" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Display</text>
+<text x="337.3846153846154" y="253" fill="#426B71" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">32</text>
+<rect x="337.3846153846154" y="268" width="155.6923076923077" height="48" fill="#F1EBDD" stroke="none" stroke-width="1"/>
+<line x1="337.3846153846154" y1="268" x2="337.3846153846154" y2="316" stroke="#FCFBF8" stroke-width="2"/>
+<text x="415.2307692307693" y="299" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">RAM</text>
+<text x="493.0769230769231" y="253" fill="#426B71" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">48</text>
+<rect x="493.0769230769231" y="268" width="77.84615384615385" height="48" fill="#F1EBDD" stroke="none" stroke-width="1"/>
+<line x1="493.0769230769231" y1="268" x2="493.0769230769231" y2="316" stroke="#FCFBF8" stroke-width="2"/>
+<text x="532.0" y="299" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">ACPI</text>
+<text x="570.9230769230769" y="253" fill="#426B71" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">56</text>
+<rect x="570.9230769230769" y="268" width="155.6923076923077" height="48" fill="#E7EEEC" stroke="none" stroke-width="1"/>
+<line x1="570.9230769230769" y1="268" x2="570.9230769230769" y2="316" stroke="#FCFBF8" stroke-width="2"/>
+<text x="648.7692307692307" y="299" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Image</text>
+<text x="726.6153846153846" y="253" fill="#426B71" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">72</text>
+<rect x="726.6153846153846" y="268" width="155.6923076923077" height="48" fill="#F1EBDD" stroke="none" stroke-width="1"/>
+<line x1="726.6153846153846" y1="268" x2="726.6153846153846" y2="316" stroke="#FCFBF8" stroke-width="2"/>
+<text x="804.4615384615385" y="299" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Modules</text>
+<text x="882.3076923076923" y="253" fill="#426B71" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">88</text>
+<rect x="882.3076923076923" y="268" width="155.6923076923077" height="48" fill="#E7EEEC" stroke="none" stroke-width="1"/>
+<line x1="882.3076923076923" y1="268" x2="882.3076923076923" y2="316" stroke="#FCFBF8" stroke-width="2"/>
+<text x="960.1538461538461" y="299" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Package</text>
+<text x="1038" y="253" fill="#426B71" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="end">104</text>
+<text x="26" y="352" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Display: firmware GOP on x86; attached through VirtIO at runtime on ARM.</text>
+<text x="26" y="386" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Kernel and package extents become reserved physical memory.</text>
+<line x1="26" y1="405" x2="1038" y2="405" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="436" fill="#426B71" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">Entry requires version 5, 104 bytes and a memory map.</text>
+</svg>

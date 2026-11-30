@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="460" viewBox="0 0 1064 460" role="img" aria-labelledby="title desc">
+<title id="title">LaplacianOS software rasterization of an indexed triangle</title>
+<desc id="desc">Exact 4 by 4 coverage of the existing indexed-triangle input: eight sample centers are written. Vertex positions are (-0.9,-0.9), (0.9,-0.9), (0,0.9), all z=0 and w=1. The palette marks coverage; the actual shader outputs blue. Six-plane clipping, perspective divide, coverage, varying interpolation and fragment operations are implemented in the GL SDK.</desc>
+<rect x="0" y="0" width="1064" height="460" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start" xml:space="preserve">AN INDEXED TRIANGLE BECOMES COVERED SAMPLES</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#d9dce0" stroke-width="1.5"/>
+<text x="26" y="84" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start" xml:space="preserve">4 × 4 target</text>
+<line x1="368" y1="73" x2="368" y2="444" stroke="#d9dce0" stroke-width="1.5"/>
+<rect x="70" y="117" width="56" height="56" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<rect x="126" y="117" width="56" height="56" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<rect x="182" y="117" width="56" height="56" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<rect x="238" y="117" width="56" height="56" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<rect x="70" y="173" width="56" height="56" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<rect x="126" y="173" width="56" height="56" fill="#e8efed" stroke="none" stroke-width="1"/>
+<rect x="182" y="173" width="56" height="56" fill="#e8efed" stroke="none" stroke-width="1"/>
+<rect x="238" y="173" width="56" height="56" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<rect x="70" y="229" width="56" height="56" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<rect x="126" y="229" width="56" height="56" fill="#e8efed" stroke="none" stroke-width="1"/>
+<rect x="182" y="229" width="56" height="56" fill="#e8efed" stroke="none" stroke-width="1"/>
+<rect x="238" y="229" width="56" height="56" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<rect x="70" y="285" width="56" height="56" fill="#e8efed" stroke="none" stroke-width="1"/>
+<rect x="126" y="285" width="56" height="56" fill="#e8efed" stroke="none" stroke-width="1"/>
+<rect x="182" y="285" width="56" height="56" fill="#e8efed" stroke="none" stroke-width="1"/>
+<rect x="238" y="285" width="56" height="56" fill="#e8efed" stroke="none" stroke-width="1"/>
+<line x1="70" y1="117" x2="70" y2="341" stroke="#d9dce0" stroke-width="1.5"/>
+<line x1="70" y1="117" x2="294" y2="117" stroke="#d9dce0" stroke-width="1.5"/>
+<line x1="126" y1="117" x2="126" y2="341" stroke="#d9dce0" stroke-width="1.5"/>
+<line x1="70" y1="173" x2="294" y2="173" stroke="#d9dce0" stroke-width="1.5"/>
+<line x1="182" y1="117" x2="182" y2="341" stroke="#d9dce0" stroke-width="1.5"/>
+<line x1="70" y1="229" x2="294" y2="229" stroke="#d9dce0" stroke-width="1.5"/>
+<line x1="238" y1="117" x2="238" y2="341" stroke="#d9dce0" stroke-width="1.5"/>
+<line x1="70" y1="285" x2="294" y2="285" stroke="#d9dce0" stroke-width="1.5"/>
+<line x1="294" y1="117" x2="294" y2="341" stroke="#d9dce0" stroke-width="1.5"/>
+<line x1="70" y1="341" x2="294" y2="341" stroke="#d9dce0" stroke-width="1.5"/>
+<text x="98.0" y="108" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">0</text>
+<text x="154.0" y="108" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">1</text>
+<text x="210.0" y="108" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">2</text>
+<text x="266.0" y="108" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">3</text>
+<text x="52" y="152.0" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" xml:space="preserve">0</text>
+<text x="52" y="208.0" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" xml:space="preserve">1</text>
+<text x="52" y="264.0" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" xml:space="preserve">2</text>
+<text x="52" y="320.0" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" xml:space="preserve">3</text>
+<polygon points="81.2,329.79999999999995 282.79999999999995,329.79999999999995 182,128.2" fill="none" stroke="#b87585" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="81.2" cy="329.79999999999995" r="4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="282.79999999999995" cy="329.79999999999995" r="4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="182" cy="128.2" r="4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="98.0" cy="145.0" r="3" fill="#d9dce0" stroke="none" stroke-width="1"/>
+<circle cx="154.0" cy="145.0" r="3" fill="#d9dce0" stroke="none" stroke-width="1"/>
+<circle cx="210.0" cy="145.0" r="3" fill="#d9dce0" stroke="none" stroke-width="1"/>
+<circle cx="266.0" cy="145.0" r="3" fill="#d9dce0" stroke="none" stroke-width="1"/>
+<circle cx="98.0" cy="201.0" r="3" fill="#d9dce0" stroke="none" stroke-width="1"/>
+<circle cx="154.0" cy="201.0" r="5" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="210.0" cy="201.0" r="5" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="266.0" cy="201.0" r="3" fill="#d9dce0" stroke="none" stroke-width="1"/>
+<circle cx="98.0" cy="257.0" r="3" fill="#d9dce0" stroke="none" stroke-width="1"/>
+<circle cx="154.0" cy="257.0" r="5" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="210.0" cy="257.0" r="5" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="266.0" cy="257.0" r="3" fill="#d9dce0" stroke="none" stroke-width="1"/>
+<circle cx="98.0" cy="313.0" r="5" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="154.0" cy="313.0" r="5" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="210.0" cy="313.0" r="5" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="266.0" cy="313.0" r="5" fill="#426b71" stroke="none" stroke-width="1"/>
+<rect x="26" y="372" width="16" height="16" fill="#e8efed" stroke="#426b71" stroke-width="1"/>
+<text x="54" y="388" fill="#426b71" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Eight covered centers</text>
+<text x="26" y="421" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Shader output: blue, alpha 1</text>
+<text x="403" y="84" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">THE SOFTWARE RASTERIZER</text>
+<text x="403" y="126" fill="#a98c57" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">01</text>
+<text x="445" y="126" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Clip against six homogeneous planes</text>
+<text x="403" y="177" fill="#a98c57" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">02</text>
+<text x="445" y="177" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Divide by w; map into the viewport</text>
+<text x="403" y="228" fill="#a98c57" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">03</text>
+<text x="445" y="228" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Test centers; resolve shared edges</text>
+<text x="403" y="279" fill="#a98c57" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">04</text>
+<text x="445" y="279" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Interpolate varyings with reciprocal w</text>
+<text x="403" y="330" fill="#a98c57" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">05</text>
+<text x="445" y="330" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Scissor · stencil · depth → fragment</text>
+<text x="403" y="381" fill="#a98c57" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">06</text>
+<text x="445" y="381" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Depth write · blend · channel mask</text>
+<line x1="403" y1="402" x2="1038" y2="402" stroke="#d9dce0" stroke-width="1.5"/>
+<text x="403" y="427" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Input xy: (-0.9,-0.9), (0.9,-0.9), (0,0.9)</text>
+<text x="403" y="451" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">All three vertices: z = 0, w = 1</text>
+</svg>

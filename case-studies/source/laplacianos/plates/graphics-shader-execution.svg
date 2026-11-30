@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="460" viewBox="0 0 1064 460" role="img" aria-labelledby="title desc">
+<title id="title">LaplacianOS GLSL assignment and uniform value execution</title>
+<desc id="desc">Literal fragment source from the existing green uniform test, its assignment syntax tree, and the Context uniform value supplied to the interpreter. A center point writes exactly coordinate (2,2) in the 4 by 4 target. The diagram shows the actual variable read and target binding, not compilation to device instructions.</desc>
+<rect x="0" y="0" width="1064" height="460" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start" xml:space="preserve">A UNIFORM READ BECOMES A FRAGMENT OUTPUT</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#d9dce0" stroke-width="1.5"/>
+<text x="26" y="84" fill="#426b71" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">FRAGMENT SOURCE</text>
+<text x="502" y="84" fill="#a98c57" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">ASSIGNMENT SYNTAX</text>
+<rect x="26" y="105" width="418" height="153" fill="#e8efed" stroke="none" stroke-width="1"/>
+<text x="43" y="135" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">uniform vec4 u_color;</text>
+<text x="43" y="167" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">void main() {</text>
+<text x="43" y="199" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">  gl_FragColor = u_color;</text>
+<text x="43" y="231" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">}</text>
+<text x="26" y="286" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">Vertex: gl_Position = a_pos</text>
+<text x="767" y="127" fill="#263944" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle" xml:space="preserve">Expr::Assign</text>
+<line x1="727" y1="140" x2="607" y2="178" stroke="#a98c57" stroke-width="1.7"/>
+<line x1="807" y1="140" x2="923" y2="178" stroke="#a98c57" stroke-width="1.7"/>
+<text x="607" y="198" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">target</text>
+<text x="923" y="198" fill="#66777c" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">value</text>
+<text x="607" y="233" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">Var(&quot;gl_FragColor&quot;)</text>
+<text x="923" y="233" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">Var(&quot;u_color&quot;)</text>
+<text x="766" y="278" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">Read uniform; assign output</text>
+<line x1="26" y1="307" x2="1038" y2="307" stroke="#d9dce0" stroke-width="1.5"/>
+<text x="26" y="340" fill="#426b71" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">INVOCATION VALUE</text>
+<text x="26" y="378" fill="#263944" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start" xml:space="preserve">u_color = Vec4([0,1,0,1])</text>
+<text x="26" y="416" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">gl_FragColor receives the same value</text>
+<text x="26" y="445" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" xml:space="preserve">RGBA green → BGRA32 0xff00ff00</text>
+<text x="894" y="340" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">4 × 4 target</text>
+<rect x="850" y="353" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="870" y="353" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="890" y="353" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="910" y="353" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="850" y="373" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="870" y="373" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="890" y="373" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="910" y="373" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="850" y="393" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="870" y="393" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="890" y="393" width="20" height="20" fill="#426b71" stroke="#d9dce0" stroke-width="1"/>
+<rect x="910" y="393" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="850" y="413" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="870" y="413" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="890" y="413" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<rect x="910" y="413" width="20" height="20" fill="#fcfbf8" stroke="#d9dce0" stroke-width="1"/>
+<text x="894" y="451" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" xml:space="preserve">pixel (2, 2)</text>
+</svg>

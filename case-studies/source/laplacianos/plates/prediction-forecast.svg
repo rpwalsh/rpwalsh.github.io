@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img">
+<title>Timestamped forecast and explicit support</title><desc>An illustrative 16-observation utilization sequence is shown raw and EMA-smoothed. Eight integer-regression horizons have residual-scaled intervals. The computed validation-support score is 28126 divided by 65536.</desc>
+<rect width="1064" height="450" fill="#fcfbf8"/>
+<text x="34" y="38" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944" opacity="1">Forecast the smoothed signal</text>
+<text x="34" y="74" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944" opacity="1">Worked utilization input · 16 observations · 8 horizons</text>
+<circle cx="44" cy="105" r="4" fill="#b87585" stroke="none" stroke-width="1"/>
+<text x="68" y="112" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">Raw</text>
+<line x1="173" y1="105" x2="197" y2="105" stroke="#426b71" stroke-width="3"/>
+<text x="207" y="112" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">Smoothed</text>
+<line x1="395" y1="105" x2="419" y2="105" stroke="#263944" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="429" y="112" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">Forecast</text>
+<rect x="588" y="96" width="24" height="16" rx="0" fill="#426b71" opacity="0.18"/>
+<text x="622" y="112" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">Interval</text>
+<line x1="70" y1="337.0" x2="750" y2="337.0" stroke="#d8dfdf" stroke-width="1.4"/>
+<text x="59" y="344.0" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944" opacity="1">0%</text>
+<line x1="70" y1="250.33333333333331" x2="750" y2="250.33333333333331" stroke="#d8dfdf" stroke-width="1.4"/>
+<text x="59" y="257.3333333333333" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944" opacity="1">20%</text>
+<line x1="70" y1="163.66666666666666" x2="750" y2="163.66666666666666" stroke="#d8dfdf" stroke-width="1.4"/>
+<text x="59" y="170.66666666666666" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944" opacity="1">40%</text>
+<line x1="70.0" y1="337" x2="70.0" y2="342" stroke="#263944" stroke-width="1.2"/>
+<text x="70.0" y="364" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="middle" fill="#263944" opacity="1">0</text>
+<line x1="291.7391304347826" y1="337" x2="291.7391304347826" y2="342" stroke="#263944" stroke-width="1.2"/>
+<text x="291.7391304347826" y="364" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="middle" fill="#263944" opacity="1">120</text>
+<line x1="513.4782608695652" y1="337" x2="513.4782608695652" y2="342" stroke="#263944" stroke-width="1.2"/>
+<text x="513.4782608695652" y="364" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="middle" fill="#263944" opacity="1">240</text>
+<line x1="750.0" y1="337" x2="750.0" y2="342" stroke="#263944" stroke-width="1.2"/>
+<text x="750.0" y="364" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="middle" fill="#263944" opacity="1">368</text>
+<line x1="513.4782608695652" y1="137" x2="513.4782608695652" y2="337" stroke="#a98c57" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="525.4782608695652" y="139" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#a98c57" opacity="1">forecast</text>
+<polygon points="543.043,225.949 572.609,219.218 602.174,212.474 631.739,205.723 661.304,198.952 690.870,192.174 720.435,185.397 750.000,178.600 750.000,193.966 720.435,200.367 690.870,206.787 661.304,213.207 631.739,219.634 602.174,226.081 572.609,232.535 543.043,239.001" fill="#426b71" opacity="0.17" stroke="none"/>
+<path d="M70.000,293.667 L99.565,285.000 L129.130,289.333 L158.696,272.000 L188.261,259.000 L217.826,263.333 L247.391,241.667 L276.957,233.000 L306.522,237.333 L336.087,215.667 L365.652,202.667 L395.217,207.000 L424.783,185.333 L454.348,172.333 L483.913,176.667 L513.478,163.667" stroke="#b87585" stroke-width="2" fill="none" opacity="1"/>
+<path d="M70.000,332.669 L99.565,327.902 L129.130,324.047 L158.696,318.843 L188.261,312.859 L217.826,307.907 L247.391,301.281 L276.957,294.451 L306.522,288.738 L336.087,281.432 L365.652,273.556 L395.217,266.898 L424.783,258.739 L454.348,250.097 L483.913,242.751 L513.478,234.842" stroke="#426b71" stroke-width="3" fill="none" opacity="1"/>
+<path d="M513.478,234.842 L543.043,232.475 L572.609,225.876 L602.174,219.277 L631.739,212.679 L661.304,206.080 L690.870,199.481 L720.435,192.882 L750.000,186.283" stroke="#263944" stroke-width="2.5" fill="none" opacity="1" stroke-dasharray="6 4"/>
+<circle cx="70.0" cy="293.6666666666667" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="99.56521739130434" cy="285.0" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="129.1304347826087" cy="289.3333333333333" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="158.69565217391306" cy="272.0" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="188.26086956521738" cy="259.0" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="217.82608695652175" cy="263.3333333333333" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="247.3913043478261" cy="241.66666666666669" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="276.95652173913044" cy="233.0" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="306.52173913043475" cy="237.33333333333331" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="336.0869565217391" cy="215.66666666666669" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="365.6521739130435" cy="202.66666666666666" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="395.2173913043478" cy="207.0" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="424.7826086956522" cy="185.33333333333334" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="454.3478260869565" cy="172.33333333333334" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="483.9130434782609" cy="176.66666666666666" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="513.4782608695652" cy="163.66666666666666" r="3.4" fill="#b87585" stroke="none" stroke-width="1"/>
+<circle cx="70.0" cy="332.66904703776044" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="99.56521739130434" cy="327.9016927083333" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="129.1304347826087" cy="324.04681396484375" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="158.69565217391306" cy="318.8430582682292" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="188.26086956521738" cy="312.85906982421875" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="217.82608695652175" cy="307.9065755208333" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="247.3913043478261" cy="301.2812093098958" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="276.95652173913044" cy="294.45086669921875" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="306.52173913043475" cy="288.73797607421875" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="336.0869565217391" cy="281.4315592447917" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="365.6521739130435" cy="273.55649820963544" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="395.2173913043478" cy="266.8980712890625" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="424.7826086956522" cy="258.7386881510417" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="454.3478260869565" cy="250.09661865234375" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="483.9130434782609" cy="242.75052897135419" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="513.4782608695652" cy="234.8424072265625" r="3.2" fill="#426b71" stroke="none" stroke-width="1"/>
+<circle cx="543.0434782608695" cy="232.47526041666669" r="3.5" fill="#263944" stroke="none" stroke-width="1"/>
+<circle cx="572.608695652174" cy="225.8763427734375" r="3.5" fill="#263944" stroke="none" stroke-width="1"/>
+<circle cx="602.1739130434783" cy="219.27742513020831" r="3.5" fill="#263944" stroke="none" stroke-width="1"/>
+<circle cx="631.7391304347826" cy="212.67850748697919" r="3.5" fill="#263944" stroke="none" stroke-width="1"/>
+<circle cx="661.304347826087" cy="206.07958984375" r="3.5" fill="#263944" stroke="none" stroke-width="1"/>
+<circle cx="690.8695652173913" cy="199.48067220052084" r="3.5" fill="#263944" stroke="none" stroke-width="1"/>
+<circle cx="720.4347826086956" cy="192.88175455729166" r="3.5" fill="#263944" stroke="none" stroke-width="1"/>
+<circle cx="750.0" cy="186.2828369140625" r="3.5" fill="#263944" stroke="none" stroke-width="1"/>
+<text x="70" y="393" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">Elapsed ticks</text>
+<line x1="787" y1="94" x2="787" y2="379" stroke="#d8dfdf" stroke-width="1.4"/>
+<text x="816" y="115" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#426b71" opacity="1">SUPPORT</text>
+<text x="816" y="155" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">Samples / 32</text>
+<text x="816" y="189" font-family="DejaVu Sans Mono" font-size="28" font-weight="500" text-anchor="start" fill="#426b71" opacity="1">0.5000</text>
+<text x="816" y="231" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">Error / domain</text>
+<text x="816" y="265" font-family="DejaVu Sans Mono" font-size="28" font-weight="500" text-anchor="start" fill="#426b71" opacity="1">0.1417</text>
+<text x="816" y="307" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944" opacity="1">Support</text>
+<text x="816" y="341" font-family="DejaVu Sans Mono" font-size="35" font-weight="500" text-anchor="start" fill="#426b71" opacity="1">0.4292</text>
+<line x1="34" y1="410" x2="1030" y2="410" stroke="#d8dfdf" stroke-width="1.4"/>
+<text x="34" y="440" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#263944" opacity="1">(16 / 32) × (1 − 9,284 / 65,536) = 28,126 / 65,536</text>
+</svg>
