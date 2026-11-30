@@ -1,6 +1,6 @@
 # Castlehale engineering plates
 
-Source-reviewed architectural illustrations for the Castlehale Press case study.
+Architectural illustrations for the Castlehale Press case study.
 The plates use exact implementation relationships and schematic geometric sections;
 they do not depict physical deployed hardware.
 
@@ -23,8 +23,6 @@ they do not depict physical deployed hardware.
   role gates and author scope. `createSession`, `authorScopeSql` and role helpers.
   Reader identity remains separate. An unassigned non-staff author scope returns
   `1 = 0`. Financial access is separately controlled.
-
-Examined source revision: `f44cb202bb4f8bec6c04093863f9288473ea408d`.
 
 ## Regeneration
 

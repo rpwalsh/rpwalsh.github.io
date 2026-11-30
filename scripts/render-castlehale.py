@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compose the Castlehale case study from its manuscript and architectural plates.
 
-Dependencies: reportlab, PyMuPDF, pyphen. Diagrams are embedded as vector PDF.
+Dependencies: reportlab, PyMuPDF. Diagrams are embedded as vector PDF.
 Run from any directory: python scripts/render-castlehale.py
 """
 from __future__ import annotations
@@ -12,17 +12,22 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 import fitz
+from reportlab import rl_config
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_JUSTIFY
+from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph
 
+rl_config.useA85 = False
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'case-studies/source/castlehale'
 PLATES = SOURCE / 'plates'
+ART = SOURCE / 'art'
 OUTPUT = ROOT / 'case-studies/castlehale.pdf'
 TMP = ROOT.parent / 'tmp/pdfs/castlehale'
 TMP.mkdir(parents=True, exist_ok=True)
@@ -54,12 +59,11 @@ RULE = colors.HexColor('#c5cfce')
 PAPER = colors.HexColor('#fcfbf8')
 
 styles = {
-    'body': ParagraphStyle('body', fontName='Body', fontSize=10.6, leading=13.6, textColor=INK,
-        alignment=TA_JUSTIFY, spaceAfter=8, allowWidows=0, allowOrphans=0, splitLongWords=False,
-        hyphenationLang='en_US', hyphenationMinWordLength=8),
+    'body': ParagraphStyle('body', fontName='Body', fontSize=11, leading=15, textColor=INK,
+        alignment=TA_LEFT, firstLineIndent=36, spaceBefore=0, spaceAfter=0,
+        allowWidows=0, allowOrphans=0, splitLongWords=False, hyphenationLang=None),
     'deck': ParagraphStyle('deck', fontName='Sans', fontSize=11.6, leading=16.2, textColor=MUTED),
     'caption': ParagraphStyle('caption', fontName='Sans', fontSize=8.15, leading=11.6, textColor=MUTED),
-    'note': ParagraphStyle('note', fontName='Sans', fontSize=7.35, leading=9.6, textColor=MUTED),
     'table': ParagraphStyle('table', fontName='Sans', fontSize=9.1, leading=12.5, textColor=INK),
     'tablehead': ParagraphStyle('tablehead', fontName='Sans-Bold', fontSize=8.1, leading=11, textColor=TEAL),
 }
@@ -67,17 +71,12 @@ styles = {
 def plain(text):
     return text.replace('\u2014', '. ').replace('\u2013', '-').replace('\u2011', '-')
 
-def markup(text, tail=True):
-    """Keep a paragraph's last four words together rather than leaving a tiny tail."""
-    text = plain(text)
-    text = escape(text)
-    if tail and len(text.split()) > 18:
-        words = text.split(' ')
-        text = ' '.join(words[:-4]) + ' ' + '&nbsp;'.join(words[-4:])
-    return text
+def markup(text):
+    """Escape text without forcing words or line endings to stay together."""
+    return escape(plain(text))
 
-def pdraw(c, text, x, top, width, style='body', tail=True):
-    p = Paragraph(markup(text, tail), styles[style])
+def pdraw(c, text, x, top, width, style='body'):
+    p = Paragraph(markup(text), styles[style])
     _, h = p.wrap(width, 2000)
     p.drawOn(c, x, H-top-h)
     return top+h
@@ -110,18 +109,13 @@ def header(c, number, kicker):
 def title(c, text, top=82, cover=False):
     size=31 if cover else 24.5
     st=ParagraphStyle('title',fontName='Text',fontSize=size,leading=size*1.16,textColor=INK)
-    p=Paragraph(markup(text,False).replace('\n','<br/>'),st)
+    p=Paragraph(markup(text).replace('\n','<br/>'),st)
     _,height=p.wrap(CW,2000)
     p.drawOn(c,M,H-top-height)
     return top+height
 
-def source_line(c, ids):
-    nums=', '.join(i[1:] for i in ids if i != 'S16')
-    if nums:
-        pdraw(c,'IMPLEMENTATION NOTES  '+nums+'.  References on page 10.',M,731,CW,'note',False)
-
-def flow(texts, top, height, draw=None, font_size=10.6):
-    st=copy.copy(styles['body']);st.fontSize=font_size;st.leading=font_size*1.28302
+def flow(texts, top, height, draw=None):
+    st=copy.copy(styles['body'])
     work=[Paragraph(markup(t),st) for t in texts]
     bottoms=[]
     for x in [M,M+COL+GAP]:
@@ -144,18 +138,18 @@ def flow(texts, top, height, draw=None, font_size=10.6):
         bottoms.append(y)
     return work,bottoms
 
-def columns(c,texts,top,bottom=715,font_size=10.6):
+def columns(c,texts,top,bottom=732):
     available=bottom-top
-    remaining,_=flow(texts,top,available,font_size=font_size)
+    remaining,_=flow(texts,top,available)
     if remaining:
         raise ValueError(f'Text overflow: {len(remaining)} paragraphs remain at top {top:.1f}; first: {remaining[0].getPlainText()[:70]}')
     lo,hi=30,available
     for _ in range(18):
         mid=(lo+hi)/2
-        left,_=flow(texts,top,mid,font_size=font_size)
+        left,_=flow(texts,top,mid)
         if left:lo=mid
         else:hi=mid
-    _,bottoms=flow(texts,top,hi+.15,draw=c,font_size=font_size)
+    _,bottoms=flow(texts,top,hi+.15,draw=c)
     return max(bottoms)
 
 overlays=[]
@@ -170,14 +164,14 @@ def table(c,top,headers,rows,widths=None):
     widths=widths or [CW*.32,CW*.68]
     xs=[M]
     for w in widths:xs.append(xs[-1]+w)
-    for i,head in enumerate(headers):pdraw(c,head.upper(),xs[i]+7,top+7,widths[i]-14,'tablehead',False)
+    for i,head in enumerate(headers):pdraw(c,head.upper(),xs[i]+7,top+7,widths[i]-14,'tablehead')
     y=top+28
     line(c,M,y,W-M,y,TEAL,.8)
     for row in rows:
-        pars=[Paragraph(markup(t,False),styles['table']) for t in row]
+        pars=[Paragraph(markup(t),styles['table']) for t in row]
         hs=[p.wrap(widths[i]-14,2000)[1] for i,p in enumerate(pars)]
-        rh=max(hs)+21
-        for i,p in enumerate(pars):p.drawOn(c,xs[i]+7,H-y-10-hs[i])
+        rh=max(hs)+26
+        for i,p in enumerate(pars):p.drawOn(c,xs[i]+7,H-y-13-hs[i])
         y+=rh;line(c,M,y,W-M,y)
     return y
 
@@ -185,40 +179,13 @@ def facts(c,top,items):
     # An editorial requirement ledger, not a process diagram.
     return table(c,top,['Publishing need','Implementation'],items)
 
-def source_register(c,top,sources):
-    short={
-      'S1':'Catalog and reader-commerce schema. Migrations 0001 and 0014.',
-      'S2':'Operations router. loadCatalog; loadPublicCatalog.',
-      'S3':'Public request router. readPublicSnapshot; normalizedCatalog.',
-      'S4':'Public request router; build-public-snapshot.mjs.',
-      'S5':'publishedSnapshot.ts. loadPublishedSnapshot.',
-      'S6':'stripe-commerce.ts. loadStripeLines; createStripeCheckout.',
-      'S7':'stripe-commerce.ts. Payment and tax-mode validation.',
-      'S8':'stripe-commerce.ts. stripeWebhook; processStripeEvent.',
-      'S9':'stripe-commerce.ts; checkout-lifecycle.test.mjs.',
-      'S10':'readers.ts. Sessions, orders and entitlement query.',
-      'S11':'lulu-direct.ts. saveLuluProduct; README_PAYMENTS.md.',
-      'S12':'Operations router. Import handlers; normalizeSalesRow.',
-      'S13':'Operations router. Author scope; portal-auth.test.mjs.',
-      'S14':'Operations router. Publication packages; migration 0004.',
-      'S15':'RightsCatalogPage.tsx; locales.ts; rights-taxonomy.ts.',
-      'S16':'Five-day build and publishing outcome: Sarah Mackenzie Walsh.',
-      'S17':'README.md; check-static-covers.mjs; cover upload handler.',
-    }
-    for source in sources:
-        if source['id'] not in short:
-            short[source['id']]=source['label']+'. '+', '.join(source.get('symbols',[])[:2])+'.'
-    small(c,'SOURCE REGISTER',M,top,8,TEAL,tracking=.6)
-    y0=top+18
-    split=(len(sources)+1)//2
-    bottoms=[]
-    for col,group in enumerate([sources[:split],sources[split:]]):
-        x=M+col*(COL+GAP);y=y0
-        for source in group:
-            text=source['id'][1:]+'. '+short[source['id']]
-            y=pdraw(c,text,x,y,COL,'note',False)+5
-        bottoms.append(y)
-    return max(bottoms)
+def closing_art(c,top,bottom=736):
+    artwork=ImageReader(str(ART/'publishing-architecture-analogy.jpg'))
+    iw,ih=artwork.getSize()
+    scale=min(CW/iw,(bottom-top)/ih)
+    width,height=iw*scale,ih*scale
+    c.drawImage(artwork,M+(CW-width)/2,H-bottom,width=width,height=height)
+    return bottom
 
 def compose():
     data=json.loads((SOURCE/'manuscript.json').read_text())
@@ -231,7 +198,7 @@ def compose():
     for i,page in enumerate(data['pages']):
         header(c,i+1,page['kicker'])
         t=title(c,page['title'],cover=i==0)
-        t=pdraw(c,page['deck'],M,t+11,CW,'deck',False)+17
+        t=pdraw(c,page['deck'],M,t+11,CW,'deck')+17
         figure_top=t
         paragraphs=page['paragraphs'][:]
         caption=''
@@ -280,19 +247,14 @@ def compose():
             t=plate(i,'authenticated-workspaces.pdf',t,205)
             caption='Account status, role and author assignments are read again on subsequent authenticated requests.'
         if caption:
-            t=pdraw(c,caption,M,t+7,CW,'caption',False)+13
+            t=pdraw(c,caption,M,t+7,CW,'caption')+13
         else:
             t+=18
         if i==9:
-            # Keep concise engineering references beside the final architecture assessment.
-            body_bottom=columns(c,paragraphs,t,bottom=493)
-            refs_bottom=source_register(c,max(body_bottom+12,500),data['sources'])
-            if refs_bottom>731:raise ValueError(f'Source register overflow: {refs_bottom}')
-            end=refs_bottom
+            body_bottom=columns(c,paragraphs,t,bottom=472)
+            end=closing_art(c,body_bottom+14)
         else:
-            # Pack real prose into the available text area; never enlarge the type to manufacture pages.
-            end=columns(c,paragraphs,t,bottom=719)
-            source_line(c,page['source_ids'])
+            end=columns(c,paragraphs,t)
         report.append({'page':i+1,'title':page['title'],'figure_top':round(figure_top,1),'text_top':round(t,1),'content_bottom':round(end,1),'words':len(' '.join(paragraphs).split())})
         c.bookmarkPage(f'section-{i+1}')
         c.addOutlineEntry(page['title'],f'section-{i+1}',level=0,closed=False)
