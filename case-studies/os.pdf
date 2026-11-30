@@ -1,0 +1,331 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 10 /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3138 >>
+stream
+0.99 0.985 0.97 rg 0 0 612 792 re f
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 62 750 Tm (SARAH MACKENZIE WALSH  /  ENGINEERING CASE STUDIES) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 737 m 550 737 l S
+0.12 0.33 0.36 rg BT /F3 11 Tf 0.000 Tw 1 0 0 1 62 712 Tm (LAPLACIANOS) Tj ET
+0.10 0.16 0.22 rg BT /F2 24 Tf 0.000 Tw 1 0 0 1 62 674 Tm (Predictive state as an operating-system) Tj ET
+0.10 0.16 0.22 rg BT /F2 24 Tf 0.000 Tw 1 0 0 1 62 644 Tm (primitive) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.487 Tw 1 0 0 1 62 605 Tm (LaplacianOS embeds a typed temporal graph and hardware-state digital twin into its) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.517 Tw 1 0 0 1 62 585 Tm (operating architecture. Instead of treating telemetry solely as observations consumed) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 565 Tm (by external monitoring software, the system connects observations, uncertainty,) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 545 Tm (temporal dependencies and predictive signals to a substrate shared by system) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 525 Tm (control and protected services.) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 492 Tm (The architecture distinguishes operating-system prediction from SCCE's) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 472 Tm (knowledge-oriented cognition. Both may use graph, provenance, events and) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 452 Tm (capabilities, but their workloads and authority are different. Hardware prediction) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.592 Tw 1 0 0 1 62 432 Tm (should not inherit the latency of document processing. Heavy corpus operations and) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 412 Tm (prolonged prediction execute in protected userspace; bounded kernel operations) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 392 Tm (remain responsible for essential system behavior.) Tj ET
+0.91 0.94 0.93 rg 62 314 488 37 re f
+0.12 0.33 0.36 rg 62 314 4 37 re f
+0.12 0.33 0.36 rg BT /F3 10 Tf 0.000 Tw 1 0 0 1 76 328 Tm (01) Tj ET
+0.10 0.16 0.22 rg BT /F2 13 Tf 0.000 Tw 1 0 0 1 105 328 Tm (Hardware observations and graph state) Tj ET
+0.12 0.33 0.36 RG 0.6 w 306 314 m 306 299 l S
+0.91 0.94 0.93 rg 62 262 488 37 re f
+0.12 0.33 0.36 rg 62 262 4 37 re f
+0.12 0.33 0.36 rg BT /F3 10 Tf 0.000 Tw 1 0 0 1 76 276 Tm (02) Tj ET
+0.10 0.16 0.22 rg BT /F2 13 Tf 0.000 Tw 1 0 0 1 105 276 Tm (Bounded kernel predictive substrate) Tj ET
+0.12 0.33 0.36 RG 0.6 w 306 262 m 306 247 l S
+0.91 0.94 0.93 rg 62 210 488 37 re f
+0.12 0.33 0.36 rg 62 210 4 37 re f
+0.12 0.33 0.36 rg BT /F3 10 Tf 0.000 Tw 1 0 0 1 76 224 Tm (03) Tj ET
+0.10 0.16 0.22 rg BT /F2 13 Tf 0.000 Tw 1 0 0 1 105 224 Tm (Protected services and action policy) Tj ET
+0.35 0.42 0.46 rg BT /F2 10 Tf 0.000 Tw 1 0 0 1 62 198 Tm (Figure 1. Architectural responsibility map.) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 53 m 550 53 l S
+0.35 0.42 0.46 rg BT /F2 9 Tf 0.000 Tw 1 0 0 1 62 35 Tm (INDEPENDENT ENGINEERING  /  NOVEMBER 2026) Tj ET
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 505 35 Tm (01 / 10) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>  >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 1976 >>
+stream
+0.99 0.985 0.97 rg 0 0 612 792 re f
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 62 750 Tm (SARAH MACKENZIE WALSH  /  ENGINEERING CASE STUDIES) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 737 m 550 737 l S
+0.12 0.33 0.36 rg BT /F3 11 Tf 0.000 Tw 1 0 0 1 62 712 Tm (LAPLACIANOS) Tj ET
+0.10 0.16 0.22 rg BT /F2 24 Tf 0.000 Tw 1 0 0 1 62 674 Tm (Boot and protected execution) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 635 Tm (The repository describes a custom UEFI loader, kernel, native ring-3 services,) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.283 Tw 1 0 0 1 62 615 Tm (compositor, applications and SDKs. The loader transfers typed boot information to the) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.402 Tw 1 0 0 1 62 595 Tm (kernel. The kernel owns scheduling, memory, IPC, capabilities, drivers and bounded) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 575 Tm (graph mutation; userspace services implement higher-level graph, model,) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 555 Tm (training and artifact operations.) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.880 Tw 1 0 0 1 62 522 Tm (That separation is essential to the predictive thesis. A graph-native system does not) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 502 Tm (benefit from placing every computational task in privileged execution. Protected) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 2.352 Tw 1 0 0 1 62 482 Tm (services can fail or take longer without making the whole kernel's scheduling path) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.067 Tw 1 0 0 1 62 462 Tm (depend on their response. The portfolio reports operation on x86-64 and AArch64; this) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 442 Tm (review did not boot either target.) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 53 m 550 53 l S
+0.35 0.42 0.46 rg BT /F2 9 Tf 0.000 Tw 1 0 0 1 62 35 Tm (INDEPENDENT ENGINEERING  /  NOVEMBER 2026) Tj ET
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 505 35 Tm (02 / 10) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>  >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 1914 >>
+stream
+0.99 0.985 0.97 rg 0 0 612 792 re f
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 62 750 Tm (SARAH MACKENZIE WALSH  /  ENGINEERING CASE STUDIES) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 737 m 550 737 l S
+0.12 0.33 0.36 rg BT /F3 11 Tf 0.000 Tw 1 0 0 1 62 712 Tm (LAPLACIANOS) Tj ET
+0.10 0.16 0.22 rg BT /F2 24 Tf 0.000 Tw 1 0 0 1 62 674 Tm (Address-space ownership) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.441 Tw 1 0 0 1 62 635 Tm (The inspected x86-64 address-space implementation assigns a protected task its own) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.745 Tw 1 0 0 1 62 615 Tm (PML4, copies the supervisor-only kernel identity mapping and reserves a private user) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.328 Tw 1 0 0 1 62 595 Tm (slot. It uses 4 KiB pages, ELF segment permissions, explicit virtual memory areas and) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 575 Tm (a bounded stack region. Dropping an address space releases frames it owns.) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.071 Tw 1 0 0 1 62 542 Tm (Ownership is an operational invariant, not simply a Rust language feature. A process) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.091 Tw 1 0 0 1 62 522 Tm (must not accidentally inherit another process's mutable user mapping, and failed image) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.307 Tw 1 0 0 1 62 502 Tm (loading must not strand committed frames. Guard pages and explicit virtual memory) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.850 Tw 1 0 0 1 62 482 Tm (ranges clarify where stack growth or mapping operations can occur. These details are) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 462 Tm (the foundations on which higher-level predictive services depend.) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 53 m 550 53 l S
+0.35 0.42 0.46 rg BT /F2 9 Tf 0.000 Tw 1 0 0 1 62 35 Tm (INDEPENDENT ENGINEERING  /  NOVEMBER 2026) Tj ET
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 505 35 Tm (03 / 10) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>  >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 1962 >>
+stream
+0.99 0.985 0.97 rg 0 0 612 792 re f
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 62 750 Tm (SARAH MACKENZIE WALSH  /  ENGINEERING CASE STUDIES) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 737 m 550 737 l S
+0.12 0.33 0.36 rg BT /F3 11 Tf 0.000 Tw 1 0 0 1 62 712 Tm (LAPLACIANOS) Tj ET
+0.10 0.16 0.22 rg BT /F2 24 Tf 0.000 Tw 1 0 0 1 62 674 Tm (Networking under kernel constraints) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.058 Tw 1 0 0 1 62 635 Tm (The TCP module defines a bounded table of 16 connections, 4 KiB receive buffers and) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 615 Tm (an advertised 4096-byte window. It implements connection establishment, data) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.224 Tw 1 0 0 1 62 595 Tm (transfer, teardown, listening, acceptance and retransmission ticks. An interrupt-aware) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 575 Tm (locking helper is used in the x86-64 kernel path.) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 542 Tm (The fixed resource dimensions make the allocation policy visible. A constrained) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 522 Tm (kernel can reason about maximum connection-table memory without relying on) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 502 Tm (unbounded heap growth. The resulting capacity is not appropriate for every) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.462 Tw 1 0 0 1 62 482 Tm (deployment, but that is a measurable tradeoff rather than a hidden allocation failure.) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 462 Tm (TCP state progression is an independent engineering) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 442 Tm (responsibility from graph cognition.) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 53 m 550 53 l S
+0.35 0.42 0.46 rg BT /F2 9 Tf 0.000 Tw 1 0 0 1 62 35 Tm (INDEPENDENT ENGINEERING  /  NOVEMBER 2026) Tj ET
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 505 35 Tm (04 / 10) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>  >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 1869 >>
+stream
+0.99 0.985 0.97 rg 0 0 612 792 re f
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 62 750 Tm (SARAH MACKENZIE WALSH  /  ENGINEERING CASE STUDIES) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 737 m 550 737 l S
+0.12 0.33 0.36 rg BT /F3 11 Tf 0.000 Tw 1 0 0 1 62 712 Tm (LAPLACIANOS) Tj ET
+0.10 0.16 0.22 rg BT /F2 24 Tf 0.000 Tw 1 0 0 1 62 674 Tm (Typed temporal graph) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 635 Tm (The graph substrate models nodes and edges with typed relationships, temporal) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.741 Tw 1 0 0 1 62 615 Tm (attenuation, provenance, causal evidence and predictive telemetry. This places system) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.631 Tw 1 0 0 1 62 595 Tm (observations within a relational model of hardware and software activity rather than) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 575 Tm (reducing all telemetry to unrelated scalar counters.) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 2.198 Tw 1 0 0 1 62 542 Tm (A temperature reading is a measurement of a sensor in a particular subsystem at a) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.973 Tw 1 0 0 1 62 522 Tm (particular time. Its relation to a clock domain or power rail gives it context. Typed) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 502 Tm (relationships preserve that context while temporal attenuation distinguishes recent) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.287 Tw 1 0 0 1 62 482 Tm (support from older evidence. The graph is an operating-system representation of itself,) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 462 Tm (not merely an external visualization of its logs.) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 53 m 550 53 l S
+0.35 0.42 0.46 rg BT /F2 9 Tf 0.000 Tw 1 0 0 1 62 35 Tm (INDEPENDENT ENGINEERING  /  NOVEMBER 2026) Tj ET
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 505 35 Tm (05 / 10) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>  >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 2123 >>
+stream
+0.99 0.985 0.97 rg 0 0 612 792 re f
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 62 750 Tm (SARAH MACKENZIE WALSH  /  ENGINEERING CASE STUDIES) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 737 m 550 737 l S
+0.12 0.33 0.36 rg BT /F3 11 Tf 0.000 Tw 1 0 0 1 62 712 Tm (LAPLACIANOS) Tj ET
+0.10 0.16 0.22 rg BT /F2 24 Tf 0.000 Tw 1 0 0 1 62 674 Tm (Fixed-point predictive mathematics) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.293 Tw 1 0 0 1 62 635 Tm (The digital twin source declares 32 sensors, 128 observations per sensor, 16 histogram) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.033 Tw 1 0 0 1 62 615 Tm (bins and an eight-step prediction horizon. Its exponential smoothing coefficient is) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 595 Tm (6554 in 16.16 fixed point, approximately 0.1. The error smoothing coefficient is) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 575 Tm (13107, approximately 0.2. Fixed-point arithmetic aligns predictive values with) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 555 Tm (the graph's weight representation.) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 2.694 Tw 1 0 0 1 62 522 Tm (The smoothing recurrence gives a new sample a defined influence on the running) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.206 Tw 1 0 0 1 62 502 Tm (estimate. Fixed-point representation replaces an implicit floating-point policy with) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 482 Tm (explicit scale and quantization. A reviewer must consider overflow, signed) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 462 Tm (representation and rounding at each operation. The numerical choice is valuable) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.835 Tw 1 0 0 1 62 442 Tm (because it is testable and fits a bounded kernel data model, not because fixed point) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 422 Tm (is universally more accurate.) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 53 m 550 53 l S
+0.35 0.42 0.46 rg BT /F2 9 Tf 0.000 Tw 1 0 0 1 62 35 Tm (INDEPENDENT ENGINEERING  /  NOVEMBER 2026) Tj ET
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 505 35 Tm (06 / 10) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>  >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 2014 >>
+stream
+0.99 0.985 0.97 rg 0 0 612 792 re f
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 62 750 Tm (SARAH MACKENZIE WALSH  /  ENGINEERING CASE STUDIES) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 737 m 550 737 l S
+0.12 0.33 0.36 rg BT /F3 11 Tf 0.000 Tw 1 0 0 1 62 712 Tm (LAPLACIANOS) Tj ET
+0.10 0.16 0.22 rg BT /F2 24 Tf 0.000 Tw 1 0 0 1 62 674 Tm (Uncertainty, drift and causality) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 635 Tm (The digital twin distinguishes timestamped observations, smoothed values,) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 615 Tm (observed-state histograms, prediction intervals, support and measured prediction) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 595 Tm (errors. Its documentation connects spectral analysis, CUSUM and lagged causal) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.714 Tw 1 0 0 1 62 575 Tm (mechanisms to hardware-state prediction. The Fiedler drift threshold is expressed in) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 555 Tm (the same fixed-point representation.) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.213 Tw 1 0 0 1 62 522 Tm (For a conventional undirected weighted Laplacian, the second-smallest eigenvalue) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 2.590 Tw 1 0 0 1 62 502 Tm (characterizes algebraic connectivity. Tracking a spectral change can be useful in a) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.427 Tw 1 0 0 1 62 482 Tm (graph of coupled subsystems, but the interpretation of a thermal or scheduling event) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.463 Tw 1 0 0 1 62 462 Tm (depends on the model and observed evidence. A lagged dependency likewise supports) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 442 Tm (a predictive hypothesis without independently proving a physical cause.) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 53 m 550 53 l S
+0.35 0.42 0.46 rg BT /F2 9 Tf 0.000 Tw 1 0 0 1 62 35 Tm (INDEPENDENT ENGINEERING  /  NOVEMBER 2026) Tj ET
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 505 35 Tm (07 / 10) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>  >> /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Length 2011 >>
+stream
+0.99 0.985 0.97 rg 0 0 612 792 re f
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 62 750 Tm (SARAH MACKENZIE WALSH  /  ENGINEERING CASE STUDIES) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 737 m 550 737 l S
+0.12 0.33 0.36 rg BT /F3 11 Tf 0.000 Tw 1 0 0 1 62 712 Tm (LAPLACIANOS) Tj ET
+0.10 0.16 0.22 rg BT /F2 24 Tf 0.000 Tw 1 0 0 1 62 674 Tm (Authority and predictive control) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.004 Tw 1 0 0 1 62 635 Tm (A predictor estimates future state; an operating-system control path decides whether an) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.700 Tw 1 0 0 1 62 615 Tm (action is admissible. The documented system design proposes bounded and reversible) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 1.257 Tw 1 0 0 1 62 595 Tm (actions from telemetry forecasts while retaining capability and execution boundaries.) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 575 Tm (Heavy computation does not acquire control authority merely because it) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 555 Tm (generated a confident prediction.) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.386 Tw 1 0 0 1 62 522 Tm (This distinction is central to operating-system reliability. A false positive in prediction) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.651 Tw 1 0 0 1 62 502 Tm (should not become an unbounded kernel operation. A bounded action can be assessed) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.570 Tw 1 0 0 1 62 482 Tm (against subsequent telemetry and error measurements, while provenance preserves the) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.433 Tw 1 0 0 1 62 462 Tm (reasoning context. The architecture separates the cost of observation, computation and) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 442 Tm (actuation so each can be examined independently.) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 53 m 550 53 l S
+0.35 0.42 0.46 rg BT /F2 9 Tf 0.000 Tw 1 0 0 1 62 35 Tm (INDEPENDENT ENGINEERING  /  NOVEMBER 2026) Tj ET
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 505 35 Tm (08 / 10) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>  >> /Contents 20 0 R >>
+endobj
+22 0 obj
+<< /Length 1992 >>
+stream
+0.99 0.985 0.97 rg 0 0 612 792 re f
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 62 750 Tm (SARAH MACKENZIE WALSH  /  ENGINEERING CASE STUDIES) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 737 m 550 737 l S
+0.12 0.33 0.36 rg BT /F3 11 Tf 0.000 Tw 1 0 0 1 62 712 Tm (LAPLACIANOS) Tj ET
+0.10 0.16 0.22 rg BT /F2 24 Tf 0.000 Tw 1 0 0 1 62 674 Tm (Native services and validation) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 635 Tm (The repository identifies graphd, modeld, trainerd, artifactsd, sysd, service) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 2.162 Tw 1 0 0 1 62 615 Tm (management, networking and compositor services, with application, UI, GL, graph,) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.229 Tw 1 0 0 1 62 595 Tm (tool and WASM SDKs. It includes a GLSL interpreter and native application surfaces.) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 575 Tm (The project documents cargo checks, a verification script and an) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 555 Tm (x86-64 QEMU boot workflow.) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.741 Tw 1 0 0 1 62 522 Tm (Build success, successful boot, service operation and numerical validation are distinct) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 502 Tm (evidence categories. The source README explicitly rejects an obsolete) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 482 Tm (Walsh-Hadamard interpretation and requires mathematical implementations to be) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 2.880 Tw 1 0 0 1 62 462 Tm (traceable to their source equations and independent validation. This is particularly) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 442 Tm (important for a system that connects mathematical operators to operating behavior.) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 53 m 550 53 l S
+0.35 0.42 0.46 rg BT /F2 9 Tf 0.000 Tw 1 0 0 1 62 35 Tm (INDEPENDENT ENGINEERING  /  NOVEMBER 2026) Tj ET
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 505 35 Tm (09 / 10) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>  >> /Contents 22 0 R >>
+endobj
+24 0 obj
+<< /Length 2122 >>
+stream
+0.99 0.985 0.97 rg 0 0 612 792 re f
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 62 750 Tm (SARAH MACKENZIE WALSH  /  ENGINEERING CASE STUDIES) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 737 m 550 737 l S
+0.12 0.33 0.36 rg BT /F3 11 Tf 0.000 Tw 1 0 0 1 62 712 Tm (LAPLACIANOS) Tj ET
+0.10 0.16 0.22 rg BT /F2 24 Tf 0.000 Tw 1 0 0 1 62 674 Tm (Leadership implications) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 635 Tm (LaplacianOS's distinctive contribution is the integration of an explicit predictive) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 615 Tm (representation of system state into a capability-oriented operating architecture. It) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 595 Tm (combines low-level facilities with a relational computational substrate while) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 575 Tm (separating machine prediction from knowledge cognition. The result is a) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 555 Tm (systems-engineering argument about where prediction should live.) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.310 Tw 1 0 0 1 62 522 Tm (The architecture can be assessed without claiming every predictive mechanism is) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 502 Tm (mathematically novel. Its integration changes the information available to system) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.079 Tw 1 0 0 1 62 482 Tm (services and the way decisions can be traced. The strongest demonstration would) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 462 Tm (connect a controlled hardware observation, graph transition, prediction interval,) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 3.500 Tw 1 0 0 1 62 442 Tm (proposed action and measured outcome while preserving the system's) Tj ET
+0.10 0.16 0.22 rg BT /F1 14 Tf 0.000 Tw 1 0 0 1 62 422 Tm (resource and privilege boundaries.) Tj ET
+0.12 0.33 0.36 RG 0.6 w 62 53 m 550 53 l S
+0.35 0.42 0.46 rg BT /F2 9 Tf 0.000 Tw 1 0 0 1 62 35 Tm (INDEPENDENT ENGINEERING  /  NOVEMBER 2026) Tj ET
+0.12 0.33 0.36 rg BT /F3 9 Tf 0.000 Tw 1 0 0 1 505 35 Tm (10 / 10) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>  >> /Contents 24 0 R >>
+endobj
+26 0 obj
+<< /Title (LaplacianOS - Predictive state as an operating-system primitive) /Author (Sarah Mackenzie Walsh) /Subject (Independent engineering case study) >>
+endobj
+xref
+0 27
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000184 00000 n 
+0000000256 00000 n 
+0000000326 00000 n 
+0000000401 00000 n 
+0000003591 00000 n 
+0000003738 00000 n 
+0000005766 00000 n 
+0000005913 00000 n 
+0000007880 00000 n 
+0000008029 00000 n 
+0000010044 00000 n 
+0000010193 00000 n 
+0000012115 00000 n 
+0000012264 00000 n 
+0000014440 00000 n 
+0000014589 00000 n 
+0000016656 00000 n 
+0000016805 00000 n 
+0000018869 00000 n 
+0000019018 00000 n 
+0000021063 00000 n 
+0000021212 00000 n 
+0000023387 00000 n 
+0000023536 00000 n 
+trailer
+<< /Size 27 /Root 1 0 R /Info 26 0 R >>
+startxref
+23709
+%%EOF

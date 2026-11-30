@@ -36,8 +36,6 @@ if (isRiskLabRoute(new URLSearchParams(location.search))) {
       resumeInert = [];
       resumeButton?.focus();
     });
-    const deepDive = await import("./portfolio-deep-dive.js?v=1");
-    deepDive.installDeepDives();
     const button = document.getElementById("publications-button");
     button?.addEventListener("click", () => {
       void import("./portfolio-publications.js?v=2").then(module => module.openPublications()).catch(error => console.error("Publications unavailable", error));
