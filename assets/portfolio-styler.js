@@ -14,6 +14,24 @@ export const portfolioStyles = {
     "marginBlock": "0",
     "padding": "clamp(1rem,2vw,1.6rem)"
   },
+  "aboutProse": {
+    "display": "flow-root",
+    "minWidth": 0,
+    "& > ui-typography + ui-typography": {"marginTop": "1.1rem"}
+  },
+  "aboutPortrait": {
+    "display": "block",
+    "float": "left",
+    "width": "clamp(7rem, 13vw, 9.375rem)",
+    "height": "auto",
+    "margin": "0.35rem 1.4rem 0.65rem 0",
+    "borderRadius": "0.3rem",
+    "@media (max-width: 520px)": {
+      "width": "6rem",
+      "marginRight": "1rem",
+      "marginBottom": "0.4rem"
+    }
+  },
   "aboutHeading": {
     "display": "block",
     "fontFamily": "Parisienne, 'Segoe Script', cursive",

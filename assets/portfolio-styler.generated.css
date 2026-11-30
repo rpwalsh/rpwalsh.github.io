@@ -8,6 +8,18 @@
 .portfolio-aboutPanel-1umki5w{box-shadow:none}
 .portfolio-aboutPanel-1k15ff6{margin-block:0}
 .portfolio-aboutPanel-pj35af{padding:clamp(1rem,2vw,1.6rem)}
+.portfolio-aboutProse-13z4d0k{display:flow-root}
+.portfolio-aboutProse-1kp1fs5{min-width:0}
+.portfolio-aboutProse-1rihtbz > ui-typography + ui-typography{margin-top:1.1rem}
+.portfolio-aboutPortrait-tuo7q{display:block}
+.portfolio-aboutPortrait-1q944ai{float:left}
+.portfolio-aboutPortrait-ohdz7d{width:clamp(7rem, 13vw, 9.375rem)}
+.portfolio-aboutPortrait-f2rdxn{height:auto}
+.portfolio-aboutPortrait-ilbs9b{margin:0.35rem 1.4rem 0.65rem 0}
+.portfolio-aboutPortrait-1ci0zas{border-radius:0.3rem}
+@media (max-width: 520px){.portfolio-aboutPortrait-n4zy8s{width:6rem}}
+@media (max-width: 520px){.portfolio-aboutPortrait-43m6dd{margin-right:1rem}}
+@media (max-width: 520px){.portfolio-aboutPortrait-1suwi8h{margin-bottom:0.4rem}}
 .portfolio-aboutHeading-tuo7q{display:block}
 .portfolio-aboutHeading-udohbh{font-family:Parisienne, 'Segoe Script', cursive}
 .portfolio-aboutHeading-1h6cysx{--_size:clamp(3rem,5vw,5rem)}

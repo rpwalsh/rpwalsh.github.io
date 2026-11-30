@@ -1,0 +1,68 @@
+{
+  "captured_date_utc": "2026-11-30",
+  "site": "Stay Practiced",
+  "method": "Authentic screenshots from production Chrome browser, no DOM/CSS edits or injected fixtures. JPEG bytes preserved from browser screenshot.",
+  "viewport_css": {
+    "width": 1363,
+    "height": 936
+  },
+  "clip_css_document": {
+    "x": 0,
+    "y": 0,
+    "width": 1360,
+    "height": 850
+  },
+  "scroll": {
+    "x": 0,
+    "y": 0
+  },
+  "appearance": "Site default dark appearance",
+  "readiness": "Loaded page state and fonts verified; live daily challenge completed its test run.",
+  "pointer": "Parked in footer outside capture region; no cursor halo.",
+  "recommended_order": [
+    "staypracticed-learning-catalog.jpg",
+    "staypracticed-curriculum-flow.jpg",
+    "staypracticed-tests-passing.jpg"
+  ],
+  "images": [
+    {
+      "file": "staypracticed-learning-catalog.jpg",
+      "url": "https://staypracticed.com/catalog",
+      "title": "Learning catalog with topic search and learning-path categories",
+      "alt": "Stay Practiced learning catalog with topic filters and programming learning paths.",
+      "state": "Production catalog at initial scroll; fully loaded; no content edits.",
+      "dimensions": [
+        1360,
+        850
+      ],
+      "bytes": 119065,
+      "sha256": "dd3c29fd1df2043629d29edd3b50a96b0e827f228ad768383b92a6782e5c2523"
+    },
+    {
+      "file": "staypracticed-curriculum-flow.jpg",
+      "url": "https://staypracticed.com/curriculum",
+      "title": "JavaScript unit activity flow",
+      "alt": "Stay Practiced JavaScript curriculum showing reading, theory, guided coding, tests and independent practice.",
+      "state": "Default JavaScript Unit 1 activity view; public course map; companion-book notice dismissed through UI.",
+      "dimensions": [
+        1360,
+        850
+      ],
+      "bytes": 93422,
+      "sha256": "d22a5e5784d0e10888fe9d38c1f78dd73238be60627439b307c844fefd6392cb"
+    },
+    {
+      "file": "staypracticed-tests-passing.jpg",
+      "url": "https://staypracticed.com/daily-challenge",
+      "title": "Daily coding challenge with verified passing tests",
+      "alt": "Stay Practiced daily JavaScript challenge with the corrected source editor and all 45 tests passing.",
+      "state": "Solved the actual November 30, 2026 public challenge through the normal editor. Only changed heap start line from let node = div(size(a), 2) + 1 - offset; to let node = div(size(a), 2) - 1 - offset;. Ran the actual unchanged tests and observed 45 passed, 0 failed and Checks passed. No DOM injection, test edits or fabricated result/history.",
+      "dimensions": [
+        1360,
+        850
+      ],
+      "bytes": 126103,
+      "sha256": "ce48d8d2c59b7de0a05c1479d24be6723d5ec8860fcf7752f931567fa3d56559"
+    }
+  ]
+}
