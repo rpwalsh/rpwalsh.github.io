@@ -52,6 +52,14 @@ export const portfolioStyles = {
     "--_color": "#ffffff",
     "color": "#ffffff"
   },
+  "risklabIvoryHeading": {
+    "--_color": "#d9c5a7",
+    "color": "#d9c5a7"
+  },
+  "risklabWhiteText": {
+    "--_color": "#ffffff",
+    "color": "#ffffff"
+  },
   "root": {
     "&[data-portfolio-route=portfolio]": {
       "background": "#120f13",
