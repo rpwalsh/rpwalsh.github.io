@@ -348,6 +348,7 @@
 .portfolio-heroActions-1it77th::part(stack){width:100%}
 .portfolio-heroActions-143c9qp::part(stack){align-items:stretch}
 .portfolio-heroActions-t43ylq::part(stack){flex-wrap:wrap}
+.portfolio-heroActions-17q32xz :focus-visible{outline:none !important}
 .portfolio-heroActionLink-tuo7q{display:block}
 .portfolio-heroActionLink-1f4m0ss{flex:1 1 7.5rem}
 .portfolio-heroActionLink-1kp1fs5{min-width:0}
@@ -355,12 +356,14 @@
 .portfolio-heroActionLink-1ayezbf:hover span{background:rgba(var(--portfolio-action-rgb),.15)}
 .portfolio-heroActionLink-11j6kg2:hover span{box-shadow:0 0 18px rgba(var(--portfolio-action-rgb),.24), inset 0 0 12px rgba(var(--portfolio-action-rgb),.07)}
 .portfolio-heroActionLink-1u3mfoi:hover span{transform:translateY(-2px)}
-.portfolio-heroActionLink-1a6dhpp:focus-within{outline:none}
-.portfolio-heroActionLink-4rekzl:focus-within span{box-shadow:0 0 0 2px var(--portfolio-action-accent), 0 0 16px rgba(var(--portfolio-action-rgb),.24)}
+.portfolio-heroActionLink-17kzsyi:focus-within{outline:none !important}
+.portfolio-heroActionLink-1dhaf10:focus-within span{outline:none !important}
+.portfolio-heroActionLink-1f19rex:focus-within span{box-shadow:inset 0 0 0 1px var(--portfolio-action-accent), 0 0 12px rgba(var(--portfolio-action-rgb),.28)}
 .portfolio-heroActionLink-15n815r:active span{transform:translateY(0) scale(.98)}
 .portfolio-heroActionLink-1fy5szb:active span{background:rgba(var(--portfolio-action-rgb),.22)}
-.portfolio-heroActionLink-1itkixc::part(link):focus-visible{outline:none}
-.portfolio-heroActionLink-dlrt9e:focus-visible{outline:none}
+.portfolio-heroActionLink-1ac2tg1::part(link):focus-visible{outline:none !important}
+.portfolio-heroActionLink-1rcdd6k::part(link):focus-visible{box-shadow:none !important}
+.portfolio-heroActionLink-1les9gv:focus-visible{outline:none !important}
 .portfolio-heroButton-24kze8{display:flex}
 .portfolio-heroButton-1f4m0ss{flex:1 1 7.5rem}
 .portfolio-heroButton-1kp1fs5{min-width:0}
@@ -387,8 +390,12 @@
 .portfolio-heroButton-1lzwv26::part(button):hover{transform:translateY(-2px)}
 .portfolio-heroButton-g9pjd::part(button):active{transform:translateY(0) scale(.98)}
 .portfolio-heroButton-1b4ubg1::part(button):active{background:rgba(var(--portfolio-action-rgb),.22)}
-.portfolio-heroButton-3y9xmw::part(button):focus-visible{outline:none}
-.portfolio-heroButton-1as8ezk::part(button):focus-visible{box-shadow:0 0 0 2px var(--portfolio-action-accent), 0 0 16px rgba(var(--portfolio-action-rgb),.24)}
+.portfolio-heroButton-1o30s91::part(button):focus-visible{outline:none !important}
+.portfolio-heroButton-lomb4o::part(button):focus-visible{box-shadow:inset 0 0 0 1px var(--portfolio-action-accent), 0 0 12px rgba(var(--portfolio-action-rgb),.28)}
+.portfolio-heroButton-1les9gv:focus-visible{outline:none !important}
+.portfolio-heroButton-17kzsyi:focus-within{outline:none !important}
+.portfolio-heroButton-o9app6:focus-within::part(button){outline:none !important}
+.portfolio-heroButton-15hcbop:focus-within::part(button){box-shadow:inset 0 0 0 1px var(--portfolio-action-accent), 0 0 12px rgba(var(--portfolio-action-rgb),.28)}
 .portfolio-publicationDialog-1wle51v{--ui-color-surface:#1c181e}
 .portfolio-publicationDialog-5d1ju7::part(dialog){width:min(90vw, 1160px) !important}
 .portfolio-publicationDialog-q0z61q::part(dialog){max-height:88dvh}

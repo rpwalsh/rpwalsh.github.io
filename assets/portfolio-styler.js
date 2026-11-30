@@ -558,6 +558,9 @@ export const portfolioStyles = {
       "width": "100%",
       "alignItems": "stretch",
       "flexWrap": "wrap"
+    },
+    "& :focus-visible": {
+      "outline": "none !important"
     }
   },
   "heroActionLink": {
@@ -573,9 +576,10 @@ export const portfolioStyles = {
       }
     },
     "&:focus-within": {
-      "outline": "none",
+      "outline": "none !important",
       "& span": {
-        "boxShadow": "0 0 0 2px var(--portfolio-action-accent), 0 0 16px rgba(var(--portfolio-action-rgb),.24)"
+        "outline": "none !important",
+        "boxShadow": "inset 0 0 0 1px var(--portfolio-action-accent), 0 0 12px rgba(var(--portfolio-action-rgb),.28)"
       }
     },
     "&:active": {
@@ -585,10 +589,11 @@ export const portfolioStyles = {
       }
     },
     "&::part(link):focus-visible": {
-      "outline": "none"
+      "outline": "none !important",
+      "boxShadow": "none !important"
     },
     "&:focus-visible": {
-      "outline": "none"
+      "outline": "none !important"
     }
   },
   "heroButton": {
@@ -625,8 +630,18 @@ export const portfolioStyles = {
       "background": "rgba(var(--portfolio-action-rgb),.22)"
     },
     "&::part(button):focus-visible": {
-      "outline": "none",
-      "boxShadow": "0 0 0 2px var(--portfolio-action-accent), 0 0 16px rgba(var(--portfolio-action-rgb),.24)"
+      "outline": "none !important",
+      "boxShadow": "inset 0 0 0 1px var(--portfolio-action-accent), 0 0 12px rgba(var(--portfolio-action-rgb),.28)"
+    },
+    "&:focus-visible": {
+      "outline": "none !important"
+    },
+    "&:focus-within": {
+      "outline": "none !important",
+      "&::part(button)": {
+        "outline": "none !important",
+        "boxShadow": "inset 0 0 0 1px var(--portfolio-action-accent), 0 0 12px rgba(var(--portfolio-action-rgb),.28)"
+      }
     }
   },
   "publicationDialog": {
