@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img" aria-labelledby="title">
+<title id="title">DispatchLayer: retained source quality and predictive numeric validation</title>
+<rect x="0" y="0" width="1064" height="450" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">SOURCE QUALITY AND NUMERIC VALIDITY ARE EXPLICIT CONTRACTS</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="88" fill="#285A70" font-family="DejaVu Sans" font-size="24" font-weight="700" text-anchor="start">TelemetrySample</text>
+<text x="578" y="88" fill="#7C4A64" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start">SignalState.normalize()</text>
+<line x1="548" y1="76" x2="548" y2="399" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="119" fill="#285A70" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">source_id</text>
+<text x="300" y="119" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">string</text>
+<text x="26" y="145" fill="#285A70" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">channel_id</text>
+<text x="300" y="145" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">string</text>
+<text x="26" y="171" fill="#285A70" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">asset_id</text>
+<text x="300" y="171" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">string or null</text>
+<text x="26" y="197" fill="#285A70" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">timestamp_utc</text>
+<text x="300" y="197" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">datetime</text>
+<text x="26" y="223" fill="#285A70" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">value</text>
+<text x="300" y="223" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">scalar or null</text>
+<text x="26" y="249" fill="#285A70" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">unit</text>
+<text x="300" y="249" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">string or null</text>
+<text x="26" y="275" fill="#285A70" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">quality</text>
+<text x="300" y="275" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Quality</text>
+<text x="26" y="301" fill="#285A70" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">source_timestamp_utc</text>
+<text x="300" y="301" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">datetime or null</text>
+<text x="26" y="327" fill="#285A70" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">ingest_timestamp_utc</text>
+<text x="300" y="327" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">datetime</text>
+<text x="26" y="353" fill="#285A70" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">tags</text>
+<text x="300" y="353" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">string map</text>
+<text x="26" y="379" fill="#285A70" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">audit_hash</text>
+<text x="300" y="379" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">generated if empty</text>
+<text x="578" y="121" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Registered numeric signals</text>
+<text x="578" y="158" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">None or a nonnumeric value</text>
+<text x="578" y="186" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">missing = true; confidence = 0</text>
+<line x1="578" y1="203" x2="1038" y2="203" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="578" y="232" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Outside the registered range</text>
+<text x="578" y="260" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">anomalous = true</text>
+<text x="578" y="287" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">confidence = min(current, 0.3)</text>
+<line x1="578" y1="304" x2="1038" y2="304" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="578" y="333" fill="#7C4A64" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">Archive example: cloud_cover_pct</text>
+<text x="578" y="361" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">value = null; missing = true</text>
+<text x="578" y="389" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">confidence = 0</text>
+<line x1="26" y1="410" x2="1038" y2="410" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="439" fill="#285A70" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">Quality: GOOD · UNCERTAIN · BAD · MISSING · STALE</text>
+</svg>

@@ -6,6 +6,7 @@ export function installCaseStudyReader() {
     risklab: { title: "RiskLab", filename: "RiskLab_Engineering_Case_Study.pdf" },
     scce: { title: "SCCE", filename: "SCCE_Engineering_Case_Study.pdf" },
     laplacianos: { title: "LaplacianOS", filename: "LaplacianOS_Engineering_Case_Study.pdf" },
+    dispatch: { title: "DispatchLayer", filename: "DispatchLayer_Engineering_Case_Study.pdf" },
   };
   const triggers = [...document.querySelectorAll("[data-case-study]")].filter(trigger => cases[trigger.dataset.caseStudy]);
   const dialog = document.getElementById("case-study-dialog");

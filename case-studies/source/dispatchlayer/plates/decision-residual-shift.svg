@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img">
+<title>Residual mean shift and forecast correction</title><desc>Two separate worked computations. Baseline residuals -2,-1,0,1,2 percent and recent residuals 3,4,5 percent yield a 2.5298 standard deviation mean shift, medium risk and magnitude 0.843. Separately, a 100 MWh forecast receives -5 MWh historical and -10 MWh telemetry adjustments to become 85 MWh.</desc>
+<rect width="1064" height="450" fill="#fcfbf8"/>
+<text x="34.000" y="37.000" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">Separate correction from a regime shift</text>
+<text x="34.000" y="72.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Two worked calculations · residual percentages and forecast energy</text>
+<text x="34.000" y="111.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#285A70">MEAN-SHIFT DIAGNOSTIC</text>
+<line x1="677.000" y1="98.000" x2="677.000" y2="431.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="172.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Baseline</text>
+<line x1="167.000" y1="165.000" x2="632.000" y2="165.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<circle cx="218.667" cy="165.000" r="6" fill="#285A70" stroke="none" stroke-width="1"/>
+<circle cx="270.333" cy="165.000" r="6" fill="#285A70" stroke="none" stroke-width="1"/>
+<circle cx="322.000" cy="165.000" r="6" fill="#285A70" stroke="none" stroke-width="1"/>
+<circle cx="373.667" cy="165.000" r="6" fill="#285A70" stroke="none" stroke-width="1"/>
+<circle cx="425.333" cy="165.000" r="6" fill="#285A70" stroke="none" stroke-width="1"/>
+<line x1="322.000" y1="144.000" x2="322.000" y2="186.000" stroke="#285A70" stroke-width="2"/>
+<text x="322.000" y="137.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#285A70">mean 0</text>
+<text x="34.000" y="234.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Recent</text>
+<line x1="167.000" y1="227.000" x2="632.000" y2="227.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<circle cx="477.000" cy="227.000" r="6" fill="#7C4A64" stroke="none" stroke-width="1"/>
+<circle cx="528.667" cy="227.000" r="6" fill="#7C4A64" stroke="none" stroke-width="1"/>
+<circle cx="580.333" cy="227.000" r="6" fill="#7C4A64" stroke="none" stroke-width="1"/>
+<line x1="528.667" y1="206.000" x2="528.667" y2="248.000" stroke="#7C4A64" stroke-width="2"/>
+<text x="528.667" y="199.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#7C4A64">mean 4</text>
+<line x1="167.000" y1="269.000" x2="632.000" y2="269.000" stroke="#263944" stroke-width="1.5"/>
+<line x1="218.667" y1="269.000" x2="218.667" y2="275.000" stroke="#263944" stroke-width="1.5"/>
+<text x="218.667" y="301.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">-2%</text>
+<line x1="322.000" y1="269.000" x2="322.000" y2="275.000" stroke="#263944" stroke-width="1.5"/>
+<text x="322.000" y="301.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">0%</text>
+<line x1="425.333" y1="269.000" x2="425.333" y2="275.000" stroke="#263944" stroke-width="1.5"/>
+<text x="425.333" y="301.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">2%</text>
+<line x1="528.667" y1="269.000" x2="528.667" y2="275.000" stroke="#263944" stroke-width="1.5"/>
+<text x="528.667" y="301.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">4%</text>
+<line x1="632.000" y1="269.000" x2="632.000" y2="275.000" stroke="#263944" stroke-width="1.5"/>
+<text x="632.000" y="301.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">6%</text>
+<text x="34.000" y="331.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Δμ = 4.0 pp · baseline SD = 1.5811 pp</text>
+<rect x="34.000" y="351.000" width="149.000" height="30.000" fill="#285A70" opacity="0.12"/>
+<text x="109.000" y="373.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">NONE</text>
+<rect x="184.000" y="351.000" width="74.000" height="30.000" fill="#285A70" opacity="0.24"/>
+<text x="221.500" y="373.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">LOW</text>
+<rect x="259.000" y="351.000" width="224.000" height="30.000" fill="#B7893F" opacity="0.3"/>
+<text x="371.500" y="373.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">MEDIUM</text>
+<rect x="484.000" y="351.000" width="149.000" height="30.000" fill="#7C4A64" opacity="0.24"/>
+<text x="559.000" y="373.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">HIGH</text>
+<line x1="413.473" y1="382.000" x2="413.473" y2="394.000" stroke="#263944" stroke-width="2"/>
+<circle cx="413.473" cy="382.000" r="4" fill="#263944" stroke="none" stroke-width="1"/>
+<line x1="34.000" y1="381.000" x2="34.000" y2="386.000" stroke="#263944" stroke-width="1.5"/>
+<text x="34.000" y="413.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">0</text>
+<line x1="184.000" y1="381.000" x2="184.000" y2="386.000" stroke="#263944" stroke-width="1.5"/>
+<text x="184.000" y="413.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">1</text>
+<line x1="259.000" y1="381.000" x2="259.000" y2="386.000" stroke="#263944" stroke-width="1.5"/>
+<text x="259.000" y="413.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">1.5</text>
+<line x1="484.000" y1="381.000" x2="484.000" y2="386.000" stroke="#263944" stroke-width="1.5"/>
+<text x="484.000" y="413.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">3</text>
+<line x1="634.000" y1="381.000" x2="634.000" y2="386.000" stroke="#263944" stroke-width="1.5"/>
+<text x="634.000" y="413.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">4</text>
+<text x="34.000" y="443.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#285A70">2.5298 SD · medium · magnitude .843</text>
+<text x="713.000" y="111.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#285A70">ENERGY CORRECTION</text>
+<text x="713.000" y="153.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Raw forecast</text>
+<text x="1030.000" y="153.000" font-family="DejaVu Sans Mono" font-size="23" font-weight="400" text-anchor="end" fill="#263944">100 MWh</text>
+<line x1="713.000" y1="168.000" x2="1030.000" y2="168.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="713.000" y="200.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Historical mean</text>
+<text x="1030.000" y="200.000" font-family="DejaVu Sans Mono" font-size="24" font-weight="400" text-anchor="end" fill="#7C4A64">−5</text>
+<text x="713.000" y="228.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">−mean(4, 5, 6) MWh</text>
+<text x="713.000" y="270.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Telemetry term</text>
+<text x="1030.000" y="270.000" font-family="DejaVu Sans Mono" font-size="24" font-weight="400" text-anchor="end" fill="#7C4A64">−10</text>
+<text x="713.000" y="298.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">100 × (−20%) × .5</text>
+<line x1="713.000" y1="316.000" x2="1030.000" y2="316.000" stroke="#263944" stroke-width="1.5"/>
+<text x="713.000" y="358.000" font-family="DejaVu Sans Mono" font-size="33" font-weight="600" text-anchor="start" fill="#285A70">85.00 MWh</text>
+<text x="713.000" y="395.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">3 basis entries</text>
+<text x="713.000" y="424.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Reconciliation confidence .80</text>
+</svg>

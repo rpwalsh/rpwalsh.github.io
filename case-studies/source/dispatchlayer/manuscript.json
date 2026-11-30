@@ -1,0 +1,371 @@
+{
+  "title": "DispatchLayer — Renewable energy decisions",
+  "author": "Sarah Mackenzie Walsh",
+  "pages": [
+    {
+      "page": 1,
+      "kicker": "Architecture and operating decisions",
+      "title": "DispatchLayer\nRenewable energy decisions",
+      "deck": "An architecture case study in resource modeling, uncertainty, evidence and battery dispatch.",
+      "image": "case-studies/source/dispatchlayer/screens/dispatch-bands.jpg",
+      "image_crop": [
+        254,
+        145,
+        1095,
+        474
+      ],
+      "caption": "Figure 1. The application's retrospective bands view makes the daily solar profile visible. The central curve and surrounding envelope are computed from archived resource conditions.",
+      "paragraphs": [
+        "I built DispatchLayer to connect renewable resource history with decisions about generation, investigation and storage. A useful forecast has to survive several questions: what physical conditions produced it, how much uncertainty surrounds it, which evidence explains a deviation, and what action follows under the current operating constraints? The architecture keeps those questions close enough to answer together while preserving the meaning of each result.",
+        "The system combines a Python domain core, a FastAPI service and a Vue analytical workspace. Five years of hourly weather across ten solar and wind locations support replay, physical conversion and seasonal comparisons. Typed interaction records feed a compact site state. Forecasts retain their uncertainty components, recommendations use explicit ranking factors, and battery decisions return the energy and value calculations behind a target state of charge.",
+        "The engineering challenge is the transition between representations. Weather arrives as provider fields; a forecast speaks in power or energy; evidence carries a support weight; a dispatch policy reasons about storage limits and price. I made those boundaries explicit so a quantity can change form without silently changing its meaning. The numerical state remains available beside the resulting advice.",
+        "This study follows those boundaries from captured weather to an operating recommendation. The illustrations use the implemented equations and declared examples, while application captures show how the calculations are presented. Together they describe a renewable energy decision system whose intermediate work can be examined, reproduced and challenged."
+      ]
+    },
+    {
+      "page": 2,
+      "kicker": "System architecture",
+      "title": "One system, several questions",
+      "deck": "Four computational paths share domain contracts while retaining distinct inputs and units. Each has a clearly defined responsibility.",
+      "plate": "workspace-responsibility-ledger.pdf",
+      "caption": "Figure 2. The computation ledger separates physical power, seasonal comparison, predictive energy and storage policy. Each path has its own output contract and consumer.",
+      "paragraphs": [
+        "The physical forecast path answers a resource question: given weather and asset capacity, what power does the conversion model produce? It returns a central estimate and an uncertainty interval in kilowatts. Operations and the battery workspace consume this service. Portfolio aggregation can then combine site estimates and convert a stated power snapshot into energy over a selected duration. The service returns power before a consumer chooses its energy window, preserving the distinction between an instantaneous estimate and a duration-dependent quantity.",
+        "The seasonal analysis answers a historical question. The browser converts archived weather into modeled generation, groups the hourly results into calendar months and compares a training profile with a held-out year. Its diagnostic plots operate on that history. A monthly comparison, an hourly spectrum and a site forecast are therefore related views of the same resource, with distinct mathematical definitions.",
+        "The predictive site path answers a context question. It reduces typed local interactions into a compact state, evolves that state over a planning window, separates uncertainty terms, examines residual movement and produces ranked recommendations. Its response includes intermediate records. This interface makes the reduction itself inspectable: the consumer can see which context entered the forecast and how the resulting state affected the decision.",
+        "The battery service answers a policy question using generation, demand, price, capacity and present charge. It selects an ordered rule and returns a target with energy accounting. I kept this policy separate from resource conversion so its limits and economics remain independently legible. The resulting services share domain meaning while preserving the calculation and output contract each consumer needs."
+      ]
+    },
+    {
+      "page": 3,
+      "kicker": "Archive engineering",
+      "title": "Five years of replayable weather",
+      "deck": "Five years of weather remain usable under provider limits through a common hourly shape that preserves the fields actually supplied.",
+      "table": {
+        "headers": [
+          "Retained field",
+          "Unit",
+          "Meaning"
+        ],
+        "widths": [
+          181,
+          65,
+          282
+        ],
+        "row_padding": 18,
+        "rows": [
+          [
+            "Air temperature at 2 m",
+            "°C",
+            "Thermal context for modeled solar output"
+          ],
+          [
+            "Shortwave radiation",
+            "W/m²",
+            "Solar resource input"
+          ],
+          [
+            "Wind speed at 10 m",
+            "m/s",
+            "Available wind resource input"
+          ],
+          [
+            "Wind direction at 10 m",
+            "degrees",
+            "Directional context retained with the record"
+          ]
+        ]
+      },
+      "caption": "Table 1. The packaged NASA POWER history contains four weather arrays for each of ten locations: 43,824 hourly records per site across 2021–2025, including the leap day.",
+      "paragraphs": [
+        "Replay makes a weather-dependent system easier to investigate. A captured interval can be revisited with the same site, timestamps and resource values; model changes can then be compared against a stable input. DispatchLayer packages five solar locations and five wind locations into a common archive catalog. Across all ten sites, the five calendar years contain 438,240 hourly records.",
+        "The acquisition process handles a practical provider constraint. It requests and caches annual weather chunks, merges their time axes, and can switch to NASA POWER when the original hourly request reaches a provider limit. The fallback maps temperature, radiation, wind speed and direction into the shared field names. Timestamp keys are ordered, and the provider's missing-value sentinel becomes an explicit null. The fallback request uses UTC, and all four arrays share the same hourly index. The transformation establishes a stable relationship between the timestamp and each available resource value. Keeping that alignment in the captured data makes subsequent slicing and monthly grouping deterministic.",
+        "That choice preserves a usable history with a smaller field set. An absent hub-height wind measurement remains absent; the physical conversion can deliberately use available ten-metre wind. The archive does not gain cloud layers or higher-altitude measurements merely because a broader profile requested them. Consumers can inspect the available fields before choosing a calculation or showing a series.",
+        "The default long analysis window requests the trailing 43,800 hours. That selection begins on 2 January 2021, one day after the complete archive starts. Retaining both the full record count and the selected window matters for reproducibility: calendar aggregation depends on the records actually included. The same archive supports short telemetry replay, a monthly seasonal comparison and a seven-day spectral specimen without another provider request. Site identifiers connect the catalog, stored files and application selectors. A short-window inspection can therefore address the same location as a multi-year comparison. That continuity keeps data selection separate from the model that consumes it and makes the archive a shared input across the workspace."
+      ]
+    },
+    {
+      "page": 4,
+      "kicker": "Domain and telemetry contracts",
+      "title": "Keep the meaning with the value",
+      "deck": "Canonical measurements retain time, quality, unit and source identity. A separate numeric check determines how the predictor treats them.",
+      "plate": "workspace-tqv-contract.pdf",
+      "caption": "Figure 3. The telemetry contract retains source quality and timing. Predictive normalization separately evaluates whether a numeric input is missing or outside its known range.",
+      "paragraphs": [
+        "A value such as 750 is incomplete until its unit, channel, timestamp and source are known. DispatchLayer's telemetry record carries these fields together. Source time and ingest time are separate, tags retain asset context, and quality has explicit states including good, uncertain, bad, missing and stale. A downstream consumer can distinguish the measurement from the conditions under which it was received.",
+        "Provider quality and predictive usability answer different questions. The telemetry layer preserves the source's quality flag. Predictive normalization examines the numeric value against a known signal range and records its own flags and confidence adjustment. Missing values receive zero confidence, as do nonnumeric values in registered numeric signals; out-of-range values are marked anomalous and capped at 0.3. This creates two inspectable judgments about one input: what the source reported about its quality, and what the predictive range check concluded about its value.",
+        "The original value, unit, source and timestamp survive that assessment. This preserves the evidence needed to understand a surprising input. A confidence adjustment changes how the predictor should treat a record; it does not rewrite the reading into an apparently normal measurement. Keeping the two operations separate also allows a display to show the underlying value and its interpretation together.",
+        "The broader domain core applies the same discipline to weather samples, generation resources, market signals, asset telemetry and forecast windows. Frozen domain records establish small, explicit interfaces between adapters and calculations. That structure lets the numerical core work with a stable vocabulary while ingestion remains responsible for external formats. It also gives tests a direct subject: a mapping should preserve the field's meaning before any model is asked to use it."
+      ]
+    },
+    {
+      "page": 5,
+      "kicker": "Physical conversion",
+      "title": "Convert the resource into power",
+      "deck": "Transparent transfer functions connect resource conditions with modeled power, keeping operating thresholds and conversion assumptions visible.",
+      "plate": "forecast-physical-curves.pdf",
+      "caption": "Figure 4. The implemented transfer functions produce these curves. Wind has explicit cut-in, rated and cut-out regions; solar combines irradiance, temperature, fixed losses and a DC/AC ratio.",
+      "paragraphs": [
+        "The wind function expresses a simple operating envelope. Output is zero below 3 metres per second. Between 3 and 12, a cubic ramp raises the capacity fraction; from 12 to just below 25, the function holds rated output. At 25, the cut-out condition returns zero. Capacity scales the curve in kilowatts, leaving its operating thresholds visible and easy to inspect.",
+        "The solar function first normalizes irradiance against 1,000 watts per square metre. It estimates cell temperature by adding thirty times that irradiance fraction to air temperature, then applies a temperature coefficient relative to 25 degrees Celsius. A minimum thermal multiplier, a fourteen-percent loss term and a 1.2 DC/AC ratio complete the conversion. Nonpositive irradiance produces zero output.",
+        "An Albuquerque archive row makes the arithmetic concrete. At 18:00 UTC on 5 June 2025, irradiance is 938.25 watts per square metre and air temperature is 27.53 degrees Celsius. For the study's 50-megawatt solar capacity, the function estimates a cell temperature of 55.68 degrees and modeled output of 29.495 megawatts. Every term can be traced to a resource value or a declared model parameter. For comparison, the captured Abilene wind speed at that timestamp is 6.49 metres per second. A 100-megawatt capacity passed through the cubic curve yields 5.831 megawatts. The resource, capacity and transfer function fully specify that result.",
+        "These functions turn weather into modeled generation; the resulting series carries that meaning throughout the study. Hourly modeled megawatts can be accumulated into megawatt-hours because each sample represents one hour. Keeping this conversion explicit gives the seasonal analysis a reproducible basis and gives operational consumers a compact service they can call with their own capacity and resource inputs. Because capacity is an explicit input, the same captured conditions can be evaluated against a different asset size without changing the weather record."
+      ]
+    },
+    {
+      "page": 6,
+      "kicker": "Seasonal validation",
+      "title": "Hold out a year before comparing",
+      "deck": "A calendar split separates training from comparison. The held-out year tests the seasonal profile against later modeled monthly energy.",
+      "plate": "forecast-monthly-holdout.pdf",
+      "caption": "Figure 5. Albuquerque's selected archive window supplies the 2021–2024 training profile. Eleven of twelve held-out 2025 months meet the application's absolute-error criterion of six percent.",
+      "paragraphs": [
+        "The monthly model begins with hourly weather-derived power and sums it into calendar energy. It selects 2025 as the holdout year and excludes those months from training. The remaining annual totals and monthly means define the seasonal profile. This exclusion is the central validation boundary: the year being evaluated does not set the monthly proportions used to predict it.",
+        "Each training month's mean becomes a fraction of the twelve-month total. The model multiplies those fractions by mean training annual energy to project the held-out months. For a complete set of training years, this calculation reduces to the average training energy for the corresponding calendar month. Its transparency makes differences between the expected seasonal shape and the later year easy to examine. Year-to-year variation in training annual totals supplies a separate monthly spread, scaled by that month’s seasonal fraction.",
+        "The Albuquerque example uses the same 43,800-hour selection as the application. January 2025 differs by 7.4 percent and falls outside the six-percent criterion. The other eleven months meet it, with monthly errors ranging from 1.3 to 5.7 percent. The denominator is twelve valid monthly comparisons. Months without a usable projection or a meaningful actual value do not become successful results by default.",
+        "This result describes a selected solar site's modeled monthly energy. The architecture supports repeating the same calculation across other sites and windows; it does not need a new scoring definition for each location. That consistency makes the comparison useful. A weaker result at another site remains visible under the same rule, directing attention toward the resource behavior, model assumptions and seasonal stability that differ. The same calculation gives Abilene wind two successful months out of twelve. The contrasting result keeps the selected solar example in the context of the wider set of resource locations."
+      ]
+    },
+    {
+      "page": 7,
+      "kicker": "Analytical workspace",
+      "title": "Make seasonal errors visible",
+      "deck": "The holdout workspace connects the seasonal pattern with its exact values, so each monthly result can be inspected in the same view.",
+      "image": "case-studies/source/dispatchlayer/screens/dispatch-holdout.jpg",
+      "image_crop": [
+        270,
+        271,
+        940,
+        459
+      ],
+      "caption": "Figure 6. The application's 2025 Albuquerque holdout view. Paired bars reveal the seasonal shape, and the differently colored January result identifies the month outside the six-percent criterion.",
+      "paragraphs": [
+        "The holdout workspace turns a validation result into something a reader can inspect month by month. The paired bars show whether the projected seasonal shape follows the comparison year, while the table below carries the numeric values and error percentages. January remains visible as a miss within a summary of eleven successful months.",
+        "This arrangement supports two reading speeds. A quick scan identifies the summer peak and the unusual month. A closer review compares exact megawatt-hours and the threshold result. The site, history window and forecast horizon remain selectable in the surrounding workspace, so the comparison can be revisited without abandoning the broader analysis. The chart and table share the same monthly comparison, so the visual impression can be checked directly against its values.",
+        "Monthly error, hourly containment and field availability occupy different roles. The holdout result evaluates excluded calendar months. Hourly containment describes values relative to an hourly baseline and interval. Availability counts which expected fields exist in a sample. Their labels and denominators matter because a strong result in one measure cannot substitute for another.",
+        "I use the interface as a place to expose those distinctions. The chart provides orientation; the numeric record provides the detail needed to question the result. Together they let a reader move from an attractive seasonal pattern to a concrete explanation of where it succeeds and where it departs."
+      ]
+    },
+    {
+      "page": 8,
+      "kicker": "Forecast uncertainty",
+      "title": "Construct the interval explicitly",
+      "deck": "Residual spread and named uncertainty factors define the interval width. The point estimate and the surrounding range remain distinct outputs.",
+      "plate": "forecast-residual-interval.pdf",
+      "caption": "Figure 7. For a 100 kW estimate, five declared residuals set the base spread. Drift and observation factors widen the nominal interval from 69.64–130.36 kW to 65.80–134.20 kW.",
+      "paragraphs": [
+        "A point estimate becomes more useful when the surrounding interval has a stated construction. DispatchLayer's generic bounds function starts with a fifteen-percent relative spread. With at least five residuals, it substitutes one and a half times their sample standard deviation divided by the estimate's magnitude, using a denominator floor. The base relative spread is bounded between five and fifty percent.",
+        "Named uncertainty factors add five percent of their summed values to that base. In the illustrated example, five residuals have a sample standard deviation of 15.81 kilowatts. The resulting base spread is 0.2372. A drift factor of 0.4 and an observation factor of 0.2 add 0.03, giving a final relative spread of 0.2672 around the 100-kilowatt estimate.",
+        "The lower and upper values use 1.28 times the resulting scale, with a zero floor on the lower side. The function returns the center, both bounds and a separate uncertainty score. The P10 and P90 names describe this nominal interval convention. Its construction can be inspected independently of an empirical coverage study, which asks how frequently later observations actually fall inside it. A change in width can therefore be traced to residual dispersion or to an added uncertainty factor. The center remains a separate input, making changes in level and spread distinguishable.",
+        "At portfolio level, the physical forecast path sums site centers and combines their lower and upper distances by root-sum-square. That convention treats spreads as uncorrelated. A duration then converts the combined power snapshot into energy. The explicit aggregation rule identifies the assumption a reader should examine when sites share weather conditions. The aggregation also returns the arithmetic mean of site uncertainty scores, keeping that summary separate from the combined power envelope."
+      ]
+    },
+    {
+      "page": 9,
+      "kicker": "Spectral diagnostics",
+      "title": "Resolve the rhythms in the signal",
+      "deck": "A direct Fourier calculation resolves periodic structure in hourly modeled generation, exposing the strongest rhythms in the selected window.",
+      "plate": "forecast-fourier-diagnostic.pdf",
+      "caption": "Figure 8. Albuquerque's modeled solar output for 25–31 December 2025 contains a 24-hour component of 3.454 MW and a 12-hour component of 2.104 MW under the dashboard's Fourier convention.",
+      "paragraphs": [
+        "The Fourier view examines repetition in the generation series. For each positive frequency, the implementation accumulates real and imaginary components across the samples and divides their combined magnitude by the sample count. The associated period is the number of samples divided by the frequency index. With contiguous hourly inputs, that period is expressed in hours.",
+        "A seven-day Albuquerque specimen shows why this diagnostic is useful. Its strongest component repeats every twenty-four hours, matching the daily solar cycle. The twelve-hour component describes another part of the daylight waveform. The calculation also resolves shorter and longer components within the selected window. These magnitudes describe the shape of the modeled series rather than a separate forecast of future production. Selecting one week also makes the frequency resolution explicit: the available components are tied to the 168-sample window. Hourly sampling resolves the daily cycle within that seven-day interval.",
+        "The amplitude convention matters. The calculation omits the constant component and does not double the one-sided magnitudes. It ranks the retained components and normalizes squared amplitudes over the five displayed peaks. Those displayed shares therefore refer to that selected set. Naming the period and magnitude directly gives the reader a more useful interpretation than assigning a seasonal label solely from a component's rank.",
+        "I kept the spectral view as an analytical companion to the forecast. It helps explain whether a repeating structure dominates the chosen interval and gives an engineer another way to inspect a changed pattern. The monthly profile and the operating predictor keep their own equations. This separation preserves the diagnostic's value while keeping the causal path from input to recommendation clear."
+      ]
+    },
+    {
+      "page": 10,
+      "kicker": "Typed local interactions",
+      "title": "Give each interaction a memory",
+      "deck": "Interaction type controls operational memory. The scorer keeps observation age visible alongside the feature, quality and relation weight.",
+      "plate": "decision-typed-decay.pdf",
+      "caption": "Figure 9. Worked scoring primitive with feature and quality fixed at one. Relation-specific weights and decay rates preserve maintenance context while weather and market contributions diminish over hours.",
+      "paragraphs": [
+        "A weather observation, a market price and a maintenance event lose relevance at different rates. DispatchLayer expresses that distinction in the interaction type. A local record names the source, target and relation, then retains the normalized feature, observation time, quality, temporal multiplier and final contribution. The record makes the role of age explicit alongside feature strength and source quality.",
+        "The scorer multiplies the relation weight, feature value, quality and an exponential age factor. Weather-to-site context uses a decay rate of 0.20 per hour, market context uses 0.35, and maintenance context uses 0.005. Their half-lives are approximately 3.47, 1.98 and 138.63 hours. The curves show how the same unit feature can retain very different operational influence.",
+        "Keeping the temporal multiplier separate from the final score makes a decrease explainable. A smaller contribution may come from a weaker feature, lower quality or greater age. The record preserves those terms. In the archive pipeline, scoring is anchored to the selected sample time, so contemporaneous observations have an age multiplier of one. The illustrated curves exercise the general scoring primitive with explicit elapsed times. The scorer floors elapsed age at zero for future-dated observations, keeping their temporal multiplier at one.",
+        "Typed relations also simplify the next stage. Weather strength, forecast disagreement, battery readiness, grid demand and price can enter through different relation classes while sharing the same record shape. The site builder then summarizes the contributions it needs. This creates a compact numerical boundary between external context and the operating predictor without carrying provider-specific payloads into every calculation. Wind is scaled by 25 metres per second and price by 200 dollars per megawatt-hour."
+      ]
+    },
+    {
+      "page": 11,
+      "kicker": "Predictive state",
+      "title": "Compress context into a site state",
+      "deck": "A compact operational record carries the context needed for prediction. The resulting forecast retains three named uncertainty contributions.",
+      "plate": "decision-compact-state.pdf",
+      "caption": "Figure 10. Worked six-hour solar state. The uncertainty terms sum to 0.316, yielding trust of 0.684 and a constructed 33.51–50.49 MWh envelope around the 42 MWh center.",
+      "paragraphs": [
+        "The site state is a deliberate compression boundary. It retains site identity, asset type and capacity alongside weather strength, grid and market context, forecast disagreement, battery readiness, estimated capacity factor, derating risk and data quality. The predictor receives this compact vocabulary rather than every provider field or individual interaction. The original interactions remain available with their feature, timing and quality terms.",
+        "In the worked solar example, 800 watts per square metre produces a normalized resource feature of 0.8. Its relation weight gives a weather contribution of 0.64, and the solar state rule converts that into a capacity-factor estimate of 0.16. At 40 degrees Celsius, thermal risk is 0.25. The predictor applies that risk to obtain an effective capacity factor of 0.14: fifty megawatts over six hours yields 42 megawatt-hours.",
+        "The predictor names three uncertainty terms. Structural error responds to disagreement and data quality; predictive error grows with the horizon; observation noise represents the quality term's contribution. Here they are 0.190, 0.120 and 0.006. Their sum determines a planning spread and the complementary trust value. The returned explanation identifies the dominant term and associates it with a review action, allowing a reader to distinguish a context problem from a longer planning window. The combined error term is capped at 0.8; the forecast keeps all three components alongside it.",
+        "This state-based energy forecast has its own contract. Its 42-megawatt-hour example does not reuse the physical conversion curve as an interchangeable predictor. The two calculations answer different questions and can be examined independently. This separation preserves a stable power service while the context model evolves."
+      ]
+    },
+    {
+      "page": 12,
+      "kicker": "Residual analysis",
+      "title": "Separate bias from changing behavior",
+      "deck": "A correction adjusts the forecast level. A separate mean-shift diagnostic tests whether recent residuals have moved away from their baseline.",
+      "plate": "decision-residual-shift.pdf",
+      "caption": "Figure 11. Two independent worked calculations: a residual mean shift of 2.5298 baseline standard deviations, and explicit historical and telemetry adjustments from 100 MWh to 85 MWh.",
+      "paragraphs": [
+        "Residual analysis begins with a signed difference between actual and expected values. A percentage expresses that difference relative to the expected value, making the size easier to compare across assets. The archive pipeline groups its modeled history by hour of day to build a twenty-four-value reference profile. It can then inspect the most recent residuals against the preceding observations while retaining both power and percentage representations.",
+        "Reconciliation adjusts a forecast with named terms. Given enough historical errors, it subtracts their mean. A current telemetry deviation adds half of that relative deviation applied to the raw forecast. In the clean worked example, a 100-megawatt-hour estimate receives a five-megawatt-hour historical correction and a ten-megawatt-hour current correction. The adjusted result is 85, with both contributions retained in its basis.",
+        "Drift examines a different relationship. It compares recent and baseline residual means, then divides their absolute separation by the baseline sample standard deviation with a small denominator floor. The illustrated baseline is centered on zero and the recent sample on four percentage points. Their separation is 2.5298 baseline standard deviations, placing the result in the medium band between 1.5 and 3. The detector requires at least two recent values and four baseline values. Those minimums keep a distribution comparison distinct from a single residual crossing.",
+        "The archive path uses the latest twenty-four percentage residuals as its recent sample and earlier values as the baseline. Its returned drift magnitude can enter the generic bounds calculation as an additional spread factor. Separating correction, drift and interval construction makes their roles explicit: one changes the central estimate, another identifies a changed pattern, and another represents the uncertainty supplied to a planning decision."
+      ]
+    },
+    {
+      "page": 13,
+      "kicker": "Evidence and attribution",
+      "title": "Show the evidence behind a cause",
+      "deck": "Named hypotheses preserve their supporting signals and weights. Several plausible explanations can remain visible for the same observation.",
+      "plate": "decision-evidence-support.pdf",
+      "caption": "Figure 12. At 12 m/s, 0 °C and a −25% residual without curtailment, three wind hypotheses coexist. Each support score is the mean of its two displayed evidence weights.",
+      "paragraphs": [
+        "An underproducing asset can have several plausible explanations. DispatchLayer's attribution layer represents each candidate as a hypothesis with named evidence. A node records the signal, its weight, the hypothesis it supports and a description. The hypothesis score is the mean of its evidence weights, capped at one. A separate ordering identifies the strongest supporting signals for inspection.",
+        "The wind example supplies twelve metres per second, zero degrees Celsius, a negative twenty-five-percent residual and no curtailment. The temperature lies within the icing range, while the output deviation supplies a second piece of support. Their weights of 0.8 and 0.6 yield 0.700. The same observation also satisfies the blade-pitch and yaw conditions, returning support of 0.675 and 0.650. The evidence display shows the constituent weights as well as their mean, making a close ordering explainable rather than merely presenting three ranked labels.",
+        "These scores preserve alternatives. They are not mutually exclusive probabilities, and they do not need to sum to one. Their purpose is to expose which domain conditions produced a candidate explanation. An engineer can inspect the temperature condition, the available wind resource and the output mismatch before deciding which observation or inspection would distinguish the possibilities. The evidence record keeps that reasoning attached to the hypothesis.",
+        "Solar attribution uses the same structure for low irradiance, good-resource underperformance, a soiling pattern and temperature derating. The architecture therefore shares the evidence contract while allowing asset-specific conditions. I kept this support score separate from forecast trust and recommendation priority. A hypothesis can be well supported while the broader forecast remains uncertain, and a strongly supported explanation can still have lower operational urgency than another issue."
+      ]
+    },
+    {
+      "page": 14,
+      "kicker": "Recommendation policy",
+      "title": "Rank an action without losing its basis",
+      "deck": "Priority combines explicit policy factors. Energy exposure keeps its own units and calculation beside the resulting recommendation score.",
+      "plate": "decision-ranking-factors.pdf",
+      "caption": "Figure 13. An inspection recommendation returns a dimensionless score of 0.2152. Its separate $472.50 window-exposure estimate uses residual magnitude, forecast energy and price.",
+      "paragraphs": [
+        "A recommendation needs both an order and a reason. DispatchLayer's ranker combines evidence strength, a confidence factor, urgency, normalized financial impact and constraint validity. The product supplies the sort value. The recommendation record also retains its action, why-now explanation, supporting evidence, time window, priority label and estimated exposure. Ordering does not discard the information needed to challenge an action.",
+        "For the worked twenty-five-percent residual, evidence strength is 0.50. The inspection policy supplies confidence of 0.82, urgency of 0.75, an impact factor of 0.70 and a constraint factor of one. Their product is returned to four decimal places as 0.2152. Each term remains interpretable as part of the policy rather than being hidden inside an unexplained composite score.",
+        "The monetary estimate is a different calculation. One quarter of the 42-megawatt-hour forecast, valued at forty-five dollars per megawatt-hour, gives $472.50 of window exposure. That amount is not the ranker's 0.70 impact factor expressed in dollars. Keeping both outputs distinct preserves their units and prevents a recommendation score from looking like either a monetary return or a calibrated likelihood.",
+        "The ranker also has conditions for refreshing a low-trust forecast and reviewing source quality when structural error or observation noise is elevated. Multiple recommendations can be sorted by their computed scores. This makes the policy inspectable at two levels: the trigger explains why an action exists, and the factors explain why it appears ahead of another action. The result supports an operating conversation grounded in the numbers that produced it. Residual magnitude above twenty percent triggers inspection; its priority label becomes high above thirty percent. The score still carries the separate policy factors used for ordering, making the trigger and the sorting rule independently readable."
+      ]
+    },
+    {
+      "page": 15,
+      "kicker": "Storage policy",
+      "title": "Balance storage, price and energy",
+      "deck": "The battery policy begins with reserve and headroom, then applies ordered price rules while retaining energy losses and estimated value.",
+      "plate": "decision-battery-balance.pdf",
+      "caption": "Figure 14. The same four-hour energy state reaches two decisions under different prices. The plate distinguishes discharge revenue from the charge branch's estimated future spread value.",
+      "paragraphs": [
+        "The battery calculation starts with stored energy. A 4,000-kilowatt-hour store at sixty-percent charge contains 2,400 kilowatt-hours. Its ten-percent reserve leaves 2,000 usable; the ninety-percent upper limit leaves 1,200 of headroom. With generation of 500 kilowatts and demand of 300 over four hours, the forecast surplus is 800 kilowatt-hours. Those quantities establish the operating context before a price rule selects an action.",
+        "At eighty-five dollars per megawatt-hour, the high-price rule takes precedence. It withdraws the smaller of usable energy and thirty percent of capacity: 1,200 kilowatt-hours. A discharge efficiency of 0.92 delivers 1,104 kilowatt-hours and gives estimated revenue of $93.84. A $6.00 cycling allowance leaves $87.84 net, with a final charge target of thirty percent.",
+        "At twenty-five dollars, the low-price branch uses the same surplus to charge. The 0.93 efficiency stores 744 kilowatt-hours and raises the target to 78.6 percent. Its gross value uses the spread to a fixed eighty-dollar reference, yielding $40.92 before a $3.72 cycling allowance. Naming this valuation convention keeps it distinct from immediate discharge revenue. Both branches apply a half-cent cycling allowance per kilowatt-hour moved into or out of stored energy.",
+        "If neither price branch applies, an additional rule can store surplus when charge is below seventy percent, with a twenty-percent capacity limit. Otherwise the policy holds. The ordered branches and final ten-to-ninety-percent target bounds make the decision reproducible for the same inputs. The output is a computed operating proposal with an energy balance, a value estimate and the reasoning that selected its branch. Rule order is part of the behavior: high-price discharge can win even when forecast solar exceeds demand. Reserve and headroom set the available energy, while price determines which eligible branch is selected. The trace retains that distinction."
+      ]
+    },
+    {
+      "page": 16,
+      "kicker": "Dispatch workspace",
+      "title": "Put the policy in an operating view",
+      "deck": "Inputs and the resulting storage target share one operating view. A price change can be followed through the proposal and its value estimate.",
+      "image": "case-studies/source/dispatchlayer/screens/dispatch-battery.jpg",
+      "image_crop": [
+        254,
+        78,
+        1095,
+        539
+      ],
+      "caption": "Figure 15. Actual battery workspace: a 60% starting charge at $85/MWh produces a discharge proposal, a 30% target and an estimated $87.84 net value for the four-hour window.",
+      "paragraphs": [
+        "The battery screen places site, forecast mode, charge, price, generation and demand at the top of the working view. The result immediately below names the selected action, estimated value, current and target charge, change in charge and planning window. This lets a reader connect a changed input with its consequence without searching through a separate report.",
+        "The screen can request the physical site's P50 power and pass it into the battery service, or accept manual generation for a controlled scenario. The four-hour example uses a 4,000-kilowatt-hour store. Edits are debounced before the calculation is refreshed, keeping the interface responsive while the operator changes a set of related inputs.",
+        "The displayed trajectory interpolates between the returned starting and target charge over the four-hour window. It communicates the size and direction of the proposed change. The endpoint comes from the deterministic policy; the plotted line is a presentation of that change rather than a separate sequence of optimized hourly control actions. Its role is to make the returned target easy to understand.",
+        "The underlying response carries more detail than a charge or discharge label. The calculation records usable energy and headroom, generation minus demand, the resulting surplus and the selected price branch. An operating interface can therefore show an immediate answer while preserving the arithmetic for closer review. The same contract supports a small manual example and a forecast-fed request."
+      ]
+    },
+    {
+      "page": 17,
+      "kicker": "Machine-readable operating state",
+      "title": "Keep measured state machine readable",
+      "deck": "Signal events describe observations and threshold crossings in numerical records. Human-facing recommendations use a separate contract.",
+      "table": {
+        "headers": [
+          "Observed",
+          "Expected",
+          "Signed delta",
+          "Threshold state"
+        ],
+        "widths": [
+          114,
+          114,
+          126,
+          174
+        ],
+        "row_padding": 38,
+        "rows": [
+          [
+            "550 kW",
+            "1,000 kW",
+            "−450 kW",
+            "CRITICAL"
+          ],
+          [
+            "750 kW",
+            "1,000 kW",
+            "−250 kW",
+            "HIGH"
+          ],
+          [
+            "880 kW",
+            "1,000 kW",
+            "−120 kW",
+            "WATCH"
+          ]
+        ]
+      },
+      "caption": "Table 2. Executed threshold examples, ordered by severity. The event retains observed and expected values, their signed difference, the unit and a threshold code.",
+      "paragraphs": [
+        "The signal layer has a narrow responsibility: state what was observed, what was expected and which numerical threshold was crossed. Each event keeps its source asset, site channel, metric, timestamp, observed value, expected value, signed delta, unit and threshold state. A consuming service receives the observation, unit and threshold state as explicit fields.",
+        "The three examples share a 1,000-kilowatt expectation. Observations of 880, 750 and 550 produce negative differences of 120, 250 and 450 kilowatts. Their magnitudes cross the watch, high and critical residual bands. Severity ordering places the critical event first while preserving the underlying values. An operator can immediately see the difference between a twelve-percent deviation and a forty-five-percent deviation. Threshold codes and numeric units let a consumer sort or aggregate the result while retaining the original numerical scale.",
+        "The schema also has vocabulary for missing, stale and conflicting state, while the residual evaluator produces its numeric deviation classifications. This distinction keeps a record type broad enough for operating conditions without turning every possible label into an implied detector. Source quality, normalization flags, residual severity and recommendation priority keep distinct roles throughout the system.",
+        "I kept prose out of the event contract so machines can consume it consistently. Human-facing advice is generated through the separate recommendation layer, where action, evidence and urgency belong together. This boundary makes the event reusable in a table, an alert, a calculation or an external consumer. It also makes the contract testable: the numerical record remains stable even when an explanation or interface changes. The tests for this event contract explicitly check that advice and prose fields are absent. They also exercise threshold conversion and severity sorting, making the separation a concrete software rule. A change to wording belongs to the recommendation layer; a change to event meaning requires revisiting the numerical contract."
+      ]
+    },
+    {
+      "page": 18,
+      "kicker": "Integration boundary",
+      "title": "Map protocols at a read-only boundary",
+      "deck": "Protocol mappings preserve source context in a shared telemetry shape. The numerical core can use consistent records across input formats.",
+      "plate": "workspace-protocol-mapping.pdf",
+      "caption": "Figure 16. Recorded protocol payloads exercise the adapter mappings. The short record hash covers four selected fields; quality, unit and ingestion metadata remain separate fields.",
+      "paragraphs": [
+        "Industrial data arrives with identities and structures that belong to its transport. An OPC UA node, an MQTT topic, a SiteWise asset property, an OpenTelemetry attribute set and a Parquet column do not have the same shape. DispatchLayer defines adapter mappings that translate these representations into the common telemetry contract while retaining enough source context to explain where a sample came from.",
+        "The recorded payloads make those boundaries concrete. Each mapping can be exercised with stable protocol-shaped input and inspected for channel identity, timestamp, value, unit, quality and tags. This is useful engineering work because the downstream numerical core can be developed against a consistent record without assuming that every transport names or packages its measurements alike. Weather-provider adapters and industrial telemetry connectors serve different input families. Keeping them behind small domain mappings allows resource history to support modeling while recorded plant-shaped payloads exercise telemetry semantics. The analysis can share units and timestamps without pretending those external systems provide identical measurements.",
+        "The connector surface is read-only. It supplies observation contracts and mapping behavior; the operating policy returns a proposal through a separate API. Keeping acquisition and actuation apart preserves a clear boundary around equipment authority. A proposed battery target can be examined as a result without being coupled to a write command in the ingestion adapter.",
+        "The telemetry record also carries a short hash derived from source identifier, channel identifier, record timestamp and value. This gives those selected fields a compact fingerprint. Unit, source quality and ingest time remain visible metadata rather than being silently folded into a stronger integrity claim. The design keeps transport details at the edge and domain meaning in the record, with equipment authority outside the analysis."
+      ]
+    },
+    {
+      "page": 19,
+      "kicker": "Calculation records",
+      "title": "Return the calculation with its result",
+      "deck": "An inline trace keeps ordered inputs, outputs and reasoning with the evaluation, allowing a result to be inspected in its original context.",
+      "plate": "workspace-inline-audit.pdf",
+      "caption": "Figure 17. An actual Albuquerque pipeline response records six steps for 43,800 history hours and a 168-hour horizon. Its trace travels inline with the returned analysis.",
+      "paragraphs": [
+        "A useful result should retain enough of its computation to explain itself. DispatchLayer's trace object includes an identifier, creation time, model-version map and ordered steps. Each step carries inputs, output and reasoning. The record is returned with the evaluation, putting the numerical result and its explanation in the same response that a client can inspect or retain.",
+        "The archive pipeline records six stages. It starts with history loading and signal normalization, then records local interaction scoring, compact state construction and predictive evolution. The final stage records structural drift and attribution. The illustrated response uses Albuquerque's 43,800-hour history and a 168-hour planning horizon. Its records expose the transition from selected archive data to the derived forecast state.",
+        "The battery response uses a smaller three-step trace suited to its calculation. First it assesses charge, reserve and headroom. Next it calculates generation minus demand and the window surplus. Finally it records the price condition, chosen action, target and estimated net value. The trace follows the structure of the actual policy, so an operating proposal can be checked against the quantities that caused it.",
+        "Inline records keep the explanation attached to a specific evaluation. They are especially useful when comparing two requests: a changed input can be followed through intermediate outputs before the final result is discussed. I used the same record pattern across different calculations while allowing each path to name its own steps. This makes the system easier to investigate without requiring every model to expose an identical internal algorithm. A trace step records the values used for that evaluation rather than requiring a reader to reconstruct them from the latest dashboard state. This matters when a site selection, horizon or market input changes between two otherwise similar requests."
+      ]
+    },
+    {
+      "page": 20,
+      "kicker": "Engineering contribution",
+      "title": "A system built to be examined",
+      "deck": "Resource history, physical models, predictive context and operating policy meet through explicit numerical contracts that preserve meaning.",
+      "closing_art": true,
+      "paragraphs": [
+        "DispatchLayer brings the resource, model and operating decision into one analytical workspace. Weather history supplies a repeatable input. Physical conversion gives that history a generation meaning. Seasonal comparison and spectral analysis make its structure visible, while typed context provides a separate route into predictive site state.",
+        "The most important design work sits between those calculations. Units, timestamps and source quality stay with measurements. Forecasts retain their interval construction. Hypotheses retain supporting evidence. Recommendations retain an action, priority and estimated exposure; storage proposals retain an energy balance. Each representation has enough structure to explain its role. The exploded generation plant illustrates the same idea: weather, collection, conversion and storage can be considered separately, then understood as one working assembly.",
+        "I built the interface and domain core around those boundaries so a reader can move from a visual result to the arithmetic behind it. A different price can be followed to a different battery target; a shifted residual pattern can be followed to a wider planning interval. The intermediate work remains available. The plant drawing mirrors this movement from resource conditions to an operating decision.",
+        "The result is an engineering system that can be understood at several depths: a quick operating view, a numerical record, a physical model and a policy decision. Its value lies in how those pieces fit together, giving renewable energy analysis a clear path from captured conditions to a proposal that can be examined. The common thread is inspectability: the calculation carries enough of its inputs, intermediate state and chosen policy to make its result explainable at the point of use."
+      ]
+    }
+  ]
+}

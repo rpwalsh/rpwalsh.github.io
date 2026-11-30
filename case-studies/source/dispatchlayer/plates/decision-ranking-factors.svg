@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img">
+<title>Recommendation score factorization</title><desc>Worked inspection recommendation: evidence 0.50, confidence factor 0.82, urgency 0.75, normalized impact factor 0.70 and constraint factor 1 multiply to 0.21525, returned as 0.2152. The independent window exposure estimate is 0.25 times 42 MWh times 45 dollars per MWh, or 472.50 dollars.</desc>
+<rect width="1064" height="450" fill="#fcfbf8"/>
+<text x="34.000" y="37.000" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">Priority is a product of named factors</text>
+<text x="34.000" y="72.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Worked inspection · residual −25% · forecast 42 MWh · price $45/MWh</text>
+<text x="34.000" y="113.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#285A70">POLICY FACTOR</text>
+<text x="362.000" y="113.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#285A70">FACTOR VALUE</text>
+<text x="1030.000" y="113.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="end" fill="#285A70">PRODUCT</text>
+<text x="362.000" y="142.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">0</text>
+<text x="722.000" y="142.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">1</text>
+<text x="34.000" y="177.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Evidence · |residual| ÷ 50</text>
+<rect x="362.000" y="159.000" width="360.000" height="18.000" fill="#d8dfdf" opacity="0.65"/>
+<rect x="362.000" y="159.000" width="180.000" height="18.000" fill="#285A70" opacity="1"/>
+<text x="804.000" y="177.000" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="end" fill="#285A70">0.50</text>
+<text x="1030.000" y="177.000" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="end" fill="#263944">0.5000</text>
+<text x="34.000" y="219.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Confidence factor</text>
+<rect x="362.000" y="201.000" width="360.000" height="18.000" fill="#d8dfdf" opacity="0.65"/>
+<rect x="362.000" y="201.000" width="295.200" height="18.000" fill="#7C4A64" opacity="1"/>
+<text x="804.000" y="219.000" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="end" fill="#7C4A64">0.82</text>
+<text x="1030.000" y="219.000" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="end" fill="#263944">0.4100</text>
+<text x="34.000" y="261.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Urgency factor</text>
+<rect x="362.000" y="243.000" width="360.000" height="18.000" fill="#d8dfdf" opacity="0.65"/>
+<rect x="362.000" y="243.000" width="270.000" height="18.000" fill="#B7893F" opacity="1"/>
+<text x="804.000" y="261.000" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="end" fill="#B7893F">0.75</text>
+<text x="1030.000" y="261.000" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="end" fill="#263944">0.3075</text>
+<text x="34.000" y="303.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Normalized impact</text>
+<rect x="362.000" y="285.000" width="360.000" height="18.000" fill="#d8dfdf" opacity="0.65"/>
+<rect x="362.000" y="285.000" width="252.000" height="18.000" fill="#285A70" opacity="1"/>
+<text x="804.000" y="303.000" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="end" fill="#285A70">0.70</text>
+<text x="1030.000" y="303.000" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="end" fill="#263944">0.21525</text>
+<text x="34.000" y="345.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Constraint validity</text>
+<rect x="362.000" y="327.000" width="360.000" height="18.000" fill="#d8dfdf" opacity="0.65"/>
+<rect x="362.000" y="327.000" width="360.000" height="18.000" fill="#7C4A64" opacity="1"/>
+<text x="804.000" y="345.000" font-family="DejaVu Sans Mono" font-size="22" font-weight="500" text-anchor="end" fill="#7C4A64">1.00</text>
+<text x="1030.000" y="345.000" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="end" fill="#263944">0.21525</text>
+<line x1="34.000" y1="369.000" x2="1030.000" y2="369.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="407.000" font-family="DejaVu Sans" font-size="29" font-weight="600" text-anchor="start" fill="#285A70">Returned score .2152</text>
+<text x="1030.000" y="407.000" font-family="DejaVu Sans" font-size="23" font-weight="600" text-anchor="end" fill="#7C4A64">Estimated exposure $472.50</text>
+<text x="34.000" y="442.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Exposure = .25 × 42 MWh × $45/MWh; the .70 impact factor is a policy weight.</text>
+</svg>

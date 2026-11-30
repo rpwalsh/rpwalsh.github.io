@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img">
+<title>Two battery decisions from one energy state</title><desc>Worked 4000 kWh battery starting at 60 percent SoC with 500 kW generation, 300 kW demand and a four-hour window. At 85 dollars per MWh, discharge 1200 kWh to 30 percent SoC and deliver 1104 kWh. At 25 dollars, charge 744 kWh from 800 kWh surplus to 78.6 percent SoC. Separate gross and cycling-cost estimates show 87.84 and 37.20 dollars net.</desc>
+<rect width="1064" height="450" fill="#fcfbf8"/>
+<text x="34.000" y="37.000" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">The same energy state reaches two decisions</text>
+<text x="34.000" y="72.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Worked store · 4,000 kWh · start 60% · (500 − 300) kW × 4 h = 800 kWh surplus</text>
+<line x1="532.000" y1="98.000" x2="532.000" y2="433.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="112.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#285A70">HIGH PRICE · $85/MWh</text>
+<text x="34.000" y="147.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">START · 60.0%</text>
+<text x="500.000" y="147.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="end" fill="#263944">2,400 kWh</text>
+<rect x="34.000" y="160.000" width="466.000" height="18.000" fill="#d8dfdf" opacity="0.45"/>
+<rect x="34.000" y="160.000" width="279.600" height="18.000" fill="#263944" opacity="0.5"/>
+<text x="34.000" y="211.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#285A70">DISCHARGE · 30.0%</text>
+<text x="500.000" y="211.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="end" fill="#285A70">1,200 kWh</text>
+<rect x="34.000" y="224.000" width="466.000" height="18.000" fill="#d8dfdf" opacity="0.45"/>
+<rect x="34.000" y="224.000" width="139.800" height="18.000" fill="#285A70" opacity="1"/>
+<line x1="80.600" y1="156.000" x2="80.600" y2="183.000" stroke="#263944" stroke-width="1.2" stroke-dasharray="3 4"/>
+<line x1="80.600" y1="220.000" x2="80.600" y2="248.000" stroke="#263944" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="80.600" y="275.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">10% reserve</text>
+<line x1="453.400" y1="156.000" x2="453.400" y2="183.000" stroke="#263944" stroke-width="1.2" stroke-dasharray="3 4"/>
+<line x1="453.400" y1="220.000" x2="453.400" y2="248.000" stroke="#263944" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="453.400" y="275.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944">90% ceiling</text>
+<text x="34.000" y="308.000" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#285A70">1,200 kWh withdrawn</text>
+<text x="34.000" y="337.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">× .92 = 1,104 kWh delivered</text>
+<line x1="34.000" y1="352.000" x2="500.000" y2="352.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="380.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Gross revenue</text>
+<text x="500.000" y="380.000" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="end" fill="#263944">$93.84</text>
+<text x="34.000" y="410.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Cycle allowance</text>
+<text x="500.000" y="410.000" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="end" fill="#263944">−$6.00</text>
+<text x="34.000" y="443.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#285A70">ESTIMATED NET</text>
+<text x="500.000" y="443.000" font-family="DejaVu Sans Mono" font-size="25" font-weight="600" text-anchor="end" fill="#285A70">$87.84</text>
+<text x="564.000" y="112.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#7C4A64">LOW PRICE · $25/MWh</text>
+<text x="564.000" y="147.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">START · 60.0%</text>
+<text x="1030.000" y="147.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="end" fill="#263944">2,400 kWh</text>
+<rect x="564.000" y="160.000" width="466.000" height="18.000" fill="#d8dfdf" opacity="0.45"/>
+<rect x="564.000" y="160.000" width="279.600" height="18.000" fill="#263944" opacity="0.5"/>
+<text x="564.000" y="211.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#7C4A64">CHARGE · 78.6%</text>
+<text x="1030.000" y="211.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="end" fill="#7C4A64">3,144 kWh</text>
+<rect x="564.000" y="224.000" width="466.000" height="18.000" fill="#d8dfdf" opacity="0.45"/>
+<rect x="564.000" y="224.000" width="366.276" height="18.000" fill="#7C4A64" opacity="1"/>
+<line x1="610.600" y1="156.000" x2="610.600" y2="183.000" stroke="#263944" stroke-width="1.2" stroke-dasharray="3 4"/>
+<line x1="610.600" y1="220.000" x2="610.600" y2="248.000" stroke="#263944" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="610.600" y="275.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">10% reserve</text>
+<line x1="983.400" y1="156.000" x2="983.400" y2="183.000" stroke="#263944" stroke-width="1.2" stroke-dasharray="3 4"/>
+<line x1="983.400" y1="220.000" x2="983.400" y2="248.000" stroke="#263944" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="983.400" y="275.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944">90% ceiling</text>
+<text x="564.000" y="308.000" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#7C4A64">800 kWh available surplus</text>
+<text x="564.000" y="337.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">× .93 = 744 kWh stored</text>
+<line x1="564.000" y1="352.000" x2="1030.000" y2="352.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="564.000" y="380.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Future spread value</text>
+<text x="1030.000" y="380.000" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="end" fill="#263944">$40.92</text>
+<text x="564.000" y="410.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Cycle allowance</text>
+<text x="1030.000" y="410.000" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="end" fill="#263944">−$3.72</text>
+<text x="564.000" y="443.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#7C4A64">ESTIMATED NET</text>
+<text x="1030.000" y="443.000" font-family="DejaVu Sans Mono" font-size="25" font-weight="600" text-anchor="end" fill="#7C4A64">$37.20</text>
+</svg>

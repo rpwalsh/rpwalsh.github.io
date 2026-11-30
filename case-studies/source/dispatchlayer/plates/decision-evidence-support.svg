@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img">
+<title>Named evidence and hypothesis support</title><desc>Worked wind input: 12 metres per second, zero degrees Celsius, minus 25 percent residual and no curtailment. Icing support averages 0.8 temperature evidence and 0.6 output evidence to 0.700. Pitch drift averages 0.65 wind evidence and 0.7 output evidence to 0.675. Yaw misalignment averages 0.7 wind evidence and 0.6 output evidence to 0.650. Circles are constituent weights and diamonds are arithmetic means; support is not probability.</desc>
+<rect width="1064" height="450" fill="#fcfbf8"/>
+<text x="34.000" y="37.000" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">Named evidence remains attached to support</text>
+<text x="34.000" y="72.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Worked wind input · 12 m/s · 0°C · residual −25% · curtailment off</text>
+<line x1="359.000" y1="96.000" x2="359.000" y2="434.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="700.000" y1="96.000" x2="700.000" y2="434.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="112.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#285A70">ICING RISK</text>
+<text x="34.000" y="145.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Temperature in −5…2°C</text>
+<text x="34.000" y="174.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Residual below −10%</text>
+<text x="34.000" y="198.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Weight</text>
+<line x1="92.000" y1="338.000" x2="330.000" y2="338.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="82.000" y="345.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944">0.50</text>
+<line x1="92.000" y1="276.000" x2="330.000" y2="276.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="82.000" y="283.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944">0.75</text>
+<line x1="92.000" y1="214.000" x2="330.000" y2="214.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="82.000" y="221.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944">1.00</text>
+<line x1="130.000" y1="263.600" x2="298.000" y2="313.200" stroke="#285A70" stroke-width="2.2"/>
+<circle cx="130.000" cy="263.600" r="6" fill="#285A70" stroke="none" stroke-width="1"/>
+<circle cx="298.000" cy="313.200" r="6" fill="#285A70" stroke="none" stroke-width="1"/>
+<path d="M214.0,281.40000000000003 L221.0,288.40000000000003 L214.0,295.40000000000003 L207.0,288.40000000000003 Z" stroke="#285A70" stroke-width="2" fill="#fcfbf8"/>
+<text x="130.000" y="248.600" font-family="DejaVu Sans Mono" font-size="22" font-weight="600" text-anchor="middle" fill="#285A70">0.80</text>
+<text x="298.000" y="298.200" font-family="DejaVu Sans Mono" font-size="22" font-weight="600" text-anchor="middle" fill="#285A70">0.60</text>
+<text x="130.000" y="371.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">Temperature</text>
+<text x="298.000" y="371.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">Output</text>
+<text x="34.000" y="411.000" font-family="DejaVu Sans" font-size="26" font-weight="600" text-anchor="start" fill="#285A70">Support 0.700</text>
+<text x="34.000" y="442.000" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#263944">(0.80 + 0.60) ÷ 2</text>
+<text x="375.000" y="112.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#7C4A64">PITCH DRIFT</text>
+<text x="375.000" y="145.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Wind in 10–14 m/s range</text>
+<text x="375.000" y="174.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Residual below −20%</text>
+<text x="375.000" y="198.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Weight</text>
+<line x1="433.000" y1="338.000" x2="671.000" y2="338.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="423.000" y="345.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944">0.50</text>
+<line x1="433.000" y1="276.000" x2="671.000" y2="276.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="423.000" y="283.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944">0.75</text>
+<line x1="433.000" y1="214.000" x2="671.000" y2="214.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="423.000" y="221.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944">1.00</text>
+<line x1="471.000" y1="300.800" x2="639.000" y2="288.400" stroke="#7C4A64" stroke-width="2.2"/>
+<circle cx="471.000" cy="300.800" r="6" fill="#7C4A64" stroke="none" stroke-width="1"/>
+<circle cx="639.000" cy="288.400" r="6" fill="#7C4A64" stroke="none" stroke-width="1"/>
+<path d="M555.0,287.59999999999997 L562.0,294.59999999999997 L555.0,301.59999999999997 L548.0,294.59999999999997 Z" stroke="#7C4A64" stroke-width="2" fill="#fcfbf8"/>
+<text x="471.000" y="285.800" font-family="DejaVu Sans Mono" font-size="22" font-weight="600" text-anchor="middle" fill="#7C4A64">0.65</text>
+<text x="639.000" y="273.400" font-family="DejaVu Sans Mono" font-size="22" font-weight="600" text-anchor="middle" fill="#7C4A64">0.70</text>
+<text x="471.000" y="371.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">Wind</text>
+<text x="639.000" y="371.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">Output</text>
+<text x="375.000" y="411.000" font-family="DejaVu Sans" font-size="26" font-weight="600" text-anchor="start" fill="#7C4A64">Support 0.675</text>
+<text x="375.000" y="442.000" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#263944">(0.65 + 0.70) ÷ 2</text>
+<text x="716.000" y="112.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#B7893F">YAW MISALIGNMENT</text>
+<text x="716.000" y="145.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Wind in 6–18 m/s range</text>
+<text x="716.000" y="174.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Residual below −15%</text>
+<text x="716.000" y="198.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Weight</text>
+<line x1="774.000" y1="338.000" x2="1012.000" y2="338.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="764.000" y="345.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944">0.50</text>
+<line x1="774.000" y1="276.000" x2="1012.000" y2="276.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="764.000" y="283.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944">0.75</text>
+<line x1="774.000" y1="214.000" x2="1012.000" y2="214.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="764.000" y="221.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end" fill="#263944">1.00</text>
+<line x1="812.000" y1="288.400" x2="980.000" y2="313.200" stroke="#B7893F" stroke-width="2.2"/>
+<circle cx="812.000" cy="288.400" r="6" fill="#B7893F" stroke="none" stroke-width="1"/>
+<circle cx="980.000" cy="313.200" r="6" fill="#B7893F" stroke="none" stroke-width="1"/>
+<path d="M896.0,293.8 L903.0,300.8 L896.0,307.8 L889.0,300.8 Z" stroke="#B7893F" stroke-width="2" fill="#fcfbf8"/>
+<text x="812.000" y="273.400" font-family="DejaVu Sans Mono" font-size="22" font-weight="600" text-anchor="middle" fill="#B7893F">0.70</text>
+<text x="980.000" y="298.200" font-family="DejaVu Sans Mono" font-size="22" font-weight="600" text-anchor="middle" fill="#B7893F">0.60</text>
+<text x="812.000" y="371.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">Wind</text>
+<text x="980.000" y="371.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">Output</text>
+<text x="716.000" y="411.000" font-family="DejaVu Sans" font-size="26" font-weight="600" text-anchor="start" fill="#B7893F">Support 0.650</text>
+<text x="716.000" y="442.000" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start" fill="#263944">(0.70 + 0.60) ÷ 2</text>
+</svg>

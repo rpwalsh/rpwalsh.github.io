@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img">
+<title>Compact site state, uncertainty budget and forecast</title><desc>A worked six-hour solar input yields weather score 0.64, disagreement 0.475, effective capacity factor 0.14 and 42 MWh. Named uncertainty terms 0.190, 0.120 and 0.006 sum to 0.316; trust is 0.684. The returned energy bounds are 33.51 and 50.49 MWh.</desc>
+<rect width="1064" height="450" fill="#fcfbf8"/>
+<text x="34.000" y="37.000" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">A compact state carries the forecast</text>
+<text x="34.000" y="72.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Worked solar input · 50 MW · 800 W/m² · 40°C · 6 h · residual −25%</text>
+<text x="34.000" y="111.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#285A70">RETAINED STATE</text>
+<text x="34.000" y="151.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Weather score</text>
+<text x="350.000" y="151.000" font-family="DejaVu Sans Mono" font-size="23" font-weight="500" text-anchor="end" fill="#285A70">.640</text>
+<line x1="34.000" y1="162.000" x2="350.000" y2="162.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="187.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Disagreement</text>
+<text x="350.000" y="187.000" font-family="DejaVu Sans Mono" font-size="23" font-weight="500" text-anchor="end" fill="#285A70">.475</text>
+<line x1="34.000" y1="198.000" x2="350.000" y2="198.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="223.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">CF estimate</text>
+<text x="350.000" y="223.000" font-family="DejaVu Sans Mono" font-size="23" font-weight="500" text-anchor="end" fill="#285A70">.160</text>
+<line x1="34.000" y1="234.000" x2="350.000" y2="234.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="259.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Derating risk</text>
+<text x="350.000" y="259.000" font-family="DejaVu Sans Mono" font-size="23" font-weight="500" text-anchor="end" fill="#285A70">.250</text>
+<line x1="34.000" y1="270.000" x2="350.000" y2="270.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="295.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Effective CF</text>
+<text x="350.000" y="295.000" font-family="DejaVu Sans Mono" font-size="23" font-weight="500" text-anchor="end" fill="#285A70">.140</text>
+<line x1="385.000" y1="98.000" x2="385.000" y2="379.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="420.000" y="111.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#285A70">ENERGY ENVELOPE · MWh</text>
+<rect x="520.240" y="180.000" width="407.520" height="26.000" fill="#285A70" opacity="0.15"/>
+<line x1="520.240" y1="193.000" x2="927.760" y2="193.000" stroke="#285A70" stroke-width="3"/>
+<line x1="520.240" y1="174.000" x2="520.240" y2="212.000" stroke="#285A70" stroke-width="2"/>
+<text x="520.240" y="157.000" font-family="DejaVu Sans Mono" font-size="23" font-weight="400" text-anchor="middle" fill="#285A70">33.51</text>
+<text x="520.240" y="241.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">p10</text>
+<line x1="724.000" y1="174.000" x2="724.000" y2="212.000" stroke="#285A70" stroke-width="2"/>
+<text x="724.000" y="157.000" font-family="DejaVu Sans Mono" font-size="27" font-weight="600" text-anchor="middle" fill="#285A70">42.00</text>
+<text x="724.000" y="241.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">p50</text>
+<line x1="927.760" y1="174.000" x2="927.760" y2="212.000" stroke="#285A70" stroke-width="2"/>
+<text x="927.760" y="157.000" font-family="DejaVu Sans Mono" font-size="23" font-weight="400" text-anchor="middle" fill="#285A70">50.49</text>
+<text x="927.760" y="241.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">p90</text>
+<circle cx="724.000" cy="193.000" r="7" fill="#285A70" stroke="none" stroke-width="1"/>
+<line x1="436.000" y1="260.000" x2="1012.000" y2="260.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="436.000" y1="260.000" x2="436.000" y2="266.000" stroke="#263944" stroke-width="1.5"/>
+<text x="436.000" y="290.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">30</text>
+<line x1="580.000" y1="260.000" x2="580.000" y2="266.000" stroke="#263944" stroke-width="1.5"/>
+<text x="580.000" y="290.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">36</text>
+<line x1="724.000" y1="260.000" x2="724.000" y2="266.000" stroke="#263944" stroke-width="1.5"/>
+<text x="724.000" y="290.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">42</text>
+<line x1="868.000" y1="260.000" x2="868.000" y2="266.000" stroke="#263944" stroke-width="1.5"/>
+<text x="868.000" y="290.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">48</text>
+<line x1="1012.000" y1="260.000" x2="1012.000" y2="266.000" stroke="#263944" stroke-width="1.5"/>
+<text x="1012.000" y="290.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#263944">54</text>
+<text x="34.000" y="344.000" font-family="DejaVu Sans Mono" font-size="24" font-weight="400" text-anchor="start" fill="#263944">50 × .140 × 6</text>
+<text x="34.000" y="378.000" font-family="DejaVu Sans" font-size="30" font-weight="600" text-anchor="start" fill="#285A70">42.00 MWh</text>
+<text x="420.000" y="325.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#285A70">UNCERTAINTY TERMS</text>
+<text x="1030.000" y="325.000" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="end" fill="#285A70">Trust .684</text>
+<rect x="420.000" y="343.000" width="610.000" height="28.000" fill="#d8dfdf" opacity="0.6"/>
+<rect x="420.000" y="343.000" width="115.900" height="28.000" fill="#285A70" opacity="1"/>
+<rect x="535.900" y="343.000" width="73.200" height="28.000" fill="#7C4A64" opacity="1"/>
+<rect x="609.100" y="343.000" width="3.660" height="28.000" fill="#B7893F" opacity="1"/>
+<circle cx="425.000" cy="393.000" r="4" fill="#285A70" stroke="none" stroke-width="1"/>
+<text x="437.000" y="400.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">State .190</text>
+<circle cx="626.000" cy="393.000" r="4" fill="#7C4A64" stroke="none" stroke-width="1"/>
+<text x="638.000" y="400.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Horizon .120</text>
+<circle cx="847.000" cy="393.000" r="4" fill="#B7893F" stroke="none" stroke-width="1"/>
+<text x="859.000" y="400.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Noise .006</text>
+<line x1="34.000" y1="414.000" x2="1030.000" y2="414.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="443.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Error = .190 + .120 + .006 = .316</text>
+<text x="1030.000" y="443.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="end" fill="#285A70">Trust = 1 − .316 = .684</text>
+</svg>

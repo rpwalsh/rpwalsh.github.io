@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img" aria-labelledby="title">
+<title id="title">DispatchLayer: six ordered steps in an actual inline archive-pipeline audit record</title>
+<rect x="0" y="0" width="1064" height="450" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">SIX RECORDED STEPS TRAVEL WITH THE PIPELINE RESPONSE</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="86" fill="#285A70" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start">solar_albuquerque_1 · 43,800 h history · 168 h horizon</text>
+<text x="26" y="120" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Step</text>
+<text x="318" y="120" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Recorded input</text>
+<text x="667" y="120" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Recorded output</text>
+<line x1="26" y1="133" x2="1038" y2="133" stroke="#285A70" stroke-width="1.6"/>
+<text x="26" y="164" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">1  Archive history</text>
+<text x="318" y="164" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">43,800 h; horizon 168 h</text>
+<text x="667" y="153" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">43,800 rows</text>
+<text x="667" y="175" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">latest: 2025-12-31T23:00</text>
+<line x1="26" y1="185" x2="1038" y2="185" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="209" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">2  Signal normalization</text>
+<text x="318" y="209" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">6 signals</text>
+<text x="667" y="209" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">6 normalized signals</text>
+<line x1="26" y1="223" x2="1038" y2="223" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="247" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">3  Local scoring L</text>
+<text x="318" y="247" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">residual: -50.8451%</text>
+<text x="667" y="247" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">3 interactions scored</text>
+<line x1="26" y1="261" x2="1038" y2="261" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="292" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">4  Structural state G</text>
+<text x="318" y="292" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">solar; capacity 50 MW</text>
+<text x="667" y="281" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">capacity factor: 0.0215</text>
+<text x="667" y="303" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">data quality: 1.0000</text>
+<line x1="26" y1="313" x2="1038" y2="313" stroke="#D9DCE3" stroke-width="1.4"/>
+<rect x="26" y="313" width="1012" height="52" fill="#F3EBEF" stroke="none" stroke-width="1"/>
+<text x="26" y="344" fill="#7C4A64" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">5  Predictive evolution P</text>
+<text x="318" y="344" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">window: 168 h</text>
+<text x="667" y="333" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">180.43 → 137.2536 MWh</text>
+<text x="667" y="355" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">trust score: 0.2140</text>
+<line x1="26" y1="365" x2="1038" y2="365" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="389" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">6  Drift and attribution</text>
+<text x="318" y="389" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">24 recent; 43,776 baseline</text>
+<text x="667" y="389" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">drift: none; 1 hypothesis</text>
+<line x1="26" y1="403" x2="1038" y2="403" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="437" fill="#285A70" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">Versions in the record: predictive_core 0.1.0; pipeline DPGL_archive.</text>
+</svg>

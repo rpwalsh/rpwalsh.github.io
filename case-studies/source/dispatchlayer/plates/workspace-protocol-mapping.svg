@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img" aria-labelledby="title">
+<title id="title">DispatchLayer: read-only adapter record mappings and exact hash inputs</title>
+<rect x="0" y="0" width="1064" height="450" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">READ-ONLY ADAPTERS PRESERVE CHANNEL IDENTITY AND UNITS</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="87" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start">Recorded input mappings into the shared TelemetrySample contract</text>
+<text x="26" y="120" fill="#285A70" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Adapter</text>
+<text x="185" y="120" fill="#285A70" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">source_id</text>
+<text x="450" y="120" fill="#285A70" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">channel_id</text>
+<text x="760" y="120" fill="#285A70" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Value and unit</text>
+<line x1="26" y1="134" x2="1038" y2="134" stroke="#285A70" stroke-width="1.6"/>
+<text x="26" y="166" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">OPC UA</text>
+<text x="185" y="166" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">opcua:&lt;endpoint&gt;</text>
+<text x="450" y="166" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">node_id</text>
+<text x="760" y="156" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">node.value</text>
+<text x="760" y="178" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">node.unit</text>
+<line x1="26" y1="185" x2="1038" y2="185" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="215" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">MQTT</text>
+<text x="185" y="215" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">mqtt:&lt;host&gt;:&lt;port&gt;</text>
+<text x="450" y="215" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">topic</text>
+<text x="760" y="205" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">payload.get(&quot;value&quot;)</text>
+<text x="760" y="227" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">payload.get(&quot;unit&quot;)</text>
+<line x1="26" y1="234" x2="1038" y2="234" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="264" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">SiteWise</text>
+<text x="185" y="264" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">sitewise:&lt;region&gt;</text>
+<text x="450" y="254" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">alias, else</text>
+<text x="450" y="276" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">asset_id/property_id</text>
+<text x="760" y="254" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">property.value</text>
+<text x="760" y="276" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">property.unit</text>
+<line x1="26" y1="283" x2="1038" y2="283" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="313" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">Parquet</text>
+<text x="185" y="313" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">uri or local_path</text>
+<text x="450" y="313" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">row.channel</text>
+<text x="760" y="303" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">row.value</text>
+<text x="760" y="325" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">row.unit</text>
+<line x1="26" y1="332" x2="1038" y2="332" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="362" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">OTLP</text>
+<text x="185" y="362" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">otel_collector</text>
+<text x="450" y="362" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">metric.name</text>
+<text x="760" y="352" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">metric.value</text>
+<text x="760" y="374" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">metric.unit</text>
+<line x1="26" y1="381" x2="1038" y2="381" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="407" fill="#7C4A64" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">Hash inputs: source_id, channel_id, timestamp_utc, str(value)</text>
+<text x="26" y="437" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Sorted JSON → SHA-256 → first 16 hex characters; unit and quality remain separate.</text>
+</svg>

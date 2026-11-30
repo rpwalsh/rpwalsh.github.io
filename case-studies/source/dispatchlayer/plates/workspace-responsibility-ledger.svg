@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img" aria-labelledby="title">
+<title id="title">DispatchLayer: four computational paths and their Python or Vue ownership</title>
+<rect x="0" y="0" width="1064" height="450" fill="#FCFBF8" stroke="none" stroke-width="1"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">FOUR COMPUTATIONAL PATHS, EXPLICIT OWNERSHIP</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="88" fill="#285A70" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Path and owner</text>
+<text x="286" y="88" fill="#285A70" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Input artifact</text>
+<text x="526" y="88" fill="#285A70" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Computation</text>
+<text x="799" y="88" fill="#285A70" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Output</text>
+<line x1="26" y1="104" x2="1038" y2="104" stroke="#285A70" stroke-width="1.7"/>
+<text x="26" y="138" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">Resource conversion</text>
+<text x="26" y="165" fill="#7C4A64" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Python forecast API</text>
+<text x="286" y="138" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Weather values</text>
+<text x="286" y="165" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Capacity (kW)</text>
+<text x="526" y="138" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Solar or wind model</text>
+<text x="526" y="165" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Interval bounds</text>
+<text x="799" y="138" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">P10 · P50 · P90</text>
+<text x="799" y="165" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">kW</text>
+<line x1="26" y1="185" x2="1038" y2="185" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="213" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">Seasonal validation</text>
+<text x="26" y="240" fill="#7C4A64" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Vue analysis</text>
+<text x="286" y="213" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Hourly archive</text>
+<text x="286" y="240" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Modeled generation</text>
+<text x="526" y="213" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">2021–24 monthly profile</text>
+<text x="526" y="240" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">2025 comparison</text>
+<text x="799" y="213" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Monthly error</text>
+<text x="799" y="240" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Hit rate + coverage</text>
+<line x1="26" y1="260" x2="1038" y2="260" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="288" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">Site pipeline</text>
+<text x="26" y="315" fill="#7C4A64" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Python predictive core</text>
+<text x="286" y="288" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Archive history</text>
+<text x="286" y="315" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Typed current signals</text>
+<text x="526" y="288" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Local scores</text>
+<text x="526" y="315" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Compact structural state</text>
+<text x="799" y="288" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">MWh forecast</text>
+<text x="799" y="315" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Hypotheses + ranks</text>
+<line x1="26" y1="335" x2="1038" y2="335" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="363" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">Battery policy</text>
+<text x="26" y="390" fill="#7C4A64" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Python dispatch module</text>
+<text x="286" y="363" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">kW · kWh · SoC</text>
+<text x="286" y="390" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Price (USD/MWh)</text>
+<text x="526" y="363" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Ordered threshold rules</text>
+<text x="526" y="390" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Energy and value math</text>
+<text x="799" y="363" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Target SoC</text>
+<text x="799" y="390" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Action + value</text>
+<line x1="26" y1="410" x2="1038" y2="410" stroke="#D9DCE3" stroke-width="1.4"/>
+<text x="26" y="440" fill="#285A70" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Each path returns a distinct artifact; the dashboard brings the results into one view.</text>
+</svg>
