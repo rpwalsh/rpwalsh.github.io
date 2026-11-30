@@ -1,0 +1,473 @@
+{
+  "title": "Agentic Guardrails: Code that holds together",
+  "author": "Sarah Mackenzie Walsh",
+  "pages": [
+    {
+      "page": 1,
+      "kicker": "Agentic software engineering",
+      "title": "Agentic Guardrails\nCode that holds together",
+      "deck": "How executable contracts keep an agentic build coherent across architecture, mathematics, interaction design, and product detail.",
+      "paragraphs": [
+        "I built Agentic Guardrails around a practical question: how can a coding agent take on substantial implementation work while the system retains a clear design? The answer is a repository that carries its engineering contract into the tools used to change it. Instructions establish ownership. Permissions constrain actions. Hooks inspect proposed edits and completed writes. Tests and review make the result accountable.",
+        "The application gives that method something demanding to build. SLOT.MACHINE combines an Electron main process, a React interface, a pure TypeScript engine, SQLite history, weighted probability, two machine configurations, three coordinated themes, and a procedural audio system. Keyboard behavior, focus, motion, credit accounting, and recovery all have to agree. Every screen has to preserve those agreements.",
+        "I organized the work so each concern has one authoritative home and a concrete way to challenge it. The engine owns outcomes and balances. The renderer owns their presentation. Configuration describes variation. Tooling checks dependency rules and type integrity. A separate review role examines the diff, including changes to the controls themselves.",
+        "The resulting case study follows those decisions from the agent’s workspace into the running product. Its central contribution is a repeatable way to grow software without accumulating competing rules, unexplained abstractions, or unverifiable completion claims. The quality of the build is visible in how its parts continue to fit together."
+      ],
+      "plate": "tooling-workspace-control.pdf",
+      "caption": "The application and its development controls form one engineering system. Each has an explicit responsibility and an inspectable boundary."
+    },
+    {
+      "page": 2,
+      "kicker": "Establishing the build contract",
+      "title": "Give the agent a contract",
+      "deck": "Stable ownership lets implementation grow across files and features without reopening architectural decisions or duplicating a rule.",
+      "paragraphs": [
+        "The persistent project context establishes a practical order of authority: the user’s requirements, architectural invariants, established domain behavior, executable verification, the implementation choice for the current task, and finally the agent’s preference. That order matters when a convenient local change would contradict a rule the rest of the application depends on. When a task would violate an invariant, the contract requires the conflict to be stated before implementation continues. Architectural changes therefore require an explicit decision.",
+        "The contract names where work belongs. Rule evaluation stays in the domain. Runtime argument validation stays at the application boundary. SQL stays in repositories. Shared types describe what crosses those boundaries. Components can choose layout and motion, but they cannot invent another payout calculation or maintain an alternative balance. The agent can navigate from a requested behavior to its owner before editing. Shared interfaces are imported by each runtime layer, so a new field has a declared route through the application. The contract stays beside the code it governs.",
+        "I also made task scope explicit: make the smallest coherent change that fully satisfies the request. This is a design constraint, not a demand for the fewest changed lines. A state-contract correction may legitimately touch the engine, bridge, renderer, and regression test together. An unrelated rename or new service layer makes the same change harder to assess without improving its behavior. The review question attaches to each file: which sentence of the request required this change? That makes useful cross-layer work distinguishable from accidental expansion.",
+        "The verify and review skills turn recurring work into procedures. One discovers changed files and runs the available checks; the other challenges the diff against the request and architecture. They give the implementing agent a consistent closing routine. Registered hooks supply automatic feedback at tool time, while verification scripts apply deterministic rules across the source tree. Changed-file discovery includes staged, unstaged, and untracked work. If Git cannot provide a baseline, it records that absence rather than inventing an empty change list."
+      ],
+      "table": {
+        "headers": [
+          "Concern",
+          "Authoritative home",
+          "What the agent must preserve"
+        ],
+        "widths": [
+          114,
+          155,
+          259
+        ],
+        "row_padding": 15,
+        "rows": [
+          [
+            "Outcomes and credits",
+            "Pure TypeScript engine",
+            "One rule evaluator and one balance transition"
+          ],
+          [
+            "External values",
+            "IPC boundary",
+            "Unknown input narrowed before domain use"
+          ],
+          [
+            "Durable records",
+            "SQLite repositories",
+            "Parameterized writes and explicit transactions"
+          ],
+          [
+            "Interaction and effects",
+            "React presentation",
+            "Display returned results and available actions"
+          ],
+          [
+            "Development policy",
+            "Hooks, scripts, review",
+            "Visible controls and evidence of execution"
+          ]
+        ]
+      },
+      "caption": "Ownership is specific enough to guide an edit and concrete enough to review afterward."
+    },
+    {
+      "page": 3,
+      "kicker": "Tool lifecycle",
+      "title": "A tool call is a control point",
+      "deck": "Local JSON contracts carry repository policy into proposed edits, completed writes, shell requests, and the closing turn.",
+      "paragraphs": [
+        "The tooling is integrated with Claude Code’s native lifecycle. Local Node programs receive the proposed tool input as JSON and return structured decisions or context. The host registers separate hooks for shell operations, Edit and Write, completed writes, and the closing turn. This puts feedback where the agent can still act on it. For Edit, the hook reads replacement text; for Write, the proposed file content. The file path and working directory identify which policy applies.",
+        "Before an edit reaches disk, the type guard can refuse a prohibited annotation. An edit to a named domain file receives a reminder of the stronger behavioral checks it requires. A governance edit receives a different notice: explain why the control itself needs to change. These outcomes have deliberately different authority. A refusal, an approval request, and a review obligation are separate mechanisms. The domain notice names relevant tests, typecheck, a behavioral summary, and probability checks, turning ownership into a concrete completion obligation.",
+        "After a TypeScript write, a second hook checks the affected file’s static imports and returns local repair context. A renderer importing the database can therefore be called out immediately. The repository-wide compliance command later checks the broader source tree and returns a failing process result for the same boundary violation. Fast feedback and final verification complement one another. The post-hook reports what is already on disk; repair remains an explicit next action.",
+        "The common policy module prevents the hooks from developing competing definitions of ownership. It normalizes paths, identifies governance files, names sensitive domain files, and defines forbidden dependency directions. The control program’s own exit status is distinct from its response: a successfully executed hook can return a deny decision. Treating those as different contracts keeps orchestration precise."
+      ],
+      "plate": "tooling-edit-lifecycle.pdf",
+      "caption": "Native tool events carry structured decisions. Immediate feedback and repository verification operate at different scopes."
+    },
+    {
+      "page": 4,
+      "kicker": "Type integrity",
+      "title": "Check the syntax that matters",
+      "deck": "Compiler syntax makes type integrity a precise check, distinguishing unsafe annotations from ordinary strings, comments, and names.",
+      "paragraphs": [
+        "Type erosion is an easy shortcut for a coding agent. An inconvenient error disappears after adding any, while the contract that would have exposed a later defect disappears with it. I made that shortcut mechanically visible. The pre-edit hook parses proposed TypeScript text and inspects syntax nodes before the proposed write reaches disk.",
+        "The distinction is structural. A string containing the word any remains ordinary data. An identifier containing those letters remains an identifier. An AnyKeyword in a type position triggers a refusal that identifies the proposed location and directs the agent toward a concrete type or an immediately narrowed unknown. This reduces the noise that makes developers distrust automated controls. The response includes the affected file and line within the replacement, giving the agent an exact place to repair.",
+        "The repository checker complements the fragment-level hook by parsing complete files. It scans real comment ranges for suppression directives and examines imports, including literal dynamic imports and require calls. Relative paths are resolved before a dependency is judged. The check therefore evaluates the code’s structure rather than relying on how a particular line happens to be formatted. It covers source and test files. Each finding carries a rule, file, line, and explanation; a hard violation returns a failing exit status.",
+        "Unknown remains useful at the actual trust boundary. IPC arguments and parsed history are untrusted runtime values, so pretending they already have application types would weaken the design. Validation narrows them before use. The objective is a stronger contract, not a cosmetic absence of difficult types. A successful agentic change has to satisfy that contract while preserving the behavior it describes."
+      ],
+      "plate": "tooling-ast-integrity.pdf",
+      "caption": "An executed edit specimen distinguishes ordinary data from a prohibited type node. Full-file checking supplies a second inspection point."
+    },
+    {
+      "page": 5,
+      "kicker": "Architecture enforcement",
+      "title": "Make architecture executable",
+      "deck": "Mapping actual dependency directions turns architectural drift into an import finding with a specific owner and repair.",
+      "paragraphs": [
+        "The main process composes the system. It supplies a persistence port to the domain engine and registers IPC handlers for the renderer. The engine depends on the port’s capabilities, not the SQLite implementation. The preload bridge exposes a small typed API. Shared contracts connect the layers without importing their runtime machinery. Its methods name operations such as opening a session and recording a spin. The engine supplies data without acquiring a database connection.",
+        "This structure creates useful independent working areas for an agent. A React change can improve controls without touching SQL. A repository change can improve record handling without teaching the engine about database connections. A rule change can be exercised with deterministic randomness and an in-memory persistence stub. The boundaries reduce how much unrelated context each task needs. Injected randomness makes the same evaluator deterministic in tests, while a throwing persistence stub exercises the real engine’s failure path.",
+        "The policy encodes concrete forbidden crossings. Renderer code cannot import main-process or preload modules directly, or reach selected Node, Electron, and database APIs. The pure domain cannot depend on persistence implementations or the renderer. Shared contracts stay free of the application runtimes. These checks turn architectural drift into a specific file, import, and explanation. Relative specifiers are resolved against their containing file before the checker compares them with forbidden destination prefixes.",
+        "An isolated edit demonstrates the loop: add a database import in renderer code, receive immediate boundary feedback, and fail the repository check. Replace it with the intended shared type import and that finding clears. The control does not choose the design for the agent. It preserves a design already made, so a sequence of plausible local edits cannot silently erase it."
+      ],
+      "plate": "control-import-boundaries.pdf",
+      "caption": "Actual import relationships and checked forbidden crossings are distinct. IPC wires the domain to a port implementation; the domain does not import SQLite."
+    },
+    {
+      "page": 6,
+      "kicker": "Command governance",
+      "title": "Read commands before acting",
+      "deck": "Shell classification separates quoted examples from executable operations, including wrappers, substitutions, and heredocs.",
+      "paragraphs": [
+        "The shell guard grew out of a concrete failure mode: matching only the beginning of a command misses wrappers, nested shells, combined flags, and substitutions. A destructive operation can remain the same operation after sudo, env, or a working-directory option changes its spelling. The classifier examines supported shell structures before deciding whether to request approval.",
+        "It peels wrappers, normalizes relevant flags, handles selected Git global options, and inspects nested shell payloads. Quoted ordinary text is treated differently from command substitution. Heredocs receive special attention: a quoted delimiter makes the body literal, while an unquoted body can still expand executable substitutions. Commands after the terminator remain visible to the classifier. Nested shell payloads are examined before ordinary quoted strings are removed, preserving operations that would otherwise disappear with their surrounding quotes.",
+        "The hook returns an approval request with the matched operation and reason. Native permission patterns remain a separate layer; a classifier returning no finding does not grant unrestricted execution. This division lets deterministic prohibitions stay firm while ambiguous or legitimately destructive maintenance can receive an informed decision. The response names the matched text and the reason, tying each approval request to a concrete operation.",
+        "The guard itself has 120 regression cases, including harmless documentation and previously missed command forms. That is a central part of the agentic method: tooling is software and needs its own adversarial examples. Correcting a false positive should preserve a test for the legitimate use, while correcting a bypass should preserve the triggering form. Each correction makes the next automated decision more dependable."
+      ],
+      "plate": "control-shell-parsing.pdf",
+      "caption": "The examples are classified as text. Quoting, expansion, wrappers, and command boundaries change the decision without executing the specimen."
+    },
+    {
+      "page": 7,
+      "kicker": "Control maintenance and review",
+      "title": "Keep the controls accountable",
+      "deck": "The agent’s own constraints stay visible and reviewable, with deliberate maintenance separated from ordinary application work.",
+      "paragraphs": [
+        "A development framework fails if an agent can quietly weaken it to finish an unrelated task. Governance paths therefore receive their own treatment. Edits to project instructions, hook configuration, and policy scripts generate explicit context. Writing to those locations through shell redirection also attracts an approval request, so changing tools does not make the destination invisible.",
+        "I separated permanent prohibitions from operations that can be legitimate with approval. The documented force-push correction illustrates the distinction: an absolute refusal made an authorized maintenance operation impossible without changing the rule. Recalibrating it to approval preserved human control while removing the incentive to route around the framework. The control’s purpose remained visible throughout the decision.",
+        "Review supplies the judgments that a syntax tree cannot make. The independent reviewer role starts from changed files, the diff, and compliance output. It challenges unnecessary dependencies, unrelated refactors, weakened assertions, missing verification, and authoritative behavior appearing in components. Every finding must identify a location, explain its consequence, and propose a concrete repair. Findings are ordered by severity and followed by REVIEW: PASS or REVIEW: CHANGES REQUIRED.",
+        "The reviewer is also asked to examine its own governing layer: did this task require the control change, and does it reduce protection? That question is stronger than treating configuration as untouchable. A useful system can improve its rules without allowing those improvements to become an unexamined side effect of application work. The final diff remains small enough for a person to understand and own."
+      ],
+      "plate": "control-authority.pdf",
+      "caption": "Permission patterns, hook decisions, and review notices have distinct jobs. Together they keep governance changes visible."
+    },
+    {
+      "page": 8,
+      "kicker": "Verification and completion",
+      "title": "Make completion a measured claim",
+      "deck": "A clean summary must retain the difference between success, failure, skipped work, and unavailable work.",
+      "paragraphs": [
+        "The verification runner discovers the commands actually provided by the repository, launches them, and records their results. Compliance, type checking, unit tests, integration tests, lint, and the optional build appear as separate steps. Quick mode selects the inexpensive checks; a build flag includes the application build. The report keeps those choices visible. Package commands use npm.cmd through a shell on Windows; direct Node checks do not need that wrapper to launch correctly.",
+        "PASS means a command ran and exited successfully. FAIL means it ran and failed. NOT RUN covers an intentional skip or a launch failure, with the latter carrying its reason and making the runner fail. NOT AVAILABLE means the project does not provide that script. These states prevent an empty or incomplete execution from becoming a reassuring claim about the product. The runner continues through selected steps and prints failure detail, preserving which checks completed even when another fails to run.",
+        "The completion hook adds a narrower final check. When it detects a success claim in the closing message, it reruns cheap compliance and returns corrective context if that claim conflicts with a compliance finding. The full verification procedure still supplies the actual command evidence. Review checks that evidence against what the implementing agent says it completed. Its response is advisory: it flags the contradiction without forcing another turn or creating a continuation loop in the host.",
+        "This makes verification a work product in its own right. A useful handoff connects the requested behavior, changed files, executed checks, and remaining observations. It also keeps instruments distinct: unit tests establish specific invariants, native integration exercises IPC and SQLite, and browser captures show interaction and layout. Their value comes from knowing what each one actually exercised."
+      ],
+      "plate": "control-verification.pdf",
+      "caption": "Four explicit states preserve what ran and what did not. An unavailable executable produces NOT RUN with a reason and a failing runner exit."
+    },
+    {
+      "page": 9,
+      "kicker": "Mathematics as an executable contract",
+      "title": "Give the calculations an oracle",
+      "deck": "The probability model is small enough to enumerate completely, making rule drift observable after an agentic edit.",
+      "paragraphs": [
+        "The classic configuration defines six weighted symbol tiers, three independent reels, and an ordered payout table. Each reel uses the same cumulative-weight picker. The evaluator returns the first matching rule, with exact-count matching keeping pair and triple outcomes distinct. The matching rule and its award live together in configuration data.",
+        "The test suite walks all 216 possible three-reel outcomes, evaluates each with the shipped rule engine, and weights it by its actual probability. This yields an expected gross return of about 9.105 credits for a 10-credit stake, or 91.05%. It also checks that the total probability is one and that the paytable publishes the same probabilities as the evaluated outcomes. For a tier with probability p, a triple has probability p³ and an exact pair has probability 3p²(1 − p). Summing those terms over the six tiers provides an independent way to inspect the distribution. The paytable and evaluator must agree on which outcomes each row represents.",
+        "The distribution separates event frequency from amount paid. Pairs occur about 48.66% of the time and triples about 5.20%; the highest triple has probability 1 in 15,625. Most expected payout comes from common pairs. These relationships provide a much stronger regression oracle than a few lucky example spins or a sampled demonstration that happens to look plausible.",
+        "Stake scaling is another invariant: the multiplier changes both the amount staked and every payout, leaving the return ratio unchanged. Tests check every supported multiplier. For agentic engineering, the lesson is concrete: write down the mathematical promise, exercise the actual implementation against it, and review any changed expectation as a product decision. A presentation task should not quietly move the model. The tests also retain whole-credit payouts, keeping presentation rounding out of the accounting model."
+      ],
+      "plate": "math-enumeration.pdf",
+      "caption": "Each small cell represents one outcome; cells have unequal probability. Weighted enumeration separates frequency, expected return, and rule precedence."
+    },
+    {
+      "page": 10,
+      "kicker": "The product as an integration test",
+      "title": "The product tests the process",
+      "deck": "A coherent interface has to reconcile domain decisions, persistent records, responsive layout, and several interaction modes.",
+      "paragraphs": [
+        "The desktop surface makes several responsibilities visible at once. The paytable explains combinations, odds, and awards. The central display separates the amount paid, available credits, and current stake. Controls show which choices are affordable. History and ranking give previous activity a stable place instead of making it compete with the primary action.",
+        "Wide layouts keep supporting panels in view. Compact layouts move the same panel components into dialogs reached from an icon rail. This is a change in presentation, with the same data contract and actions underneath. Keyboard bindings invoke those existing actions, so pointer and keyboard use cannot develop different domain behavior.",
+        "The interface also exposes the engineering choices that could otherwise remain hidden: changing theme preserves values, changing configuration reshapes the same components, and a returned result drives both animation and sound. The agent’s work is judged across the whole interaction. Types, tests, and architecture support a product whose visual details and behavior agree. Controls show the current selection and explain why other choices are unavailable."
+      ],
+      "image": "case-studies/source/guardrails/screens/guardrails-hacker.jpg",
+      "caption": "Actual React renderer in the repository’s browser harness, using a supplied in-memory API and fixture history.",
+      "image_crop": [
+        0,
+        135,
+        1363,
+        800
+      ]
+    },
+    {
+      "page": 11,
+      "kicker": "Credit accounting",
+      "title": "Commit before publishing state",
+      "deck": "The database records a successful operation before the engine publishes its new balance.",
+      "paragraphs": [
+        "The engine owns the arithmetic: next balance equals current credits minus the stake plus the award. It validates affordability, creates the outcome with its injected random source, evaluates the rules, and computes a candidate balance. That candidate is not yet published state. The engine first asks its persistence port to record the completed operation.",
+        "The SQLite implementation inserts the spin and updates the player’s statistics inside one database transaction. It receives the authoritative balance instead of reconstructing the calculation in SQL. Only after that call returns does the engine commit its in-memory balance, adjust an unaffordable next stake, and return the result. IPC then attaches the complete next state for the renderer. The two writes are one repository operation: an inserted event without its corresponding statistics update would leave different screens telling different histories. The injected port exposes that unit of work explicitly, so the domain test can fail it as a single capability.",
+        "The failure test makes the ordering concrete. Starting from 100 credits, a deterministic outcome would produce 590. Persistence throws before recording the spin. The operation fails, the balance stays at 100, and the recorded-spin count remains zero. Once persistence recovers, a successful operation can commit normally. The UI therefore cannot celebrate a transition the repository rejected.",
+        "Top-ups follow the same persist-before-memory principle and record credits added to the current game. A reset closes that game and starts a fresh balance; inserting credits continues it. Those meanings matter for history as well as UX. Keeping the choices distinct prevents an agent from treating every recovery button as interchangeable balance mutation. Ending a session also writes its closing balance before clearing the in-memory session. These ordered transitions make credit changes understandable across the engine and its records."
+      ],
+      "plate": "application-transaction.pdf",
+      "caption": "The candidate result crosses the publish boundary only after persistence returns. The failure specimen comes from the engine regression test."
+    },
+    {
+      "page": 12,
+      "kicker": "Frontend and backend contract",
+      "title": "Validate the boundary twice",
+      "deck": "TypeScript describes the API; runtime validation establishes which values may enter the domain.",
+      "paragraphs": [
+        "The renderer reaches the main process through a named preload API, rather than importing database or Electron modules into components. Each method corresponds to an explicit IPC channel. The application boundary accepts unknown runtime arguments, narrows their basic shape, and then delegates to an engine method that enforces the domain rule. The handler registration preserves a generic result type even though incoming arguments remain unknown. That asymmetry is intentional: the caller’s payload still needs examination, while its outgoing result already has a concrete application type.",
+        "Those are different kinds of validation. A finite number can still be an unsupported multiplier or an unaffordable stake. A nonempty string can still name an unknown configuration. Splitting transport checks from domain checks makes both responsibilities testable and prevents a typed interface from being mistaken for validation of an actual message.",
+        "The main entry supplies a sender check against the application window’s WebContents. The preload exposes the intended capabilities and a controlled alert subscription. The engine remains independent of the window, with randomness and persistence supplied through its constructor. Native integration tests can drive the same handler registrations with a test connection, while unit tests exercise the domain without launching Electron. The alert subscription strips the Electron event object before passing a message to the renderer and returns an unsubscribe function. Presentation code receives the application notice it needs without acquiring the transport object. This is the same ownership principle at a smaller scale: expose a capability with a clear lifecycle, rather than forwarding an entire infrastructure API for convenience.",
+        "The spin response contains both the completed result and the next available state. Database identifiers remain internal. This contract gives an agent extending the frontend a clear boundary: request an action, receive its authoritative facts, and present them. Changing the public shape is a deliberate cross-layer change with corresponding tests, rather than an incidental shortcut inside a component."
+      ],
+      "table": {
+        "headers": [
+          "Input or result",
+          "Boundary check",
+          "Domain meaning"
+        ],
+        "widths": [
+          122,
+          186,
+          220
+        ],
+        "row_padding": 16,
+        "rows": [
+          [
+            "Player name",
+            "Trimmed string, 1–24 characters",
+            "A named session with an internal player record"
+          ],
+          [
+            "Stake multiplier",
+            "Finite number",
+            "Supported choice and affordable total stake"
+          ],
+          [
+            "Lines played",
+            "Finite number",
+            "Whole count within the configured line set"
+          ],
+          [
+            "Configuration ID",
+            "Nonempty string",
+            "A registered configuration and a fresh session"
+          ],
+          [
+            "Spin response",
+            "Typed result and state",
+            "Completed event plus authoritative next actions"
+          ]
+        ]
+      },
+      "caption": "Transport shape and domain validity are separate checks. Both sit outside presentation code."
+    },
+    {
+      "page": 13,
+      "kicker": "State ownership",
+      "title": "Return state; do not reconstruct it",
+      "deck": "A completed event and the state available for the next action describe different moments.",
+      "paragraphs": [
+        "One of the most instructive corrections concerned a renderer that patched a few returned values into its previous state and re-derived whether another spin was allowed. When the engine began reducing an unaffordable stake, the interface missed that change. It could retain a 5× selection after the balance had reached zero. A local convenience had become a second implementation of a domain rule.",
+        "The corrected contract returns the result and complete GameState together. The renderer replaces its state wholesale. A result can legitimately describe a completed 50-credit operation at 5× while the next state describes a 10-credit minimum stake at 1× and no available spin. Preserving both facts lets the interface explain what happened without confusing it with what can happen next.",
+        "The paytable exposed a related identity problem. A cache keyed only by multiplier did not change when the machine switched at the same multiplier. The key now includes configuration identity and multiplier. Renderer tests switch that key without remounting, verify that the new table is fetched, and check that the previous rows disappear. The line display follows the same principle. A returned LineOutcome is matched to its configured path by line ID, not by an assumed array position or by the total win. A partially active machine can therefore show only the lines that were actually evaluated. Renderer tests exercise that provenance as well as the grid shape.",
+        "That regression could not be reached by screenshots that changed configuration through a page reload. The useful response was a component test for the missing transition. This is how an agentic workflow improves its own evidence: find the actual stale state, identify the owner and identity it depends on, and add a check that exercises that transition directly. The corrected test protects the interaction that revealed the defect, rather than merely preserving another picture of the final screen."
+      ],
+      "plate": "application-state-identity.pdf",
+      "caption": "Event identity and state identity are both preserved. The cache key names every input that changes the table."
+    },
+    {
+      "page": 14,
+      "kicker": "Accessible interaction",
+      "title": "Accessibility is interaction design",
+      "deck": "Keyboard access, focus, names, and motion are coordinated parts of the component architecture.",
+      "paragraphs": [
+        "Native buttons and forms provide the basic interaction model. The shortcut layer then calls the same actions as those controls, respects disabled states, yields to text entry, and leaves Ctrl, Command, and Alt combinations alone. Users can turn single-key shortcuts off while keeping ordinary Tab navigation. Global bindings pause behind a dialog, preserving ordinary activation of the focused control.",
+        "The shared focus hook captures the opener before a dialog’s autofocus runs. Tab and Shift+Tab wrap inside the surface; dismissible panels accept Escape. When the dialog is actually removed, focus returns to the opener. The removal check also avoids React StrictMode’s simulated cleanup pulling focus out of a newly opened dialog.",
+        "Theme definitions provide readable names for every abstract symbol. The result has one polite announcement region, including the returned credit balance, rather than several competing live updates. Decorative motion also has an explicit preference path: CSS reduces animation and the canvas particle effect checks reduced motion before starting. Selected controls expose their pressed state, while unavailable choices explain their required credits. These labels connect the visible affordance with its accessible meaning.",
+        "These details are reviewable behaviors. In the live keyboard dialog, focus wrapped between its controls; Space closed it without spinning the background application; focus returned to the keyboard button. The broader method combines those observations with component tests and accessibility scans, so agent-generated interface work is assessed as an interaction, not merely as a screenshot."
+      ],
+      "feature_image": {
+        "path": "case-studies/source/guardrails/screens/guardrails-keyboard-dialog.jpg",
+        "crop": [
+          407,
+          124,
+          550,
+          505
+        ],
+        "height": 267,
+        "items": [
+          [
+            "One action path",
+            "Keys invoke the same actions as native controls."
+          ],
+          [
+            "A contained dialog",
+            "Tab wraps inside; background shortcuts pause."
+          ],
+          [
+            "A predictable return",
+            "Closing restores focus to the original opener."
+          ],
+          [
+            "User preferences",
+            "Shortcut opt-out, reduced motion, and mute remain explicit."
+          ]
+        ]
+      },
+      "caption": "Detail of the implemented keyboard dialog, paired with the interaction contracts that make it usable."
+    },
+    {
+      "page": 15,
+      "kicker": "Presentation variation",
+      "title": "Theme the whole experience",
+      "deck": "Palette, symbols, accessible names, and musical voice change together while the domain keeps one model.",
+      "paragraphs": [
+        "Themes are typed presentation data. Each one maps every symbol tier to a glyph and a readable name, supplies a sound profile, and chooses effect colors. CSS theme blocks override color tokens while geometry, typography, control sizing, and stacking rules remain shared. The same interface can therefore change character without becoming three implementations.",
+        "The active theme is persisted locally and resolved through a known registry. Selecting it updates the document’s theme attribute and the synthesizer voice together. Persisted outcomes still contain abstract tiers. History can be rendered through the current theme without rewriting a stored event or changing its value. Accessibility names follow the same mapping as the visible symbols. The mappings cover all nine supported tiers even when the active configuration uses fewer. Adding a machine can therefore reuse an existing theme without finding a missing glyph or leaving a screen reader to announce an unexplained symbol.",
+        "The sound profiles make the distinction audible. Hacker uses a square-wave voice with no echo. Pirate uses a lower triangle-wave voice and a modest delay send. Space uses sine waves, open intervals, and a larger echo send. All three share the mechanical reel click, while landing cues and melodic phrases take their character from the selected profile.",
+        "This is a useful pattern for agentic product work: put intended variation in a complete contract and keep shared behavior in one place. A theme task can be expressive without reaching the probability model. Review can check mapping completeness, readable names, contrast, and sound behavior while architecture checks keep the domain boundary intact. Theme and mute preferences remain separate. Choosing a new voice updates its delay send while respecting the user’s mute state, so changing appearance does not silently opt the user back into sound."
+      ],
+      "screen_panels": [
+        {
+          "path": "case-studies/source/guardrails/screens/guardrails-hacker.jpg",
+          "crop": [
+            388,
+            13,
+            963,
+            910
+          ],
+          "label": "HACKER.SYS",
+          "detail": "Square voice · dry"
+        },
+        {
+          "path": "case-studies/source/guardrails/screens/guardrails-pirate.jpg",
+          "crop": [
+            388,
+            13,
+            963,
+            910
+          ],
+          "label": "JOLLY.ROGER",
+          "detail": "Triangle voice · echo 0.18"
+        },
+        {
+          "path": "case-studies/source/guardrails/screens/guardrails-space.jpg",
+          "crop": [
+            388,
+            13,
+            963,
+            910
+          ],
+          "label": "DEEP.FIELD",
+          "detail": "Sine voice · echo 0.42"
+        }
+      ],
+      "caption": "Three actual theme captures retain the same controls and values. Each theme also supplies the names and synthesized voice used by those controls."
+    },
+    {
+      "page": 16,
+      "kicker": "Procedural audio",
+      "title": "Compose sound as a signal system",
+      "deck": "Oscillators, noise, envelopes, filters, and routing produce the entire sound vocabulary without audio files.",
+      "paragraphs": [
+        "The synthesizer is a small signal system with a typed voice contract. It creates the AudioContext on interaction, resumes a suspended context, and reports audio initialization failure once. Melodic notes, mechanical clicks, landing sounds, bass, and a hollow loss cue are generated from oscillators and noise rather than loaded recordings.",
+        "Routing makes user controls dependable. Melodic voices feed a dry path and a theme-controlled delay send. The 230 ms delay recirculates through a feedback gain; its wet return rejoins the master gain. That placement matters: sending it downstream of master would let echoes continue after mute. Both paths now encounter master mute before reaching the tone and output chain. Theme changes target the echo gain with a 50 ms time constant; mute uses 10 ms. These smoothed transitions keep the controls responsive.",
+        "The output chain shapes high and low frequencies, compresses combined voices, applies makeup gain, and passes through a bounded tanh waveshaper. This is deliberate sound design, with headroom handled in the signal path. The loss cue uses filtered noise to excite a decaying comb resonator, while winning phrases open across the stereo field and retain a centered bass foundation. In the loss resonator, the cavity falls from 188 Hz to 158 Hz, with bounded feedback and a timed kill. That cue is designed through its decaying structure, rather than by turning up a generic error tone.",
+        "The domain selects the outcome category. The theme selects timbre and scale. The orchestrator divides the award by the stake multiplier before pitch and shimmer are calculated, so a larger bet does not retune the same outcome. An offline audio probe renders the shipped synthesis for numerical inspection of level, spectrum, stereo relationship, and decay. The tooling can inspect the signal behind the audible effect."
+      ],
+      "plate": "application-audio-routing.pdf",
+      "caption": "The actual synthesis routing places dry and delayed signals upstream of master mute. Tone shaping and output control follow the combined bus."
+    },
+    {
+      "page": 17,
+      "kicker": "Timing, recovery, and game over",
+      "title": "Make each state understandable",
+      "deck": "Two clocks coordinate presentation. Authoritative affordability and explicit recovery choices determine how the interaction continues.",
+      "paragraphs": [
+        "The renderer begins its click train while requesting the operation, then schedules the reveal from receipt of the authoritative result. Each reel stops on the returned symbols. Stops begin after 900 ms and are staggered by 500 ms; the result is revealed 350 ms after the final stop. Increasing the configured reel count extends the same timing rule.",
+        "Audio has its own clock. A 25 ms JavaScript pump schedules clicks into a 120 ms AudioContext lookahead window, rather than asking each UI timer to produce a perfectly punctual sound. Landing cues slow the remaining click train. At reveal, the returned outcome selects the phrase, supporting panels refresh, and any terminal state becomes visible.",
+        "Game over means the balance cannot fund the cheapest legal action. An expensive selected stake alone is insufficient: the engine first lowers the multiplier and, when necessary, the number of active lines. Preserving lines before reducing them keeps more of the chosen configuration active while lowering cost. The UI receives that decision as state.",
+        "The terminal dialog appears after the result is revealed and explains three distinct exits: reset this player to a fresh starting balance, insert credits into the current session, or begin a new player session. It keeps focus inside and requires a recovery choice. A rejected operation instead stops the effects and returns to idle with its error. These transitions make success, failure, and exhaustion legible without letting animation decide the underlying outcome. Auto mode is similarly bounded: it queues five operations, consumes one when a spin begins, and schedules the next after reveal only while the state still permits it. Exhaustion or an unsuccessful operation disarms the queue. The interface can automate repetition without bypassing the same affordability and recovery rules used by a single action."
+      ],
+      "plate": "application-presentation-timing.pdf",
+      "caption": "Presentation time starts from result receipt. The domain establishes the outcome and affordability before the visual sequence reveals them."
+    },
+    {
+      "page": 18,
+      "kicker": "History and accounting",
+      "title": "History explains the balance",
+      "deck": "Recorded events support the log, player statistics, and ranking through one accounting model.",
+      "paragraphs": [
+        "The persistence model separates players, game sessions, and individual spins. A session records its starting and ending balances and credits added. Each spin records its symbols, stake, and award. This gives the user’s credit changes a durable explanation and lets a reset mean the start of a new session rather than an unexplained rewrite of the old one. A unique player-name index supports get-or-create identity, and the repository performs that operation transactionally. Database setup enables foreign keys and uses an additive migration for credits added, preserving existing sessions as the accounting model evolves.",
+        "The log reads recent stored events, while the leaderboard derives total awards and spin counts from those same records. Ranking uses gross payout per spin and requires at least ten spins. It is deliberately a measure of what the machine paid per event, not net profit. Choosing and naming that metric prevents a presentational label from making a different financial claim than the query computes.",
+        "History also carries compatibility work. Earlier rows stored a flat symbol array; the current engine stores a reel-major grid. The reader accepts both shapes, narrows parsed values to known tiers, and extracts a display row. Unreadable rows are skipped with a visible incomplete-history alert, rather than crashing the whole panel or silently pretending the log is complete. Stored data is inspected as unknown before it becomes a display value. The two accepted shapes are distinguishable structurally, so compatibility does not require guessing from a version label. Parameterized queries then keep record values separate from SQL structure. The same care used at the live IPC boundary applies to information read back from an older database.",
+        "These choices are particularly valuable when code is written agentically. An agent must preserve old data shapes, transaction boundaries, and metric definitions while improving the interface. The history contract connects those obligations: the database owns records, the domain owns amounts, and the renderer owns their presentation. A better-looking log cannot justify changing what an event means."
+      ],
+      "table": {
+        "headers": [
+          "Record",
+          "Facts retained",
+          "Meaning in the product"
+        ],
+        "widths": [
+          100,
+          209,
+          219
+        ],
+        "row_padding": 19,
+        "rows": [
+          [
+            "Player",
+            "Name, spin count, highest balance",
+            "Identity and aggregate statistics"
+          ],
+          [
+            "Game session",
+            "Starting and ending balances; credits added",
+            "Reset and top-up have distinct histories"
+          ],
+          [
+            "Spin",
+            "Grid, stake, award, session, timestamp",
+            "An event behind the displayed log"
+          ],
+          [
+            "Recent history",
+            "Parsed tiers and event amounts",
+            "Readable current and legacy records"
+          ],
+          [
+            "Leaderboard",
+            "Gross awards divided by spin count",
+            "A rate with a ten-spin qualification"
+          ]
+        ]
+      },
+      "caption": "The UI reads meaningful records. It does not maintain an alternative accounting model beside the domain and database."
+    },
+    {
+      "page": 19,
+      "kicker": "Growth through configuration",
+      "title": "Extend the system coherently",
+      "deck": "A second machine changes dimensions and rule data while preserving the engine, bridge, renderer, and controls.",
+      "paragraphs": [
+        "The extension from three reels to five tests whether the design can grow. SlotConfiguration describes reel count, visible rows, symbol weights, named paylines, ordered rules, matching mode, stake, starting credits, and allowed multipliers. The engine consumes those values; the renderer receives the resulting dimensions and line identities.",
+        "The extended configuration adds three visible rows and five paths, including diagonals. Its matching mode requires a consecutive run from the left, while the classic configuration permits matches anywhere. That difference is represented explicitly in configuration and evaluation. Components do not branch on a separate five-reel implementation, and the line overlay matches returned outcomes by line ID. Switching the configured model closes the existing game and opens a fresh session for the player. That avoids reinterpreting an old balance under a new stake and rule set. Stake options, path labels, paytable identity, reveal timing, and accessible reel descriptions all follow the same configuration identity.",
+        "This is the scale the build method makes tractable: more behavior, more configurations, and more places an agent could accidentally duplicate authority. A coherent extension identifies the owner of each change, preserves public contracts, adds the necessary regression cases, and reuses the existing review and verification tools. The system grows by extending its model while keeping its boundaries understandable. Growth remains a reviewable change to a model, its consumers, and the evidence that connects them."
+      ],
+      "image": "case-studies/source/guardrails/screens/guardrails-extended.jpg",
+      "image_crop": [
+        0,
+        125,
+        1363,
+        685
+      ],
+      "caption": "The actual five-reel renderer with two active paylines. Dimensions, selected paths, available stakes, and labels come through the same state contract."
+    },
+    {
+      "page": 20,
+      "kicker": "Engineering conclusion",
+      "title": "Autonomy that stays legible",
+      "deck": "The outcome is a complete product and a repeatable method for changing it with coding agents.",
+      "paragraphs": [
+        "Agentic engineering works when the repository makes its expectations concrete. A named owner for each concern gives the agent a place to work. Typed contracts define what crosses boundaries. Hooks and compliance checks detect specific violations. Tests challenge behavior, and review asks whether the change was necessary and whether its evidence deserves trust. Shared policy gives immediate hooks and repository checks the same architectural vocabulary for a change.",
+        "The product demonstrates that discipline across very different problems: exact probability, transactional credits, compatible history, asynchronous presentation, accessible dialogs, visual themes, and generated sound. These parts share a coherent model because the implementation preserves their responsibilities. Product detail and architectural rigor reinforce one another. Engine snapshots give controls authoritative balances, stakes, and available actions to present.",
+        "The process also improves through correction. A stale paytable needs a test of an in-place transition. A false-positive command guard needs a better classifier and a retained specimen. An echo that bypasses mute needs the wet return moved to the correct bus. Each repair strengthens a specific contract instead of adding another instruction to remember. The useful question is whether the check can reach the repaired path.",
+        "That is the method I would carry into a larger system: define ownership, give agents bounded work, automate decidable checks, and make every handoff explain its behavior and evidence. Useful autonomy comes from a system that remains understandable as it changes. The code, controls, and interface must continue to tell the same story. A focused diff lets another engineer evaluate that agreement without reconstructing the entire build."
+      ],
+      "closing_art": true
+    }
+  ]
+}

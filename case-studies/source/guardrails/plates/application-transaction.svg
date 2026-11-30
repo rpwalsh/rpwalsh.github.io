@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img" aria-labelledby="title">
+<title id="title">Persist-before-publish state transition with an injected write failure</title>
+<rect x="0" y="0" width="1064" height="450" fill="#FCFBF8" stroke="none" stroke-width="1.5"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">A STATE CHANGE IS PUBLISHED ONLY AFTER PERSISTENCE</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="26" y="89" fill="#56736C" font-family="DejaVu Sans" font-size="22" font-weight="400" text-anchor="start">Candidate balance: 100 − 10 + 500 = 590</text>
+<text x="1038" y="89" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="end">Order, not elapsed time</text>
+<line x1="96" y1="192" x2="1003" y2="192" stroke="#56736C" stroke-width="2.3"/>
+<polygon points="1003.000,192.000 995.000,188.400 995.000,195.600" fill="#56736C" stroke="#56736C" stroke-width="1" stroke-linejoin="round"/>
+<text x="96" y="132" fill="#56736C" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="middle">Validate</text>
+<text x="96" y="160" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">session + stake</text>
+<line x1="96" y1="172" x2="96" y2="184" stroke="#D9DCE3" stroke-width="1.5"/>
+<circle cx="96" cy="192" r="7" fill="#FCFBF8" stroke="#56736C" stroke-width="2"/>
+<text x="294" y="132" fill="#56736C" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="middle">Calculate</text>
+<text x="294" y="160" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">candidate 590</text>
+<line x1="294" y1="172" x2="294" y2="184" stroke="#D9DCE3" stroke-width="1.5"/>
+<circle cx="294" cy="192" r="7" fill="#FCFBF8" stroke="#56736C" stroke-width="2"/>
+<text x="520" y="132" fill="#56736C" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="middle">Persist</text>
+<text x="520" y="160" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">spin + statistics</text>
+<line x1="520" y1="172" x2="520" y2="184" stroke="#D9DCE3" stroke-width="1.5"/>
+<circle cx="520" cy="192" r="7" fill="#FCFBF8" stroke="#56736C" stroke-width="2"/>
+<text x="748" y="132" fill="#56736C" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="middle">Commit</text>
+<text x="748" y="160" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">memory 590</text>
+<line x1="748" y1="172" x2="748" y2="184" stroke="#D9DCE3" stroke-width="1.5"/>
+<circle cx="748" cy="192" r="7" fill="#FCFBF8" stroke="#56736C" stroke-width="2"/>
+<text x="960" y="132" fill="#56736C" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="middle">Return</text>
+<text x="960" y="160" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">result + state</text>
+<line x1="960" y1="172" x2="960" y2="184" stroke="#D9DCE3" stroke-width="1.5"/>
+<circle cx="960" cy="192" r="7" fill="#FCFBF8" stroke="#56736C" stroke-width="2"/>
+<line x1="636" y1="112" x2="636" y2="337" stroke="#675064" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="748" y="253" fill="#675064" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="middle">Next state</text>
+<text x="748" y="286" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="middle">coins = 590</text>
+<text x="748" y="316" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="middle">next bet = 10</text>
+<text x="376" y="253" fill="#56736C" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">SQLite transaction</text>
+<text x="376" y="286" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">INSERT spin row</text>
+<text x="376" y="316" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">UPDATE player totals</text>
+<polyline points="520.000,199.000 520.000,219.000 80.000,219.000 80.000,343.000" fill="none" stroke="#B8788C" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="80" y1="343" x2="80" y2="358" stroke="#B8788C" stroke-width="2.2"/>
+<polygon points="80.000,358.000 83.600,350.000 76.400,350.000" fill="#B8788C" stroke="#B8788C" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="80" cy="362" r="4" fill="#FCFBF8" stroke="#B8788C" stroke-width="1.7"/>
+<text x="26" y="392" fill="#675064" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">Write rejected</text>
+<text x="243" y="392" fill="#263944" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start">balance 100 · recorded spins 0 · no result published</text>
+<line x1="26" y1="412" x2="1038" y2="412" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="26" y="439" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">The injected failure test preserves the prior state; a later successful call can commit.</text>
+</svg>

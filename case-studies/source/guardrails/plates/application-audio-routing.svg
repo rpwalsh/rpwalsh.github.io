@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img" aria-labelledby="title">
+<title id="title">Web Audio signal circuit with a wet return that passes through master mute</title>
+<rect x="0" y="0" width="1064" height="450" fill="#FCFBF8" stroke="none" stroke-width="1.5"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">DRY AND WET SOUND SHARE THE SAME MUTE CONTROL</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.5"/>
+<circle cx="75" cy="315" r="25" fill="#FCFBF8" stroke="#56736C" stroke-width="2"/>
+<polyline points="55.000,315.000 60.000,307.000 65.000,315.000 70.000,323.000 75.000,315.000 80.000,307.000 85.000,315.000 90.000,323.000 95.000,315.000" fill="none" stroke="#56736C" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="100" y1="315" x2="440" y2="315" stroke="#56736C" stroke-width="2.1"/>
+<polygon points="440.000,315.000 432.000,311.400 432.000,318.600" fill="#56736C" stroke="#56736C" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="210" cy="315" r="3.5" fill="#56736C" stroke="#56736C" stroke-width="1"/>
+<line x1="210" y1="315" x2="210" y2="170" stroke="#56736C" stroke-width="2.1"/>
+<line x1="210" y1="170" x2="240" y2="170" stroke="#56736C" stroke-width="2.1"/>
+<polygon points="240.000,170.000 232.000,166.400 232.000,173.600" fill="#56736C" stroke="#56736C" stroke-width="1" stroke-linejoin="round"/>
+<text x="312" y="300" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">dry</text>
+<polygon points="240.000,150.000 240.000,190.000 280.000,170.000" fill="#FCFBF8" stroke="#56736C" stroke-width="2" stroke-linejoin="round"/>
+<text x="260" y="134" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Theme send</text>
+<line x1="280" y1="170" x2="355" y2="170" stroke="#56736C" stroke-width="2.1"/>
+<polygon points="355.000,170.000 347.000,166.400 347.000,173.600" fill="#56736C" stroke="#56736C" stroke-width="1" stroke-linejoin="round"/>
+<rect x="355" y="143" width="140" height="54" fill="#FCFBF8" stroke="#675064" stroke-width="2"/>
+<text x="425" y="132" fill="#675064" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Delay</text>
+<text x="425" y="178" fill="#675064" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="middle">230 ms</text>
+<line x1="495" y1="170" x2="600" y2="170" stroke="#56736C" stroke-width="2.1"/>
+<polygon points="600.000,170.000 592.000,166.400 592.000,173.600" fill="#56736C" stroke="#56736C" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="510" cy="170" r="3.5" fill="#56736C" stroke="#56736C" stroke-width="1"/>
+<polyline points="510.000,170.000 510.000,105.000 330.000,105.000 330.000,170.000" fill="none" stroke="#675064" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="330" y1="170" x2="355" y2="170" stroke="#675064" stroke-width="1.8"/>
+<polygon points="355.000,170.000 347.000,166.400 347.000,173.600" fill="#675064" stroke="#675064" stroke-width="1" stroke-linejoin="round"/>
+<text x="420" y="89" fill="#675064" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="middle">feedback 0.32</text>
+<polygon points="600.000,150.000 600.000,190.000 640.000,170.000" fill="#FCFBF8" stroke="#56736C" stroke-width="2" stroke-linejoin="round"/>
+<text x="620" y="134" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Wet 0.5</text>
+<polyline points="640.000,170.000 690.000,170.000 690.000,252.000 430.000,252.000 430.000,315.000" fill="none" stroke="#56736C" stroke-width="2.1" stroke-linejoin="round"/>
+<line x1="430" y1="315" x2="440" y2="315" stroke="#56736C" stroke-width="2.1"/>
+<polygon points="440.000,315.000 432.000,311.400 432.000,318.600" fill="#56736C" stroke="#56736C" stroke-width="1" stroke-linejoin="round"/>
+<text x="552" y="238" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Wet return crosses master</text>
+<polygon points="440.000,295.000 440.000,335.000 480.000,315.000" fill="#FCFBF8" stroke="#56736C" stroke-width="2" stroke-linejoin="round"/>
+<line x1="480" y1="315" x2="595" y2="315" stroke="#263944" stroke-width="2.1"/>
+<polygon points="595.000,315.000 587.000,311.400 587.000,318.600" fill="#263944" stroke="#263944" stroke-width="1" stroke-linejoin="round"/>
+<rect x="595" y="293" width="70" height="44" fill="#FCFBF8" stroke="#263944" stroke-width="1.8"/>
+<polyline points="605.000,309.000 620.000,309.000 630.000,319.000 655.000,319.000" fill="none" stroke="#263944" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="605.000,324.000 620.000,324.000 630.000,304.000 655.000,304.000" fill="none" stroke="#56736C" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="665" y1="315" x2="725" y2="315" stroke="#263944" stroke-width="2.1"/>
+<polygon points="725.000,315.000 717.000,311.400 717.000,318.600" fill="#263944" stroke="#263944" stroke-width="1" stroke-linejoin="round"/>
+<rect x="725" y="293" width="65" height="44" fill="#FCFBF8" stroke="#263944" stroke-width="1.8"/>
+<polyline points="736.000,327.000 749.000,310.000 780.000,302.000" fill="none" stroke="#675064" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="790" y1="315" x2="826" y2="315" stroke="#263944" stroke-width="2.1"/>
+<polygon points="826.000,315.000 818.000,311.400 818.000,318.600" fill="#263944" stroke="#263944" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="826.000,296.000 826.000,334.000 860.000,315.000" fill="#FCFBF8" stroke="#263944" stroke-width="2" stroke-linejoin="round"/>
+<text x="843" y="281" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">2.1×</text>
+<line x1="860" y1="315" x2="900" y2="315" stroke="#263944" stroke-width="2.1"/>
+<polygon points="900.000,315.000 892.000,311.400 892.000,318.600" fill="#263944" stroke="#263944" stroke-width="1" stroke-linejoin="round"/>
+<rect x="900" y="293" width="65" height="44" fill="#FCFBF8" stroke="#263944" stroke-width="1.8"/>
+<polyline points="908.000,329.344 909.633,329.160 911.267,328.926 912.900,328.630 914.533,328.259 916.167,327.793 917.800,327.216 919.433,326.507 921.067,325.646 922.700,324.616 924.333,323.405 925.967,322.010 927.600,320.441 929.233,318.721 930.867,316.890 932.500,315.000 934.133,313.110 935.767,311.279 937.400,309.559 939.033,307.990 940.667,306.595 942.300,305.384 943.933,304.354 945.567,303.493 947.200,302.784 948.833,302.207 950.467,301.741 952.100,301.370 953.733,301.074 955.367,300.840 957.000,300.656" fill="none" stroke="#675064" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="965" y1="315" x2="1021" y2="315" stroke="#263944" stroke-width="2.1"/>
+<polygon points="1021.000,315.000 1013.000,311.400 1013.000,318.600" fill="#263944" stroke="#263944" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="1027" cy="315" r="6" fill="#FCFBF8" stroke="#263944" stroke-width="1.8"/>
+<text x="75" y="368" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Voices</text>
+<text x="75" y="397" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">envelopes</text>
+<text x="460" y="368" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Master mute</text>
+<text x="460" y="397" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">0 or 0.9</text>
+<text x="630" y="368" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Tone</text>
+<text x="630" y="397" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">2 shelves</text>
+<text x="758" y="368" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Limiter</text>
+<text x="758" y="397" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">12:1</text>
+<text x="933" y="368" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">Soft clip</text>
+<text x="933" y="397" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">4×</text>
+<text x="1027" y="368" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="middle">out</text>
+<line x1="26" y1="414" x2="1038" y2="414" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="26" y="439" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Shelves: 2.4 kHz, −11 dB; 150 Hz, +6 dB. Bass and the loss resonator use the dry bus.</text>
+</svg>

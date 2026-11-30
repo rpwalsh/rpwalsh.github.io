@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528pt" height="223.308271pt" viewBox="0 0 1064 450" role="img">
+<title>A check keeps the state it actually reached</title>
+<desc>Original verification-runner fixtures use harmless test commands. The agent-check command is invoked directly; other named steps resolve package scripts. PASS means a child ran and exited zero. FAIL means a launched command exited nonzero. NOT AVAILABLE means the package script is absent. NOT RUN can mean an intentional skip or a launch failure. Only failures and launch failures make the aggregate runner exit one; other outcomes preserve distinct statuses.</desc>
+<rect width="1064" height="450" fill="#fcfbf8"/>
+<text x="34.000" y="37.000" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">A check keeps the state it actually reached</text>
+<text x="34.000" y="72.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Runner fixtures · original orchestrator with harmless test commands</text>
+<text x="34.000" y="111.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">DIRECT</text>
+<text x="210.000" y="111.000" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start" fill="#263944">node scripts/agent/check.mjs</text>
+<text x="34.000" y="144.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">PACKAGE</text>
+<text x="210.000" y="144.000" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start" fill="#263944">npm run --silent &lt;script&gt;</text>
+<text x="34.000" y="177.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Package scripts: typecheck · test · test:e2e · lint · build</text>
+<line x1="34.000" y1="194.000" x2="1030.000" y2="194.000" stroke="#263944" stroke-width="1.5"/>
+<line x1="272.000" y1="213.000" x2="272.000" y2="367.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="528.000" y1="213.000" x2="528.000" y2="367.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="784.000" y1="213.000" x2="784.000" y2="367.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="231.000" font-family="DejaVu Sans" font-size="24" font-weight="600" text-anchor="start" fill="#56736c">PASS</text>
+<text x="290.000" y="231.000" font-family="DejaVu Sans" font-size="24" font-weight="600" text-anchor="start" fill="#675064">FAIL</text>
+<text x="546.000" y="231.000" font-family="DejaVu Sans" font-size="24" font-weight="600" text-anchor="start" fill="#263944">NOT AVAILABLE</text>
+<text x="802.000" y="231.000" font-family="DejaVu Sans" font-size="24" font-weight="600" text-anchor="start" fill="#a97d49">NOT RUN</text>
+<text x="34.000" y="267.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">command ran</text>
+<text x="34.000" y="309.000" font-family="DejaVu Sans Mono" font-size="30" font-weight="600" text-anchor="start" fill="#56736c">exit 0</text>
+<text x="34.000" y="345.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">adds no failure</text>
+<text x="290.000" y="267.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">command ran</text>
+<text x="290.000" y="309.000" font-family="DejaVu Sans Mono" font-size="30" font-weight="600" text-anchor="start" fill="#675064">exit 7</text>
+<text x="290.000" y="345.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">adds a failure</text>
+<text x="546.000" y="267.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">script absent</text>
+<text x="546.000" y="309.000" font-family="DejaVu Sans" font-size="28" font-weight="500" text-anchor="start" fill="#263944">no child</text>
+<text x="546.000" y="345.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">adds no failure</text>
+<text x="802.000" y="267.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">intentional skip</text>
+<text x="802.000" y="294.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">adds no failure</text>
+<line x1="802.000" y1="307.000" x2="1030.000" y2="307.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="802.000" y="339.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">launch failed</text>
+<text x="802.000" y="367.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#675064">ENOENT → failure</text>
+<line x1="34.000" y1="388.000" x2="1030.000" y2="388.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="421.000" font-family="DejaVu Sans" font-size="22" font-weight="500" text-anchor="start" fill="#263944">Runner exits 1 if a step fails or cannot launch; otherwise 0.</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528pt" height="223.308271pt" viewBox="0 0 1064 450" role="img">
+<title>Cross-layer imports preserve ownership</title>
+<desc>An adjacency matrix distinguishes actual direct cross-layer source imports from path crossings rejected by the shared AST policy. Rows are importers; columns are targets. R is the React renderer, P the preload bridge, M main-process IPC wiring, D the pure domain, S SQLite repositories, and T the shared contract. Empty cells assert no edge. Renderer calls use window.api; main wiring injects a persistence port.</desc>
+<rect width="1064" height="450" fill="#fcfbf8"/>
+<text x="34.000" y="37.000" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">Cross-layer imports preserve ownership</text>
+<text x="34.000" y="72.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Actual source imports and AST-rejected path crossings</text>
+<text x="34.000" y="113.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">IMPORTER</text>
+<text x="370.000" y="113.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">TARGET</text>
+<text x="480.000" y="113.000" font-family="DejaVu Sans" font-size="23" font-weight="600" text-anchor="middle" fill="#675064">R</text>
+<text x="580.000" y="113.000" font-family="DejaVu Sans" font-size="23" font-weight="600" text-anchor="middle" fill="#675064">P</text>
+<text x="680.000" y="113.000" font-family="DejaVu Sans" font-size="23" font-weight="600" text-anchor="middle" fill="#675064">M</text>
+<text x="780.000" y="113.000" font-family="DejaVu Sans" font-size="23" font-weight="600" text-anchor="middle" fill="#675064">D</text>
+<text x="880.000" y="113.000" font-family="DejaVu Sans" font-size="23" font-weight="600" text-anchor="middle" fill="#675064">S</text>
+<text x="980.000" y="113.000" font-family="DejaVu Sans" font-size="23" font-weight="600" text-anchor="middle" fill="#675064">T</text>
+<line x1="430.000" y1="128.000" x2="1030.000" y2="128.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="430.000" y1="128.000" x2="430.000" y2="368.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="430.000" y1="168.000" x2="1030.000" y2="168.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="530.000" y1="128.000" x2="530.000" y2="368.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="430.000" y1="208.000" x2="1030.000" y2="208.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="630.000" y1="128.000" x2="630.000" y2="368.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="430.000" y1="248.000" x2="1030.000" y2="248.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="730.000" y1="128.000" x2="730.000" y2="368.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="430.000" y1="288.000" x2="1030.000" y2="288.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="830.000" y1="128.000" x2="830.000" y2="368.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="430.000" y1="328.000" x2="1030.000" y2="328.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="930.000" y1="128.000" x2="930.000" y2="368.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="430.000" y1="368.000" x2="1030.000" y2="368.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<line x1="1030.000" y1="128.000" x2="1030.000" y2="368.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="155.000" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#675064">R</text>
+<text x="76.000" y="155.000" font-family="DejaVu Sans" font-size="22" font-weight="400" text-anchor="start" fill="#263944">React renderer</text>
+<line x1="574.000" y1="142.000" x2="586.000" y2="154.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="574.000" y1="154.000" x2="586.000" y2="142.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="674.000" y1="142.000" x2="686.000" y2="154.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="674.000" y1="154.000" x2="686.000" y2="142.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="774.000" y1="142.000" x2="786.000" y2="154.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="774.000" y1="154.000" x2="786.000" y2="142.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="874.000" y1="142.000" x2="886.000" y2="154.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="874.000" y1="154.000" x2="886.000" y2="142.000" stroke="#675064" stroke-width="2.8"/>
+<circle cx="980.000" cy="148.000" r="7" fill="#56736c"/>
+<text x="34.000" y="195.000" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#675064">P</text>
+<text x="76.000" y="195.000" font-family="DejaVu Sans" font-size="22" font-weight="400" text-anchor="start" fill="#263944">Preload bridge</text>
+<line x1="474.000" y1="182.000" x2="486.000" y2="194.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="474.000" y1="194.000" x2="486.000" y2="182.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="674.000" y1="182.000" x2="686.000" y2="194.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="674.000" y1="194.000" x2="686.000" y2="182.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="774.000" y1="182.000" x2="786.000" y2="194.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="774.000" y1="194.000" x2="786.000" y2="182.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="874.000" y1="182.000" x2="886.000" y2="194.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="874.000" y1="194.000" x2="886.000" y2="182.000" stroke="#675064" stroke-width="2.8"/>
+<circle cx="980.000" cy="188.000" r="7" fill="#56736c"/>
+<text x="34.000" y="235.000" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#675064">M</text>
+<text x="76.000" y="235.000" font-family="DejaVu Sans" font-size="22" font-weight="400" text-anchor="start" fill="#263944">Main IPC wiring</text>
+<circle cx="780.000" cy="228.000" r="7" fill="#56736c"/>
+<circle cx="880.000" cy="228.000" r="7" fill="#56736c"/>
+<circle cx="980.000" cy="228.000" r="7" fill="#56736c"/>
+<text x="34.000" y="275.000" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#675064">D</text>
+<text x="76.000" y="275.000" font-family="DejaVu Sans" font-size="22" font-weight="400" text-anchor="start" fill="#263944">Pure domain</text>
+<line x1="474.000" y1="262.000" x2="486.000" y2="274.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="474.000" y1="274.000" x2="486.000" y2="262.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="674.000" y1="262.000" x2="686.000" y2="274.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="674.000" y1="274.000" x2="686.000" y2="262.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="874.000" y1="262.000" x2="886.000" y2="274.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="874.000" y1="274.000" x2="886.000" y2="262.000" stroke="#675064" stroke-width="2.8"/>
+<circle cx="980.000" cy="268.000" r="7" fill="#56736c"/>
+<text x="34.000" y="315.000" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#675064">S</text>
+<text x="76.000" y="315.000" font-family="DejaVu Sans" font-size="22" font-weight="400" text-anchor="start" fill="#263944">SQLite repositories</text>
+<circle cx="980.000" cy="308.000" r="7" fill="#56736c"/>
+<text x="34.000" y="355.000" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#675064">T</text>
+<text x="76.000" y="355.000" font-family="DejaVu Sans" font-size="22" font-weight="400" text-anchor="start" fill="#263944">Shared contract</text>
+<circle cx="42.000" cy="399.000" r="7" fill="#56736c"/>
+<text x="61.000" y="406.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Direct source import</text>
+<line x1="334.000" y1="393.000" x2="346.000" y2="405.000" stroke="#675064" stroke-width="2.8"/>
+<line x1="334.000" y1="405.000" x2="346.000" y2="393.000" stroke="#675064" stroke-width="2.8"/>
+<text x="359.000" y="406.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">AST-rejected import</text>
+<text x="690.000" y="406.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Blank: no edge asserted</text>
+<line x1="34.000" y1="420.000" x2="1030.000" y2="420.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="444.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Renderer uses window.api; main IPC wiring injects a persistence port.</text>
+</svg>

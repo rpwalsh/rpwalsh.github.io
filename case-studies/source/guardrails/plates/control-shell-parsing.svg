@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528pt" height="223.308271pt" viewBox="0 0 1064 450" role="img">
+<title>Separate executable syntax from quoted data</title>
+<desc>Inert command-text specimens show the classifier&#x27;s interpretation. The sudo wrapper is removed from sudo -u root rm -Rf scratch, and grouped flags expose recursive deletion, yielding an ask decision. A quoted heredoc body is data and yields no finding. An unquoted heredoc command substitution and a command after the terminator remain visible and yield ask decisions. No shown command is executed.</desc>
+<rect width="1064" height="450" fill="#fcfbf8"/>
+<text x="34.000" y="37.000" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">Separate executable syntax from quoted data</text>
+<text x="34.000" y="72.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Inert command-text specimens · no command is executed</text>
+<text x="34.000" y="111.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">INPUT TEXT</text>
+<text x="621.000" y="111.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">MATCHED SEGMENT</text>
+<rect x="29.000" y="119.000" width="203.666" height="34.000" fill="#675064" opacity="0.12"/>
+<rect x="271.820" y="119.000" width="51.154" height="34.000" fill="#a97d49" opacity="0.2"/>
+<text x="34.000" y="145.000" font-family="DejaVu Sans Mono" font-size="25" font-weight="400" text-anchor="start" fill="#263944">sudo -u root rm -Rf scratch</text>
+<text x="621.000" y="145.000" font-family="DejaVu Sans Mono" font-size="25" font-weight="400" text-anchor="start" fill="#675064">rm -Rf scratch</text>
+<text x="34.000" y="182.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Wrapper removed · flags -R and -f retained</text>
+<text x="621.000" y="182.000" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#a97d49">ASK · recursive delete</text>
+<line x1="34.000" y1="202.000" x2="1030.000" y2="202.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="234.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">LITERAL BODY</text>
+<text x="34.000" y="271.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">cat &lt;&lt;&#x27;EOF&#x27;</text>
+<rect x="29.000" y="279.000" width="178.574" height="30.000" fill="#56736c" opacity="0.14"/>
+<text x="34.000" y="301.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">rm -rf scratch</text>
+<text x="34.000" y="331.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">EOF</text>
+<text x="34.000" y="397.000" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#56736c">NO FINDING</text>
+<text x="380.000" y="234.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">EXPANDING BODY</text>
+<text x="380.000" y="271.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">cat &lt;&lt;EOF</text>
+<rect x="375.000" y="279.000" width="214.697" height="30.000" fill="#a97d49" opacity="0.14"/>
+<text x="380.000" y="301.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">$(rm -rf scratch)</text>
+<text x="380.000" y="331.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">EOF</text>
+<text x="380.000" y="397.000" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#a97d49">ASK</text>
+<text x="726.000" y="234.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">AFTER TERMINATOR</text>
+<text x="726.000" y="271.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">cat &lt;&lt;&#x27;EOF&#x27;</text>
+<text x="726.000" y="301.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">notes</text>
+<text x="726.000" y="331.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">EOF</text>
+<rect x="721.000" y="339.000" width="178.574" height="30.000" fill="#a97d49" opacity="0.14"/>
+<text x="726.000" y="361.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">rm -rf scratch</text>
+<text x="726.000" y="397.000" font-family="DejaVu Sans" font-size="22" font-weight="600" text-anchor="start" fill="#a97d49">ASK</text>
+<line x1="34.000" y1="412.000" x2="1030.000" y2="412.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="440.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Literal bodies stay data; expansion and later commands remain visible.</text>
+</svg>

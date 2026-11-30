@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528pt" height="223.308271pt" viewBox="0 0 1064 450" role="img">
+<title>Permissions and hooks carry different authority</title>
+<desc>Selected configured native permission rules are shown separately from observed hook outputs. Typed-any edits are denied by the edit hook. Editing a named mechanics file yields a notice. Editing the settings file has a native ask rule and a governance notice. Recursive deletion is classified as ask. Force-push has a native ask rule but no classifier finding. Hard reset has a native deny rule and a classifier ask finding. Git status has a native allow rule and no classifier finding. A dash does not mean permission is granted.</desc>
+<rect width="1064" height="450" fill="#fcfbf8"/>
+<text x="34.000" y="37.000" font-family="DejaVu Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">Permissions and hooks carry different authority</text>
+<text x="34.000" y="72.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Configured native rules and independently exercised hook responses</text>
+<text x="34.000" y="117.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">REQUEST SPECIMEN</text>
+<text x="567.000" y="117.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">NATIVE RULE</text>
+<text x="810.000" y="117.000" font-family="DejaVu Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">HOOK OUTPUT</text>
+<line x1="34.000" y1="133.000" x2="1030.000" y2="133.000" stroke="#263944" stroke-width="1.5"/>
+<text x="34.000" y="161.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">TS: const value: any = input;</text>
+<text x="567.000" y="161.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">—</text>
+<text x="810.000" y="161.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#675064">DENY</text>
+<line x1="34.000" y1="173.000" x2="1030.000" y2="173.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="195.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Edit: src/main/game/rules.ts</text>
+<text x="567.000" y="195.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">—</text>
+<text x="810.000" y="195.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#263944">NOTICE</text>
+<line x1="34.000" y1="207.000" x2="1030.000" y2="207.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="229.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Edit: .claude/settings.json</text>
+<text x="567.000" y="229.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#a97d49">ASK</text>
+<text x="810.000" y="229.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#263944">NOTICE</text>
+<line x1="34.000" y1="241.000" x2="1030.000" y2="241.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="263.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Bash: rm -rf scratch</text>
+<text x="567.000" y="263.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">—</text>
+<text x="810.000" y="263.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#a97d49">ASK</text>
+<line x1="34.000" y1="275.000" x2="1030.000" y2="275.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="297.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Bash: git push --force</text>
+<text x="567.000" y="297.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#a97d49">ASK</text>
+<text x="810.000" y="297.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">—</text>
+<line x1="34.000" y1="309.000" x2="1030.000" y2="309.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="331.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Bash: git reset --hard</text>
+<text x="567.000" y="331.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#675064">DENY</text>
+<text x="810.000" y="331.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#a97d49">ASK</text>
+<line x1="34.000" y1="343.000" x2="1030.000" y2="343.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="365.000" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Bash: git status --short</text>
+<text x="567.000" y="365.000" font-family="DejaVu Sans" font-size="21" font-weight="600" text-anchor="start" fill="#56736c">ALLOW</text>
+<text x="810.000" y="365.000" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">—</text>
+<line x1="34.000" y1="377.000" x2="1030.000" y2="377.000" stroke="#d8dfdf" stroke-width="1.5"/>
+<text x="34.000" y="410.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">A notice adds review requirements without issuing a permission decision.</text>
+<text x="34.000" y="441.000" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">— = no specific native rule or no hook finding shown in this specimen.</text>
+</svg>

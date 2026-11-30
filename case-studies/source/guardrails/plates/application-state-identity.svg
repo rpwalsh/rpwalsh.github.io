@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="450" viewBox="0 0 1064 450" role="img" aria-labelledby="title">
+<title id="title">Authoritative next state and a complete paytable cache identity</title>
+<rect x="0" y="0" width="1064" height="450" fill="#FCFBF8" stroke="none" stroke-width="1.5"/>
+<text x="26" y="35" fill="#263944" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">RETURNED STATE AND CACHE KEYS KEEP THE UI COHERENT</text>
+<line x1="26" y1="54" x2="1038" y2="54" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="26" y="87" fill="#56736C" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start">The completed operation and the next action describe different state.</text>
+<line x1="525" y1="109" x2="525" y2="404" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="26" y="128" fill="#675064" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">Replace the complete state</text>
+<text x="26" y="172" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">Field</text>
+<text x="235" y="172" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">Result</text>
+<text x="390" y="172" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="700" text-anchor="start">State</text>
+<line x1="26" y1="184" x2="496" y2="184" stroke="#56736C" stroke-width="1.5"/>
+<text x="26" y="217" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">coins</text>
+<text x="235" y="217" fill="#263944" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start">0</text>
+<text x="390" y="217" fill="#675064" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start">0</text>
+<line x1="26" y1="230" x2="496" y2="230" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="26" y="253" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">multiplier</text>
+<text x="235" y="253" fill="#263944" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start">5</text>
+<text x="390" y="253" fill="#675064" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start">1</text>
+<line x1="26" y1="266" x2="496" y2="266" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="26" y="289" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">bet</text>
+<text x="235" y="289" fill="#263944" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start">50</text>
+<text x="390" y="289" fill="#675064" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start">10</text>
+<line x1="26" y1="302" x2="496" y2="302" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="26" y="325" fill="#263944" font-family="DejaVu Sans Mono" font-size="20" font-weight="400" text-anchor="start">canSpin</text>
+<text x="235" y="325" fill="#263944" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start">—</text>
+<text x="390" y="325" fill="#675064" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start">false</text>
+<line x1="26" y1="338" x2="496" y2="338" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="26" y="374" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Next bet and affordability arrive together.</text>
+<text x="26" y="402" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Second loss at 5×; balance reaches zero.</text>
+<text x="558" y="128" fill="#675064" font-family="DejaVu Sans" font-size="22" font-weight="700" text-anchor="start">Name every cache dependency</text>
+<text x="558" y="171" fill="#B8788C" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">Before</text>
+<text x="721" y="171" fill="#263944" font-family="DejaVu Sans Mono" font-size="22" font-weight="400" text-anchor="start">1 → 1</text>
+<text x="558" y="203" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Same multiplier, new machine.</text>
+<line x1="558" y1="220" x2="1038" y2="220" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="558" y="253" fill="#56736C" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start">After</text>
+<text x="558" y="286" fill="#263944" font-family="DejaVu Sans Mono" font-size="21" font-weight="400" text-anchor="start">challenge:1 → extended:1</text>
+<text x="558" y="319" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Fetch again; replace the table.</text>
+<text x="558" y="357" fill="#675064" font-family="DejaVu Sans" font-size="21" font-weight="400" text-anchor="start">+500 leaves · +6950 appears</text>
+<text x="558" y="394" fill="#263944" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">Unchanged key: no extra fetch.</text>
+<line x1="26" y1="416" x2="1038" y2="416" stroke="#D9DCE3" stroke-width="1.5"/>
+<text x="26" y="440" fill="#56736C" font-family="DejaVu Sans" font-size="20" font-weight="400" text-anchor="start">The component test changes configuration without remounting the paytable.</text>
+</svg>

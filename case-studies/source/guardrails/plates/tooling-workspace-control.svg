@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="528pt" height="225pt" viewBox="0 0 528 225" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 225 
+L 528 225 
+L 528 0 
+L 0 0 
+z
+" style="fill: #fcfbf8"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 18 32 
+L 510 32 
+" clip-path="url(#p16e83386d8)" style="fill: none; stroke: #d8dddc; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 27 66 
+L 27 145 
+" clip-path="url(#p16e83386d8)" style="fill: none; stroke: #56736c; stroke-width: 1.1"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 27 73 
+L 38 73 
+" clip-path="url(#p16e83386d8)" style="fill: none; stroke: #56736c"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 27 95 
+L 38 95 
+" clip-path="url(#p16e83386d8)" style="fill: none; stroke: #56736c"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 27 117 
+L 38 117 
+" clip-path="url(#p16e83386d8)" style="fill: none; stroke: #56736c"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 27 139 
+L 38 139 
+" clip-path="url(#p16e83386d8)" style="fill: none; stroke: #56736c"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 300 66 
+L 291 66 
+L 291 146 
+L 300 146 
+" clip-path="url(#p16e83386d8)" style="fill: none; stroke: #675064; stroke-width: 1.1"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 18 169 
+L 510 169 
+L 510 212 
+L 18 212 
+z
+" clip-path="url(#p16e83386d8)" style="fill: #f2f2ec"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 18 169 
+L 510 169 
+" clip-path="url(#p16e83386d8)" style="fill: none; stroke: #263944; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 18 212 
+L 510 212 
+" clip-path="url(#p16e83386d8)" style="fill: none; stroke: #d8dddc; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 267 169 
+L 267 212 
+" clip-path="url(#p16e83386d8)" style="fill: none; stroke: #675064"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 27 145 
+L 27 160 
+L 79 160 
+L 79 169 
+" clip-path="url(#p16e83386d8)" style="fill: none; stroke: #56736c; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 291 146 
+L 291 160 
+L 364 160 
+L 364 169 
+" clip-path="url(#p16e83386d8)" style="fill: none; stroke: #675064; stroke-width: 0.8"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 244 183 
+Q 252 183 258.881966 183 
+" clip-path="url(#p16e83386d8)" style="fill: none; stroke: #675064; stroke-linecap: round"/>
+    <path d="M 256.081966 181.6 
+L 258.881966 183 
+L 256.081966 184.4 
+z
+" clip-path="url(#p16e83386d8)" style="fill: #675064; stroke: #675064; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="18" y="21.264375" transform="rotate(-0 18 21.264375)">Implementation and control stay visible together</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #56736c" x="18" y="51.621406" transform="rotate(-0 18 51.621406)">IMPLEMENTATION WORKSPACE</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #675064" x="302" y="51.621406" transform="rotate(-0 302 51.621406)">REPOSITORY CONTROLS</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="44" y="75.759375" transform="rotate(-0 44 75.759375)">renderer</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="145" y="75.621406" transform="rotate(-0 145 75.621406)">presentation</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="44" y="97.759375" transform="rotate(-0 44 97.759375)">preload + IPC</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="145" y="97.621406" transform="rotate(-0 145 97.621406)">validated bridge</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="44" y="119.759375" transform="rotate(-0 44 119.759375)">domain</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="145" y="119.621406" transform="rotate(-0 145 119.621406)">authoritative state</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="44" y="141.759375" transform="rotate(-0 44 141.759375)">persistence</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="145" y="141.621406" transform="rotate(-0 145 141.621406)">durable records</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="306" y="75.759375" transform="rotate(-0 306 75.759375)">Permissions</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #637078" x="442" y="75.621406" transform="rotate(-0 442 75.621406)">capability</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="306" y="97.759375" transform="rotate(-0 306 97.759375)">Tool hooks</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #637078" x="442" y="97.621406" transform="rotate(-0 442 97.621406)">decisions</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="306" y="119.720313" transform="rotate(-0 306 119.720313)">Shared policy</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #637078" x="442" y="119.621406" transform="rotate(-0 442 119.621406)">invariants</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="306" y="141.759375" transform="rotate(-0 306 141.759375)">Verification + review</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #637078" x="442" y="141.621406" transform="rotate(-0 442 141.621406)">evidence</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #56736c" x="29" y="183.885938" transform="rotate(-0 29 183.885938)">tool_input</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="29" y="200.489297" transform="rotate(-0 29 200.489297)">file_path · new_string · command</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #675064" x="282" y="184.025" transform="rotate(-0 282 184.025)">hookSpecificOutput</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263944" x="282" y="200.621406" transform="rotate(-0 282 200.621406)">decision or additionalContext</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m0f07d3a916" d="M 0 1.8 
+C 0.477366 1.8 0.935244 1.610341 1.272792 1.272792 
+C 1.610341 0.935244 1.8 0.477366 1.8 0 
+C 1.8 -0.477366 1.610341 -0.935244 1.272792 -1.272792 
+C 0.935244 -1.610341 0.477366 -1.8 0 -1.8 
+C -0.477366 -1.8 -0.935244 -1.610341 -1.272792 -1.272792 
+C -1.610341 -0.935244 -1.8 -0.477366 -1.8 0 
+C -1.8 0.477366 -1.610341 0.935244 -1.272792 1.272792 
+C -0.935244 1.610341 -0.477366 1.8 0 1.8 
+z
+" style="stroke: #56736c"/>
+    </defs>
+    <g clip-path="url(#p16e83386d8)">
+     <use xlink:href="#m0f07d3a916" x="27" y="73" style="fill: #56736c; stroke: #56736c"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#p16e83386d8)">
+     <use xlink:href="#m0f07d3a916" x="27" y="95" style="fill: #56736c; stroke: #56736c"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p16e83386d8)">
+     <use xlink:href="#m0f07d3a916" x="27" y="117" style="fill: #56736c; stroke: #56736c"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#p16e83386d8)">
+     <use xlink:href="#m0f07d3a916" x="27" y="139" style="fill: #56736c; stroke: #56736c"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p16e83386d8">
+   <rect x="0" y="0" width="528" height="225"/>
+  </clipPath>
+ </defs>
+</svg>
