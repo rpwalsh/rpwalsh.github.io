@@ -66,12 +66,6 @@ export const portfolioStyles = {
     "boxShadow": "0 24px 64px -24px rgba(0,0,0,.55)",
     "padding": "clamp(.85rem,1.6vw,1.3rem)"
   },
-  "introWrap": {
-    "textWrap": "pretty"
-  },
-  "introHeading": {
-    "textWrap": "balance"
-  },
   "heroWhiteText": {
     "--_color": "#ffffff !important",
     "color": "#ffffff !important"
