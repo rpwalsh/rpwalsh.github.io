@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="528" height="248" preserveAspectRatio="xMinYMin meet" viewBox="0 0 528 248" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="528" height="248"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-248)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="528" height="248" style="stroke: none; stroke-linecap: butt; stroke-width: 0.6; fill: rgb(98%,96%,93%); fill-rule: evenodd;"/>
+			<text x="14" y="227" style="font-family: MissionSans-Bold; font-size: 14px;fill: rgb(16%,17%,17%); stroke:none;" transform="translate(0,454) scale(1,-1)">Predictive Action Brief</text>
+			<text x="436.1875" y="228" style="font-family: MissionSans-Bold; font-size: 10px;fill: rgb(20%,47%,47%); stroke:none;" transform="translate(0,456) scale(1,-1)">risklab.report/v1</text>
+			<text x="14" y="209" style="font-family: MissionSans; font-size: 10px;fill: rgb(40%,41%,41%); stroke:none;" transform="translate(0,418) scale(1,-1)">generatedFrom · CMD-20260522-1432A7</text>
+			<text x="426.763671875" y="209" style="font-family: MissionSans; font-size: 10px;fill: rgb(40%,41%,41%); stroke:none;" transform="translate(0,418) scale(1,-1)">advisory · summary</text>
+			<path d="M 14,199 L 514,199 Z" style="stroke: rgb(85%,85%,81%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="14" y="183" style="font-family: MissionSans-Bold; font-size: 9.5px;fill: rgb(20%,47%,47%); stroke:none;" transform="translate(0,366) scale(1,-1)">EVIDENCE REFERENCES</text>
+			<text x="335" y="183" style="font-family: MissionSans-Bold; font-size: 9.5px;fill: rgb(47%,35%,46%); stroke:none;" transform="translate(0,366) scale(1,-1)">ACTION REFERENCES</text>
+			<path d="M 319,89 L 319,188 Z" style="stroke: rgb(85%,85%,81%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="14" y="165" style="font-family: MissionSans-Bold; font-size: 10.5px;fill: rgb(16%,17%,17%); stroke:none;" transform="translate(0,330) scale(1,-1)">evt-08 · Lead signal</text>
+			<text x="14" y="152" style="font-family: MissionSans; font-size: 9.5px;fill: rgb(40%,41%,41%); stroke:none;" transform="translate(0,304) scale(1,-1)">May 19, 12:00 UTC · sample 1,296</text>
+			<text x="14" y="133" style="font-family: MissionSans-Bold; font-size: 10.5px;fill: rgb(16%,17%,17%); stroke:none;" transform="translate(0,266) scale(1,-1)">evt-10 · Link degradation</text>
+			<text x="14" y="120" style="font-family: MissionSans; font-size: 9.5px;fill: rgb(40%,41%,41%); stroke:none;" transform="translate(0,240) scale(1,-1)">May 19, 23:10 UTC · sample 1,430</text>
+			<text x="14" y="101" style="font-family: MissionSans-Bold; font-size: 10.5px;fill: rgb(16%,17%,17%); stroke:none;" transform="translate(0,202) scale(1,-1)">evt-12 · Signal shift</text>
+			<text x="14" y="88" style="font-family: MissionSans; font-size: 9.5px;fill: rgb(40%,41%,41%); stroke:none;" transform="translate(0,176) scale(1,-1)">May 20, 09:00 UTC · sample 1,548</text>
+			<text x="335" y="165" style="font-family: MissionSans-Bold; font-size: 10.5px;fill: rgb(47%,35%,46%); stroke:none;" transform="translate(0,330) scale(1,-1)">reroute</text>
+			<text x="335" y="151" style="font-family: MissionSans; font-size: 10px;fill: rgb(16%,17%,17%); stroke:none;" transform="translate(0,302) scale(1,-1)">Adjust route</text>
+			<text x="335" y="138" style="font-family: MissionSans; font-size: 9.5px;fill: rgb(40%,41%,41%); stroke:none;" transform="translate(0,276) scale(1,-1)">Coverage +8</text>
+			<text x="335" y="119" style="font-family: MissionSans-Bold; font-size: 10.5px;fill: rgb(47%,35%,46%); stroke:none;" transform="translate(0,238) scale(1,-1)">coverage</text>
+			<text x="335" y="105" style="font-family: MissionSans; font-size: 10px;fill: rgb(16%,17%,17%); stroke:none;" transform="translate(0,210) scale(1,-1)">Increase coverage</text>
+			<text x="335" y="92" style="font-family: MissionSans; font-size: 9.5px;fill: rgb(40%,41%,41%); stroke:none;" transform="translate(0,184) scale(1,-1)">Confidence +6</text>
+			<text x="14" y="75" style="font-family: MissionSans-Bold; font-size: 9.5px;fill: rgb(20%,47%,47%); stroke:none;" transform="translate(0,150) scale(1,-1)">PANEL TYPE / DATA REFERENCE</text>
+			<rect x="14" y="28" width="160" height="38" style="stroke: none; stroke-linecap: butt; stroke-width: 0.6; fill: rgb(94%,94%,90%); fill-rule: evenodd;"/>
+			<text x="22" y="51" style="font-family: MissionSans-Bold; font-size: 10px;fill: rgb(16%,17%,17%); stroke:none;" transform="translate(0,102) scale(1,-1)">line / posture</text>
+			<text x="22" y="37" style="font-family: MissionSans; font-size: 9.5px;fill: rgb(40%,41%,41%); stroke:none;" transform="translate(0,74) scale(1,-1)">Rendered chart</text>
+			<rect x="182" y="28" width="160" height="38" style="stroke: none; stroke-linecap: butt; stroke-width: 0.6; fill: rgb(94%,94%,90%); fill-rule: evenodd;"/>
+			<text x="190" y="51" style="font-family: MissionSans-Bold; font-size: 10px;fill: rgb(16%,17%,17%); stroke:none;" transform="translate(0,102) scale(1,-1)">rangeArea / forecast</text>
+			<text x="190" y="37" style="font-family: MissionSans; font-size: 9.5px;fill: rgb(40%,41%,41%); stroke:none;" transform="translate(0,74) scale(1,-1)">Rendered chart</text>
+			<rect x="350" y="28" width="160" height="38" style="stroke: none; stroke-linecap: butt; stroke-width: 0.6; fill: rgb(94%,94%,90%); fill-rule: evenodd;"/>
+			<text x="358" y="51" style="font-family: MissionSans-Bold; font-size: 10px;fill: rgb(16%,17%,17%); stroke:none;" transform="translate(0,102) scale(1,-1)">timeline / events</text>
+			<text x="358" y="37" style="font-family: MissionSans; font-size: 9.5px;fill: rgb(40%,41%,41%); stroke:none;" transform="translate(0,74) scale(1,-1)">Declared in specification</text>
+			<text x="14" y="12" style="font-family: MissionSans; font-size: 9.5px;fill: rgb(40%,41%,41%); stroke:none;" transform="translate(0,24) scale(1,-1)">Synthetic display fixture; report preserves run, evidence and action identity.</text>
+		</g>
+	</g>
+</svg>

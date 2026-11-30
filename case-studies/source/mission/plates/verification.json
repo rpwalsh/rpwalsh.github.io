@@ -1,0 +1,38 @@
+[
+  {
+    "stem": "mission-template-priorities",
+    "width_pt": 528.0,
+    "height_pt": 258.04510498046875,
+    "min_label_pt": 9.924812030075188,
+    "raster_images": 0,
+    "pdf_text_form": "vector outlines; editable text retained in SVG",
+    "source_label_count": 33
+  },
+  {
+    "stem": "mission-linked-records",
+    "width_pt": 528.0,
+    "height_pt": 228.2706756591797,
+    "min_label_pt": 9.924812030075188,
+    "raster_images": 0,
+    "pdf_text_form": "vector outlines; editable text retained in SVG",
+    "source_label_count": 33
+  },
+  {
+    "stem": "mission-scenario-controls",
+    "width_pt": 528.0,
+    "height_pt": 258.04510498046875,
+    "min_label_pt": 9.924812030075188,
+    "raster_images": 0,
+    "pdf_text_form": "vector outlines; editable text retained in SVG",
+    "source_label_count": 47
+  },
+  {
+    "stem": "mission-framework-surfaces",
+    "width_pt": 528.0,
+    "height_pt": 248.12030029296875,
+    "min_label_pt": 9.924812030075188,
+    "raster_images": 0,
+    "pdf_text_form": "vector outlines; editable text retained in SVG",
+    "source_label_count": 24
+  }
+]

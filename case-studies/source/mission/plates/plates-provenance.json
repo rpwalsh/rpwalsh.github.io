@@ -1,0 +1,68 @@
+{
+  "source": {
+    "repository": "devgrrl/devgrrl.github.io",
+    "path": "data/command-demo-display-contract.json",
+    "public_url": "https://devgrrl.github.io/data/command-demo-display-contract.json",
+    "captured": "2026-11-30",
+    "fixture_sha256": "5d8f8dfa038065f301710156a71542a8c2663d7649a2414e784f3e51452c152e",
+    "implementation_repository": "devgrrl/risklab",
+    "implementation_ref": "fe72ab89f52ce622c640b2e4535794e7f3bd0c8e",
+    "implementation_path": "site/command-demo.ts",
+    "note": "Exact values copied from the published portfolio data fixture. Source-derived diagrams, not screenshots or performance measurements."
+  },
+  "generated_by": "generate_product_plates.py",
+  "palette": {
+    "ivory": "#FAF7EF",
+    "charcoal": "#292C2D",
+    "teal": "#357A79",
+    "plum": "#785B76"
+  },
+  "kind": "Source-derived numerical chart and structured specimen; not screenshots",
+  "notes": [
+    "Input source is explicitly synthetic/display-only.",
+    "Clock figure retains every sample in its exact 36-hour detail window.",
+    "Report figure distinguishes rendered charts from the declared timeline reference."
+  ],
+  "plates": [
+    {
+      "stem": "shared-clock",
+      "width_pt": 528,
+      "height_pt": 248,
+      "minimum_label_pt": 9.5,
+      "files": {
+        "pdf": {
+          "name": "shared-clock.pdf",
+          "sha256": "470c58bf54c2d7663abc34fbf25027bfdce26531bf6b1012f58d68572d53d318"
+        },
+        "svg": {
+          "name": "shared-clock.svg",
+          "sha256": "a3ae07121a1d49db7578c472853a4c0aebf59ff403bbfd629af7d57568ed9137"
+        },
+        "png": {
+          "name": "shared-clock.png",
+          "sha256": "7a9146cd0b6943b65c572ad9b6176a008e8ab48037e29527f32b3917c311fac7"
+        }
+      }
+    },
+    {
+      "stem": "report-contract",
+      "width_pt": 528,
+      "height_pt": 248,
+      "minimum_label_pt": 9.5,
+      "files": {
+        "pdf": {
+          "name": "report-contract.pdf",
+          "sha256": "f1a88b1a75c3ec1035835614f859bec4925cadcb5452c0cd9023e94a5adb055b"
+        },
+        "svg": {
+          "name": "report-contract.svg",
+          "sha256": "1f88a12013db4bcbe2bdc32236b2c8f49c4eae1c38359f6b2bc875a7fd875962"
+        },
+        "png": {
+          "name": "report-contract.png",
+          "sha256": "ba75c8bb76476be6a4e6214ce06b1353c2fbaf0968b6ffad1de0e1636e000d04"
+        }
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@ export function installCaseStudyReader() {
     castlehale: { title: "Castlehale Press", filename: "Castlehale_Press_Engineering_Case_Study.pdf" },
     stay: { title: "StayPracticed", filename: "StayPracticed_Engineering_Case_Study.pdf" },
     risklab: { title: "RiskLab", filename: "RiskLab_Engineering_Case_Study.pdf" },
+    mission: { title: "RiskLab Mission", filename: "RiskLab_Mission_Engineering_Case_Study.pdf" },
     scce: { title: "SCCE", filename: "SCCE_Engineering_Case_Study.pdf" },
     laplacianos: { title: "LaplacianOS", filename: "LaplacianOS_Engineering_Case_Study.pdf" },
     dispatch: { title: "DispatchLayer", filename: "DispatchLayer_Engineering_Case_Study.pdf" },

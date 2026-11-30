@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528pt" height="228.270677pt" viewBox="0 0 1064 460" role="img">
+<title>One investigation retains its references</title>
+<desc>Exact synthetic records emitted for mission-overview, medium scale, mixed mode, seed24. Rows are observation, event, alert, evidence and annotation records. Columns are their sensor, track, facility, event and alert reference targets. Colored dots show direct references, including the alert-event-track links retained by evidence and annotation.</desc>
+<metadata>{&quot;repository&quot;: &quot;devgrrl/risklab&quot;, &quot;revision&quot;: &quot;fe72ab89f52ce622c640b2e4535794e7f3bd0c8e&quot;, &quot;evidence&quot;: &quot;plate-evidence.json&quot;, &quot;minimum_font_points&quot;: 9.924812030075188, &quot;scope&quot;: &quot;Source-derived configuration and synthetic fixture evidence&quot;}</metadata>
+<rect width="1064" height="460" fill="#fcfbf8"/>
+<text x="34" y="37" font-family="Open Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">One investigation retains its references</text>
+<text x="34" y="72" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Emitted synthetic specimen: Mission overview / medium / mixed / seed 24</text>
+<text x="34" y="112" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">RECORD</text>
+<text x="181" y="112" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">TYPE</text>
+<text x="366" y="112" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">TIME</text>
+<text x="478" y="108" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">S-01</text>
+<text x="478" y="134" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">Sensor</text>
+<text x="598" y="108" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">T-101</text>
+<text x="598" y="134" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">Track</text>
+<text x="718" y="108" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">F-01</text>
+<text x="718" y="134" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">Facility</text>
+<text x="838" y="108" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">EV-001</text>
+<text x="838" y="134" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">Event</text>
+<text x="958" y="108" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">AL-001</text>
+<text x="958" y="134" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">Alert</text>
+<rect x="28" y="150" width="1008" height="40" fill="#f0f2ef" opacity="1"/>
+<text x="34" y="177" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="start" fill="#263944">OBS-001</text>
+<text x="181" y="177" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Observation</text>
+<text x="366" y="177" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">08:00Z</text>
+<circle cx="478" cy="170" r="6" fill="#56736c"/>
+<text x="34" y="217" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="start" fill="#263944">EV-001</text>
+<text x="181" y="217" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Event</text>
+<text x="366" y="217" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">08:00Z</text>
+<circle cx="478" cy="210" r="6" fill="#56736c"/>
+<circle cx="598" cy="210" r="6" fill="#56736c"/>
+<circle cx="718" cy="210" r="6" fill="#56736c"/>
+<rect x="28" y="230" width="1008" height="40" fill="#f0f2ef" opacity="1"/>
+<text x="34" y="257" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="start" fill="#263944">AL-001</text>
+<text x="181" y="257" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Alert</text>
+<text x="366" y="257" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">08:00Z</text>
+<circle cx="478" cy="250" r="6" fill="#56736c"/>
+<circle cx="598" cy="250" r="6" fill="#56736c"/>
+<circle cx="718" cy="250" r="6" fill="#56736c"/>
+<circle cx="838" cy="250" r="6" fill="#56736c"/>
+<rect x="28" y="270" width="1008" height="40" fill="#f2edf1" opacity="1"/>
+<text x="34" y="297" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="start" fill="#263944">EVD-001</text>
+<text x="181" y="297" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Evidence</text>
+<text x="366" y="297" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">08:00Z</text>
+<circle cx="598" cy="290" r="6" fill="#675064"/>
+<circle cx="838" cy="290" r="6" fill="#675064"/>
+<circle cx="958" cy="290" r="6" fill="#675064"/>
+<rect x="28" y="310" width="1008" height="40" fill="#f2edf1" opacity="1"/>
+<text x="34" y="337" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="start" fill="#263944">NOTE-001</text>
+<text x="181" y="337" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Annotation</text>
+<text x="366" y="337" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">08:00Z</text>
+<circle cx="598" cy="330" r="6" fill="#675064"/>
+<circle cx="838" cy="330" r="6" fill="#675064"/>
+<circle cx="958" cy="330" r="6" fill="#675064"/>
+<line x1="28" y1="150" x2="1036" y2="150" stroke="#d8dfdf" stroke-width="1.2"/>
+<line x1="28" y1="350" x2="1036" y2="350" stroke="#d8dfdf" stroke-width="1.2"/>
+<circle cx="40" cy="383" r="6" fill="#56736c"/>
+<text x="57" y="390" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Direct record reference</text>
+<circle cx="419" cy="383" r="6" fill="#675064"/>
+<text x="436" y="390" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Links preserved in evidence and annotation</text>
+<text x="34" y="433" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">The shared IDs preserve event, entity and sensor context across analytical views.</text>
+</svg>

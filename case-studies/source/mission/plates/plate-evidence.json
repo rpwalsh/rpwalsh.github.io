@@ -1,0 +1,622 @@
+{
+  "repository": "devgrrl/risklab",
+  "revision": "fe72ab89f52ce622c640b2e4535794e7f3bd0c8e",
+  "verification": {
+    "total": 150,
+    "repeatable": 150,
+    "seedChangesOutput": 150,
+    "unresolvedReferences": 0,
+    "failures": []
+  },
+  "fixture_options": {
+    "templateId": "mission-overview",
+    "scale": "medium",
+    "mode": "mixed",
+    "seed": 24
+  },
+  "templates": [
+    {
+      "id": "mission-overview",
+      "title": "Mission overview",
+      "emphasis": "map-heavy",
+      "features": {
+        "map": true,
+        "timeline": true,
+        "alerts": true,
+        "table": true,
+        "graph": false,
+        "replay": false,
+        "evidence": false,
+        "inspector": true,
+        "compare": false,
+        "sensorHealth": true,
+        "environmental": false,
+        "savedWorkspaces": true,
+        "commandPalette": true,
+        "highDensityTable": false
+      }
+    },
+    {
+      "id": "track-analysis",
+      "title": "Track analysis",
+      "emphasis": "map-heavy",
+      "features": {
+        "map": true,
+        "timeline": true,
+        "alerts": true,
+        "table": true,
+        "graph": false,
+        "replay": false,
+        "evidence": false,
+        "inspector": true,
+        "compare": true,
+        "sensorHealth": false,
+        "environmental": false,
+        "savedWorkspaces": true,
+        "commandPalette": true,
+        "highDensityTable": false
+      }
+    },
+    {
+      "id": "sensor-fleet",
+      "title": "Sensor fleet",
+      "emphasis": "balanced",
+      "features": {
+        "map": true,
+        "timeline": true,
+        "alerts": true,
+        "table": true,
+        "graph": false,
+        "replay": false,
+        "evidence": false,
+        "inspector": true,
+        "compare": false,
+        "sensorHealth": true,
+        "environmental": false,
+        "savedWorkspaces": true,
+        "commandPalette": true,
+        "highDensityTable": true
+      }
+    },
+    {
+      "id": "alert-triage",
+      "title": "Alert triage",
+      "emphasis": "table-heavy",
+      "features": {
+        "map": false,
+        "timeline": true,
+        "alerts": true,
+        "table": true,
+        "graph": false,
+        "replay": false,
+        "evidence": true,
+        "inspector": true,
+        "compare": false,
+        "sensorHealth": false,
+        "environmental": false,
+        "savedWorkspaces": true,
+        "commandPalette": true,
+        "highDensityTable": false
+      }
+    },
+    {
+      "id": "replay-review",
+      "title": "Replay review",
+      "emphasis": "timeline-heavy",
+      "features": {
+        "map": true,
+        "timeline": true,
+        "alerts": false,
+        "table": true,
+        "graph": false,
+        "replay": true,
+        "evidence": true,
+        "inspector": true,
+        "compare": true,
+        "sensorHealth": false,
+        "environmental": false,
+        "savedWorkspaces": true,
+        "commandPalette": true,
+        "highDensityTable": false
+      }
+    },
+    {
+      "id": "environmental-ops",
+      "title": "Environmental ops",
+      "emphasis": "map-heavy",
+      "features": {
+        "map": true,
+        "timeline": true,
+        "alerts": true,
+        "table": true,
+        "graph": false,
+        "replay": false,
+        "evidence": false,
+        "inspector": true,
+        "compare": false,
+        "sensorHealth": false,
+        "environmental": true,
+        "savedWorkspaces": true,
+        "commandPalette": true,
+        "highDensityTable": false
+      }
+    },
+    {
+      "id": "spectrum-awareness",
+      "title": "Spectrum awareness",
+      "emphasis": "timeline-heavy",
+      "features": {
+        "map": true,
+        "timeline": true,
+        "alerts": true,
+        "table": true,
+        "graph": false,
+        "replay": false,
+        "evidence": false,
+        "inspector": true,
+        "compare": false,
+        "sensorHealth": false,
+        "environmental": false,
+        "savedWorkspaces": true,
+        "commandPalette": true,
+        "highDensityTable": false
+      }
+    },
+    {
+      "id": "network-ops",
+      "title": "Network ops",
+      "emphasis": "graph-heavy",
+      "features": {
+        "map": false,
+        "timeline": true,
+        "alerts": true,
+        "table": true,
+        "graph": true,
+        "replay": false,
+        "evidence": false,
+        "inspector": true,
+        "compare": true,
+        "sensorHealth": false,
+        "environmental": false,
+        "savedWorkspaces": true,
+        "commandPalette": true,
+        "highDensityTable": false
+      }
+    },
+    {
+      "id": "infrastructure-monitor",
+      "title": "Infrastructure monitor",
+      "emphasis": "balanced",
+      "features": {
+        "map": true,
+        "timeline": true,
+        "alerts": true,
+        "table": true,
+        "graph": false,
+        "replay": false,
+        "evidence": false,
+        "inspector": true,
+        "compare": false,
+        "sensorHealth": false,
+        "environmental": false,
+        "savedWorkspaces": true,
+        "commandPalette": true,
+        "highDensityTable": true
+      }
+    },
+    {
+      "id": "case-evidence-workbench",
+      "title": "Case evidence workbench",
+      "emphasis": "table-heavy",
+      "features": {
+        "map": false,
+        "timeline": true,
+        "alerts": true,
+        "table": true,
+        "graph": false,
+        "replay": false,
+        "evidence": true,
+        "inspector": true,
+        "compare": true,
+        "sensorHealth": false,
+        "environmental": false,
+        "savedWorkspaces": true,
+        "commandPalette": true,
+        "highDensityTable": false
+      }
+    }
+  ],
+  "records": [
+    {
+      "kind": "observation",
+      "id": "OBS-001",
+      "time": "08:00Z",
+      "references": [
+        "S-01"
+      ]
+    },
+    {
+      "kind": "event",
+      "id": "EV-001",
+      "time": "08:00Z",
+      "references": [
+        "T-101",
+        "F-01",
+        "S-01"
+      ]
+    },
+    {
+      "kind": "alert",
+      "id": "AL-001",
+      "time": "08:00Z",
+      "references": [
+        "T-101",
+        "F-01",
+        "EV-001",
+        "S-01"
+      ]
+    },
+    {
+      "kind": "evidence",
+      "id": "EVD-001",
+      "time": "08:00Z",
+      "references": [
+        "AL-001",
+        "EV-001",
+        "T-101"
+      ]
+    },
+    {
+      "kind": "annotation",
+      "id": "NOTE-001",
+      "time": "08:00Z",
+      "references": [
+        "AL-001",
+        "EV-001",
+        "T-101"
+      ]
+    }
+  ],
+  "scaleCounts": [
+    {
+      "scale": "lightweight",
+      "sensors": 8,
+      "observations": 8,
+      "tracks": 6,
+      "facilities": 4,
+      "nodes": 10,
+      "edges": 9,
+      "signalEvents": 10,
+      "environmentalSeries": 4,
+      "events": 10,
+      "alerts": 5,
+      "evidence": 4,
+      "annotations": 3,
+      "bookmarks": 3
+    },
+    {
+      "scale": "medium",
+      "sensors": 18,
+      "observations": 8,
+      "tracks": 12,
+      "facilities": 8,
+      "nodes": 18,
+      "edges": 17,
+      "signalEvents": 18,
+      "environmentalSeries": 4,
+      "events": 18,
+      "alerts": 8,
+      "evidence": 7,
+      "annotations": 3,
+      "bookmarks": 5
+    },
+    {
+      "scale": "stress",
+      "sensors": 42,
+      "observations": 8,
+      "tracks": 28,
+      "facilities": 16,
+      "nodes": 36,
+      "edges": 35,
+      "signalEvents": 42,
+      "environmentalSeries": 4,
+      "events": 42,
+      "alerts": 16,
+      "evidence": 12,
+      "annotations": 6,
+      "bookmarks": 8
+    }
+  ],
+  "modeMetrics": [
+    {
+      "mode": "clean",
+      "sensorStatus": {
+        "degraded": 2,
+        "healthy": 15,
+        "stale": 1
+      },
+      "trackStatus": {
+        "anomalous": 2,
+        "nominal": 8,
+        "monitoring": 2
+      },
+      "facilityStatus": {
+        "offline": 1,
+        "healthy": 6,
+        "degraded": 1
+      },
+      "eventSeverity": {
+        "error": 5,
+        "info": 9,
+        "warning": 4
+      },
+      "alertState": {
+        "acknowledged": 3,
+        "resolved": 3,
+        "investigating": 2
+      },
+      "graphStatus": {
+        "critical": 3,
+        "healthy": 12,
+        "warning": 3
+      },
+      "bookmarkCount": 5,
+      "hash": "399b317bce628e24e93534f7e6b6ba774de69c32e5d71a40cc7900b81ae268b0"
+    },
+    {
+      "mode": "mixed",
+      "sensorStatus": {
+        "degraded": 2,
+        "healthy": 14,
+        "stale": 2
+      },
+      "trackStatus": {
+        "anomalous": 3,
+        "nominal": 7,
+        "monitoring": 2
+      },
+      "facilityStatus": {
+        "offline": 1,
+        "healthy": 6,
+        "degraded": 1
+      },
+      "eventSeverity": {
+        "error": 5,
+        "info": 9,
+        "warning": 4
+      },
+      "alertState": {
+        "new": 2,
+        "investigating": 2,
+        "acknowledged": 2,
+        "suppressed": 2
+      },
+      "graphStatus": {
+        "critical": 3,
+        "healthy": 12,
+        "warning": 3
+      },
+      "bookmarkCount": 5,
+      "hash": "65e6d9591ad2a48e141d1e18950a22e46e595c4dd5b7829d383c46d81b94e16f"
+    },
+    {
+      "mode": "incident-heavy",
+      "sensorStatus": {
+        "degraded": 2,
+        "healthy": 15,
+        "stale": 1
+      },
+      "trackStatus": {
+        "anomalous": 6,
+        "nominal": 5,
+        "monitoring": 1
+      },
+      "facilityStatus": {
+        "offline": 1,
+        "healthy": 6,
+        "degraded": 1
+      },
+      "eventSeverity": {
+        "error": 9,
+        "info": 6,
+        "warning": 3
+      },
+      "alertState": {
+        "new": 2,
+        "investigating": 2,
+        "acknowledged": 2,
+        "suppressed": 2
+      },
+      "graphStatus": {
+        "critical": 6,
+        "healthy": 9,
+        "warning": 3
+      },
+      "bookmarkCount": 5,
+      "hash": "31cdc75245fb0c0cfd1d5146963803749006e8d6099cddc2bd69fca9592aef38"
+    },
+    {
+      "mode": "degraded",
+      "sensorStatus": {
+        "degraded": 3,
+        "healthy": 12,
+        "stale": 3
+      },
+      "trackStatus": {
+        "anomalous": 2,
+        "nominal": 8,
+        "monitoring": 2
+      },
+      "facilityStatus": {
+        "offline": 2,
+        "healthy": 4,
+        "degraded": 2
+      },
+      "eventSeverity": {
+        "error": 5,
+        "info": 9,
+        "warning": 4
+      },
+      "alertState": {
+        "new": 2,
+        "investigating": 2,
+        "acknowledged": 2,
+        "suppressed": 2
+      },
+      "graphStatus": {
+        "critical": 3,
+        "healthy": 12,
+        "warning": 3
+      },
+      "bookmarkCount": 5,
+      "hash": "13b5ade88db9cd3bb55855daf79628ce84302f5d69f25ed5da9d5d4995841fa5"
+    },
+    {
+      "mode": "replay-rich",
+      "sensorStatus": {
+        "degraded": 2,
+        "healthy": 15,
+        "stale": 1
+      },
+      "trackStatus": {
+        "anomalous": 2,
+        "nominal": 8,
+        "monitoring": 2
+      },
+      "facilityStatus": {
+        "offline": 1,
+        "healthy": 6,
+        "degraded": 1
+      },
+      "eventSeverity": {
+        "error": 5,
+        "info": 9,
+        "warning": 4
+      },
+      "alertState": {
+        "new": 2,
+        "investigating": 2,
+        "acknowledged": 2,
+        "suppressed": 2
+      },
+      "graphStatus": {
+        "critical": 3,
+        "healthy": 12,
+        "warning": 3
+      },
+      "bookmarkCount": 5,
+      "hash": "fe0c9a3a6b62884f964dc9cb0d7a003d7676e577d65d44cdb8a850962e105001"
+    }
+  ],
+  "frameworks": [
+    {
+      "id": "react",
+      "label": "React",
+      "full_app_init": true,
+      "slice_init": false,
+      "runtime_form": "React Mission composition",
+      "generated_paths": [
+        "package.json",
+        "tsconfig.json",
+        "vite.config.ts",
+        "index.html",
+        "src/main.tsx",
+        "src/App.tsx",
+        "src/pages/MissionDashboard.tsx",
+        "src/mission.config.ts",
+        "src/mission.data.ts",
+        "src/styles.css",
+        "src/app/routes.tsx",
+        "src/__tests__/mission.test.tsx",
+        "README.md"
+      ]
+    },
+    {
+      "id": "vanilla",
+      "label": "Vanilla",
+      "full_app_init": true,
+      "slice_init": false,
+      "runtime_form": "Model-driven console + charts",
+      "generated_paths": [
+        "package.json",
+        "tsconfig.json",
+        "index.html",
+        "src/main.ts",
+        "src/mission.config.ts",
+        "src/mission.data.ts",
+        "src/styles.css",
+        "README.md"
+      ]
+    },
+    {
+      "id": "vue",
+      "label": "Vue",
+      "full_app_init": false,
+      "slice_init": true,
+      "runtime_form": "Vue scenario / route snippet",
+      "generated_paths": [
+        "package.json",
+        "src/mission/mission-overview/index.vue",
+        "src/mission/mission-overview/mission.config.ts",
+        "src/mission/mission-overview/mission.data.ts",
+        "README.md"
+      ]
+    },
+    {
+      "id": "svelte",
+      "label": "Svelte",
+      "full_app_init": false,
+      "slice_init": true,
+      "runtime_form": "Svelte scenario / route snippet",
+      "generated_paths": [
+        "package.json",
+        "src/mission/mission-overview/index.svelte",
+        "src/mission/mission-overview/mission.config.ts",
+        "src/mission/mission-overview/mission.data.ts",
+        "README.md"
+      ]
+    },
+    {
+      "id": "angular",
+      "label": "Angular",
+      "full_app_init": false,
+      "slice_init": true,
+      "runtime_form": "Scenario and route snippet",
+      "generated_paths": [
+        "package.json",
+        "src/mission/mission-overview/index.ts",
+        "src/mission/mission-overview/mission.config.ts",
+        "src/mission/mission-overview/mission.data.ts",
+        "README.md"
+      ]
+    },
+    {
+      "id": "lit",
+      "label": "Lit",
+      "full_app_init": false,
+      "slice_init": true,
+      "runtime_form": "Scenario + adapter imports",
+      "generated_paths": [
+        "package.json",
+        "src/mission/mission-overview/index.ts",
+        "src/mission/mission-overview/mission.config.ts",
+        "src/mission/mission-overview/mission.data.ts",
+        "README.md"
+      ]
+    },
+    {
+      "id": "solid",
+      "label": "Solid",
+      "full_app_init": false,
+      "slice_init": true,
+      "runtime_form": "Scenario + route component",
+      "generated_paths": [
+        "package.json",
+        "src/mission/mission-overview/index.tsx",
+        "src/mission/mission-overview/mission.config.ts",
+        "src/mission/mission-overview/mission.data.ts",
+        "README.md"
+      ]
+    }
+  ]
+}

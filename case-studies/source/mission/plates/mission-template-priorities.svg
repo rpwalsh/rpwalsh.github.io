@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528pt" height="258.045113pt" viewBox="0 0 1064 520" role="img">
+<title>Operational intent sets the default emphasis</title>
+<desc>Ten real Mission template definitions. Each row shows its default layout emphasis and whether map, timeline, graph, replay, evidence and compare features are enabled. This is a registry-default matrix, not an assertion of adapter feature parity.</desc>
+<metadata>{&quot;repository&quot;: &quot;devgrrl/risklab&quot;, &quot;revision&quot;: &quot;fe72ab89f52ce622c640b2e4535794e7f3bd0c8e&quot;, &quot;evidence&quot;: &quot;plate-evidence.json&quot;, &quot;minimum_font_points&quot;: 9.924812030075188, &quot;scope&quot;: &quot;Source-derived configuration and synthetic fixture evidence&quot;}</metadata>
+<rect width="1064" height="520" fill="#fcfbf8"/>
+<text x="34" y="37" font-family="Open Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">Operational intent sets the default emphasis</text>
+<text x="34" y="72" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Ten template definitions, each with five declared specializations</text>
+<text x="34" y="113" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">TEMPLATE</text>
+<text x="329" y="113" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">EMPHASIS</text>
+<text x="490" y="113" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">Map</text>
+<text x="587" y="113" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">Timeline</text>
+<text x="684" y="113" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">Graph</text>
+<text x="781" y="113" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">Replay</text>
+<text x="878" y="113" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">Evidence</text>
+<text x="975" y="113" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">Compare</text>
+<rect x="28" y="128" width="1008" height="30" fill="#f0f2ef" opacity="1"/>
+<text x="34" y="150" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Mission overview</text>
+<text x="329" y="150" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Map</text>
+<circle cx="490" cy="143" r="5.5" fill="#56736c"/>
+<circle cx="587" cy="143" r="5.5" fill="#56736c"/>
+<text x="34" y="180" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Track analysis</text>
+<text x="329" y="180" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Map</text>
+<circle cx="490" cy="173" r="5.5" fill="#56736c"/>
+<circle cx="587" cy="173" r="5.5" fill="#56736c"/>
+<circle cx="975" cy="173" r="5.5" fill="#56736c"/>
+<rect x="28" y="188" width="1008" height="30" fill="#f0f2ef" opacity="1"/>
+<text x="34" y="210" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Sensor fleet</text>
+<text x="329" y="210" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Balanced</text>
+<circle cx="490" cy="203" r="5.5" fill="#56736c"/>
+<circle cx="587" cy="203" r="5.5" fill="#56736c"/>
+<text x="34" y="240" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Alert triage</text>
+<text x="329" y="240" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Table</text>
+<circle cx="587" cy="233" r="5.5" fill="#56736c"/>
+<circle cx="878" cy="233" r="5.5" fill="#56736c"/>
+<rect x="28" y="248" width="1008" height="30" fill="#f0f2ef" opacity="1"/>
+<text x="34" y="270" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Replay review</text>
+<text x="329" y="270" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Timeline</text>
+<circle cx="490" cy="263" r="5.5" fill="#56736c"/>
+<circle cx="587" cy="263" r="5.5" fill="#56736c"/>
+<circle cx="781" cy="263" r="5.5" fill="#56736c"/>
+<circle cx="878" cy="263" r="5.5" fill="#56736c"/>
+<circle cx="975" cy="263" r="5.5" fill="#56736c"/>
+<text x="34" y="300" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Environmental ops</text>
+<text x="329" y="300" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Map</text>
+<circle cx="490" cy="293" r="5.5" fill="#56736c"/>
+<circle cx="587" cy="293" r="5.5" fill="#56736c"/>
+<rect x="28" y="308" width="1008" height="30" fill="#f0f2ef" opacity="1"/>
+<text x="34" y="330" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Spectrum awareness</text>
+<text x="329" y="330" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Timeline</text>
+<circle cx="490" cy="323" r="5.5" fill="#56736c"/>
+<circle cx="587" cy="323" r="5.5" fill="#56736c"/>
+<text x="34" y="360" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Network ops</text>
+<text x="329" y="360" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Graph</text>
+<circle cx="587" cy="353" r="5.5" fill="#56736c"/>
+<circle cx="684" cy="353" r="5.5" fill="#56736c"/>
+<circle cx="975" cy="353" r="5.5" fill="#56736c"/>
+<rect x="28" y="368" width="1008" height="30" fill="#f0f2ef" opacity="1"/>
+<text x="34" y="390" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Infrastructure monitor</text>
+<text x="329" y="390" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Balanced</text>
+<circle cx="490" cy="383" r="5.5" fill="#56736c"/>
+<circle cx="587" cy="383" r="5.5" fill="#56736c"/>
+<text x="34" y="420" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Case evidence workbench</text>
+<text x="329" y="420" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Table</text>
+<circle cx="587" cy="413" r="5.5" fill="#56736c"/>
+<circle cx="878" cy="413" r="5.5" fill="#56736c"/>
+<circle cx="975" cy="413" r="5.5" fill="#56736c"/>
+<line x1="28" y1="128" x2="1036" y2="128" stroke="#d8dfdf" stroke-width="1.2"/>
+<line x1="28" y1="428" x2="1036" y2="428" stroke="#d8dfdf" stroke-width="1.2"/>
+<circle cx="40" cy="463" r="5.5" fill="#56736c"/>
+<text x="56" y="470" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Enabled in template defaults</text>
+<text x="380" y="470" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Blank: feature is off in that template</text>
+<text x="34" y="502" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">These defaults describe information priority; framework runtime depth differs.</text>
+</svg>

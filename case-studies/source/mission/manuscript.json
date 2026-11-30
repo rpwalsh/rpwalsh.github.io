@@ -1,0 +1,445 @@
+{
+  "title": "RiskLab Mission — Building a Coordinated Analytical Workbench",
+  "running_title": "RiskLab Mission",
+  "author": "Sarah Mackenzie Walsh",
+  "date": "November 2026",
+  "subject": "Application architecture, linked records, editable scaffolding, synchronized analytical views and evidence-preserving reports",
+  "pages": [
+    {
+      "page": 1,
+      "cover": true,
+      "title": "RiskLab Mission: Building a\nCoordinated Analytical Workbench",
+      "title_size": 28,
+      "kicker": "Application architecture",
+      "deck": "Operational intent, shared record identity and editable application composition.",
+      "image": "images/signal-watch.jpg",
+      "caption": "Signal Watch in the public Mission Console, captured November 30, 2026. Activity, emission index and signal drift share a five-minute clock; the display identifies its synthetic data provenance.",
+      "paragraphs": [
+        "I built RiskLab Mission around the relationships an analyst needs to preserve: the sensor supplying context, the entity under review, the event raising an alert and the evidence supporting an investigation. Maps, tables, timelines and graphs provide different ways to examine that structure.",
+        "I organized the system into a shared mission model, template registry, scaffold planner and framework integration surfaces. RiskLab Charts owns rendering; RiskLab UI supplies analytical primitives and workbench contracts. Mission adds application purpose, related domain records and composition.",
+        "Ten templates express different priorities, from track analysis and sensor health to alert triage, network dependencies and evidence assembly. A monitoring objective becomes readable configuration and an editable scaffold, with scenario generation behind a separate data boundary.",
+        "The project has several expressions. The shared library supplies contracts, fixtures and generation. A React consumer composes an analytical deck. The current public console, shown above, is a separate implementation with its own display contract and interaction lifecycle. Each boundary has a distinct role.",
+        "The contribution is a reusable application vocabulary with inspectable connections. Intent is recorded as configuration, evidence retains identity, and generated output remains ordinary source an application team can own. This study follows those decisions from the core model through the working console."
+      ]
+    },
+    {
+      "page": 2,
+      "title": "From intent to information priority",
+      "kicker": "Template architecture",
+      "plate": "plates/mission-template-priorities.pdf",
+      "caption": "Mission template registry. The matrix shows actual default emphasis and selected feature flags across ten templates. These are application definitions; integration depth is described separately.",
+      "paragraphs": [
+        "I made the template registry carry the operational question. A template defines its purpose, monitoring focus, panel roles, routes, layout emphasis and feature defaults. This places information architecture in an explicit model that the CLI and application can both consume. The user chooses a task, and the system can describe the resulting composition before generating its source.",
+        "The distinctions are concrete. Alert triage puts a grouped queue, related events and decision context around a table emphasis. Network operations puts dependency relationships first, with an adjacency table, incident timeline and focused inspector. Replay review centers the timeline, synchronized context, bookmarks and notes. Each arrangement gives the primary analytical task a clear place while retaining supporting context.",
+        "Specialization provides another level of reuse. The network template can describe a service dependency graph, site network or communications topology. The evidence template can organize an incident case, inspection or after-action pack. These choices carry recommended domains and contextual descriptions within a common definition. Across the registry, ten templates declare fifty specializations.",
+        "The guided CLI starts with monitoring intent and recommends the matching template. A direct template selection is also available. Defaults then resolve through specialization and template metadata, while explicit layout choices can take precedence. Feature choices remain visible in the generated configuration, so the initial composition is open to review and adjustment.",
+        "This structure gives me a precise unit of application design. A template is more than a collection of panel titles: it names the task, the initial emphasis and the supporting surfaces. At the same time, its definition remains separate from the framework component that renders it."
+      ]
+    },
+    {
+      "page": 3,
+      "title": "Identity across the investigation",
+      "kicker": "Shared domain model",
+      "plate": "plates/mission-linked-records.pdf",
+      "caption": "Scenario reference specimen. Every mark is an explicit reference in the emitted medium, mixed, seed-24 fixture. Evidence and annotations preserve the alert, event and track relationship.",
+      "paragraphs": [
+        "I represented the mission as related records. Sensors carry status, location, freshness and confidence. Tracks carry classification, condition and timestamped points. Events and alerts retain explicit references to the entities and sensors that give them context. Evidence and annotations preserve those links as part of their own records.",
+        "The specimen makes that structure visible. Event EV-001 refers to track T-101, facility F-01 and sensor S-01. Alert AL-001 retains those references and adds the event. Evidence EVD-001 preserves the alert, event and track together. Annotation NOTE-001 carries the same three references, so the note remains attached to a particular analytical context.",
+        "A consumer can use those IDs to resolve context for an inspector, related-record view or evidence surface. The reference is part of the data model and remains usable when display labels change. That matters when several views describe one entity differently: a track label, an alert summary and an evidence title can change while their reference remains explicit.",
+        "I also kept the underlying domain records separate from their presentation summaries. The same scenario can project sensors into a fleet list, nodes into a network list or facilities into an infrastructure list. Those summaries select the fields useful for a particular template while retaining the original record IDs.",
+        "Explicit references make the fixture inspectable as well as useful to the interface. Each referenced sensor, entity, event and graph endpoint can be checked against the records the generator emits. The contract provides a foundation for navigation and evidence assembly; an integrating application still owns the persistence and operational rules that give those records their lasting meaning."
+      ]
+    },
+    {
+      "page": 4,
+      "title": "Reproducible operating pictures",
+      "kicker": "Scenario engineering",
+      "plate": "plates/mission-scenario-controls.pdf",
+      "caption": "Executed scenario output. Scale changes population; mode changes the mix of conditions. Bars and counts are derived from the Mission Overview generator at seed 24, with explicit denominators for condition comparisons.",
+      "paragraphs": [
+        "I separated fixture size from operating condition. The lightweight, medium and stress presets choose record populations. Scenario modes influence health, anomalies, severity and supporting series. This gives an application a repeatable way to exercise different combinations of ordinary and exceptional conditions while retaining a stable domain vocabulary.",
+        "At medium scale, the generator emits eighteen sensors, twelve tracks, eighteen events, eight alerts and seven evidence items. Incident-heavy mode produces six anomalous tracks instead of the mixed mode’s three, and nine error-severity events instead of five. Degraded mode shifts the emphasis toward health problems, increasing unhealthy sensors from four to six. The controls vary different aspects of the fixture.",
+        "Generation follows a fixed order. Sensors, tracks, facilities and graph records exist before events and alerts refer to them. Evidence and annotations are then assembled from those related records. An eight-step hourly timeline supplies common temporal positions, while a seeded pseudo-random sequence supplies repeatable variation in values and geometry.",
+        "The seed is useful because a reviewer can return to the same operating picture. A changed source revision or generation order can change that picture, so reproducibility belongs to the combination of implementation and options. I keep those inputs explicit when comparing scenarios or preserving an example for review.",
+        "These fixtures support application development: they populate linked views, expose degraded states and make the model tangible before a product-specific adapter is connected. Their values are illustrative, and the larger preset supplies more records within the same schema. The important property is controlled, inspectable variation across a coherent set of records."
+      ]
+    },
+    {
+      "page": 5,
+      "title": "Inspecting the application plan",
+      "kicker": "Scaffold engineering",
+      "table": {
+        "headers": [
+          "Plan specimen",
+          "Concrete result"
+        ],
+        "widths": [
+          154,
+          374
+        ],
+        "row_padding": 9,
+        "rows": [
+          [
+            "Selection",
+            "React; Mission overview; coastal-maritime specialization"
+          ],
+          [
+            "Application choices",
+            "Medium / mixed / seed 24; router, sample test and README enabled"
+          ],
+          [
+            "Generated output",
+            "13 file records, including app entry, dashboard, configuration, scenario and routes"
+          ],
+          [
+            "Dependencies",
+            "Shared Mission and Charts, matching React Mission / UI / Charts, React and router"
+          ]
+        ]
+      },
+      "caption": "Scaffold-plan specimen from the executed planner. The plan describes file contents and integration requirements before the CLI writer applies them.",
+      "paragraphs": [
+        "I separated the description of an application from the operation that writes it. The scaffold planner accepts the selected framework, template, specialization and application options. It resolves those choices into a value containing file records, dependency names, starter configuration, a summary and next steps. The CLI is responsible for turning that value into files.",
+        "This separation makes generation inspectable. A caller can examine the resolved configuration and intended output without embedding filesystem behavior in the template registry. The plan also gives tests a concrete object to check: which packages are selected, which files are generated and which template choices survive into the application. Its destination is resolved against the current working directory, keeping path resolution explicit alongside the output.",
+        "Initialization and addition are different operations. React initialization generates a Vite application with an entry point, an app, a Mission dashboard, configuration, scenario data and styles. Optional routing, a sample test and a README extend that output. Vanilla initialization creates its own entry and mounts the Mission console. Add mode generates a template-specific mission slice that a host application can incorporate.",
+        "The specimen above enables the React router, sample test and README, producing thirteen file records. The dashboard passes its configuration and scenario to the Mission runtime. Dependencies are selected through the framework mapping, so the Mission, UI and chart integrations use the corresponding React packages. The resulting files describe an ordinary application structure that can be read and edited after generation.",
+        "The writer has a narrow implementation: create the required directories, then write each planned file. Dependency installation is a separate optional CLI step. The planning boundary provides inspectability, and the current writer applies the plan through straightforward filesystem operations. A larger provisioning workflow would own its file collision policy and rollback.",
+        "I treat generated source as application ownership transferred to the integrating team. The planner gives that team a coherent starting point, while the configuration, data adapter and framework entry remain visible seams for further work. Those seams stay accessible as a team extends a panel, replaces a fixture source or develops its own product behavior. The useful result is a concrete, understandable application whose initial choices can be traced back to the monitoring task."
+      ]
+    },
+    {
+      "page": 6,
+      "title": "Seven integration surfaces",
+      "kicker": "Framework boundaries",
+      "plate": "plates/mission-framework-surfaces.pdf",
+      "caption": "Initialization and runtime matrix. React and vanilla emit full Vite application scaffolds. Five other frameworks expose integration slices. The shared configuration and scenario contract remain separate from each adapter’s runtime form.",
+      "paragraphs": [
+        "I kept the domain contract in the shared Mission package and made framework integration a separate concern. The package family aligns Mission, UI and Charts names for React, vanilla, Vue, Svelte, Angular, Lit and Solid. That organization makes the dependency relationship legible and gives each integration a clear boundary around the shared model.",
+        "The implementations have distinct forms. React provides the richer Mission composition, using the shared contracts with analytical UI and chart components. Vanilla creates a console from the common console model and mounts its chart instances. Before a remount, it destroys the previous chart instances, making the lifetime of those renderers explicit at the adapter boundary.",
+        "The remaining five surfaces provide framework-specific snippets or route slices. They introduce scenario creation and the corresponding UI and chart imports within the host framework’s conventions. Their initialization output includes configuration and data alongside the slice, with instructions for connecting it to an existing application shell.",
+        "This distinction is reflected directly in generation. React and vanilla receive complete Vite application scaffolds. Vue, Svelte, Angular, Lit and Solid receive integration material for a host application. The matrix describes the output a developer receives, while the runtime column identifies the implementation they are connecting to.",
+        "The architectural value is the stable ownership of meaning. A sensor, event or evidence reference belongs to the shared model. The framework decides how that model becomes a component, mounted console or route. This leaves room for integrations to develop independently without requiring one framework’s implementation to become the definition of the mission itself."
+      ]
+    },
+    {
+      "page": 7,
+      "title": "Configuration and application ownership",
+      "kicker": "Integration design",
+      "deck": "The generated starter exposes the decisions a product team needs to change.",
+      "paragraphs": [
+        "I kept application intent and scenario creation in separate generated modules. The configuration names the template, specialization, purpose, framework, layout emphasis, features and starter routes. Presentation choices sit alongside them: theme, density, motion, contrast and branding. The scenario options describe the initial data fixture. Together they make the starter’s assumptions visible without mixing the records themselves into the application definition.",
+        "The default-selection path resolves those choices in a defined order. A recognized template or alias selects the template definition; the selected specialization falls back to the first available specialization. An explicit layout choice takes precedence over a specialization’s default emphasis and then the template’s base emphasis. Feature defaults come from the template. The CLI also supplies concrete initial presentation choices: dark theme, compact density, reduced motion, standard contrast and neutral branding.",
+        "The data module consumes the scenario options and creates the initial mission scenario. An optional asynchronous adapter stub returns that scenario through a load boundary. This is a useful place to begin replacing fixture generation with application data because the caller can continue to receive a familiar model while the source of the records changes. The React starter passes both configuration and scenario into the Mission view, preserving that separation at the composition point.",
+        "The configuration also carries the selected data domains, such as tracks, sensors, alerts or evidence. Those values express the intended focus of the starter. The current generator still emits its related domain arrays together, giving the fixture enough context to maintain its links. An application adapter can use the declared focus when deciding what to retrieve and normalize, while preserving the references its chosen views require.",
+        "Routing follows the same ownership pattern. When enabled, the React starter creates a dashboard route and a support route using the template’s secondary route metadata. The support page carries its title and summary, leaving its product behavior to the application. A template therefore supplies navigational intent as well as visual emphasis, while the generated route remains an editable part of the host application.",
+        "The generated README identifies the next integration steps: replace the adapter stub, connect product-specific map or graph renderers and keep the configuration as the visible source of application choices. This makes adaptation incremental. A team can change its data source, refine a renderer or add application routing while retaining the surrounding mission vocabulary and the configuration that explains why those surfaces are present.",
+        "That boundary also clarifies responsibility. The starter provides a typed contract and an initial composition. The application owns the meaning of its incoming statuses, the freshness of its observations, its persistence rules and the actions available to its users. Keeping those decisions explicit gives the shared library a useful scope: it can organize an analytical application without pretending to know the operational policy of every product built on it."
+      ]
+    },
+    {
+      "page": 8,
+      "title": "Concrete verification results",
+      "kicker": "Evidence and validation",
+      "table": {
+        "headers": [
+          "Check",
+          "Scope",
+          "Observed result"
+        ],
+        "widths": [
+          144,
+          245,
+          139
+        ],
+        "row_padding": 10,
+        "rows": [
+          [
+            "Same-seed repeatability",
+            "10 templates × 3 scales × 5 modes",
+            "150 identical repeats"
+          ],
+          [
+            "Changed-seed variation",
+            "Seed 24 compared with seed 25",
+            "150 changed outputs"
+          ],
+          [
+            "Direct references",
+            "Sensors, entities, evidence, annotations and graph endpoints",
+            "0 unresolved references"
+          ]
+        ]
+      },
+      "caption": "Finite source-based fixture checks. Full emitted JSON was compared at one pinned implementation revision; reference checks resolved explicit links against the emitted record IDs.",
+      "paragraphs": [
+        "I verified the core against outcomes that the implementation can demonstrate directly. The template registry exposes ten definitions, each with five specializations. The planner emits a readable application configuration and a concrete file plan. The scenario generator produces related domain records whose identity and repeatability can be inspected independently of a rendered screen.",
+        "For the scenario check, I evaluated every combination of ten templates, three scales and five modes. Each combination was generated twice with seed 24, and the complete emitted JSON matched in all 150 cases. I then changed the seed to 25. All 150 combinations produced a different result, confirming that the fixture responds to the explicit variation control while remaining repeatable for the same inputs.",
+        "I also resolved direct references against the records emitted in each scenario. The check covered observation sensor IDs, event and alert entity and sensor references, evidence and annotation links, and graph edge endpoints. No unresolved references were found. This connects a structural design decision to a concrete result: the relationships carried by the fixture have corresponding records available to a consumer.",
+        "The check is deliberately tied to a particular implementation and finite set of options. Reordering random draws or changing generation rules can change a seeded fixture in a later revision. Preserving the revision and options makes an example reproducible and gives future changes a meaningful comparison point. The larger preset is useful for exercising denser views, while performance measurement remains a separate question from these record-count and identity checks.",
+        "Scaffold inspection provides a second kind of evidence. The selected framework determines the dependency set and generation branch. React and vanilla receive application scaffolds; the other five integrations receive slices. The React specimen contains the expected configuration and data boundaries, with optional routing and review material represented as ordinary files. This validates the described generation shape. Deployment and downstream integration testing form later validation stages.",
+        "The resulting architecture has a clear, demonstrated core: operational intent becomes an explicit template and configuration; related records retain resolvable identity; repeatable scenarios supply inspectable variation; and application generation produces editable output. Those are concrete engineering outcomes that an integrating team can examine and build upon. The following runtime sections examine how the same concern for explicit state, data and ownership appears in the current analytical surfaces and public console."
+      ]
+    },
+    {
+      "page": 9,
+      "cover": false,
+      "kicker": "From package to application",
+      "title": "Distinct runtimes, shared vocabulary",
+      "deck": "I kept application composition separate from the records and configuration it consumes.",
+      "paragraphs": [
+        "The generated application is a starting point for a runtime, and that runtime needs its own clear responsibilities. I kept the domain model independent of the component tree so that the meaning of an event or sensor does not depend on the framework rendering it. The same principle applies to configuration: a template describes the intended analytical task, while an application entry point determines which surfaces are actually mounted.",
+        "The React Mission entry point currently composes the Datamatics deck: a dense arrangement of source status, operational context, tracking, health and analysis panels. The vanilla package builds a console from the shared console model. Their implementations have different levels of interaction, and the other framework integrations supply their own slices. The common domain contract provides a consistent starting vocabulary while each consumer owns the surfaces it mounts.",
+        "The public Mission Console is another consumer, with its own five-surface application: Command, Signal Watch, Route Integrity, Infrastructure and AI. It uses RiskLab Charts directly and loads a dedicated display contract. I treat this showcase as an explicit product composition. Its working playback and report interactions should be understood on their own terms, rather than attributed automatically to every template or adapter in the package.",
+        "For the React composition, I moved presentation metadata and operational content into a data bundle. The loader retrieves the manifest, template metadata, theme, Datamatics configuration, dashboard profiles, scenario and theater in parallel. The manifest records filenames and refresh provenance; profiles supply panel language and chart-mode choices; the theme carries the palette, typography, axes, tooltips and legend settings. This makes many changes to an operational screen possible without editing its component structure.",
+        "Successful JSON responses are cached by their full URL, and the base path can be changed for another data location. An application can also provide an already loaded bundle. The React provider exposes loading and error state, and suppresses a late asynchronous result after its effect is cleaned up. A separate initialization layer makes the loaded configuration available to existing helpers. These are loading and initialization facilities, not a promise that every configuration change is applied live.",
+        "I kept executable chart construction in code. JSON selects from known visual modes and supplies their context; it does not become an unrestricted programming language. That boundary preserves room for specialized renderers while keeping labels, profiles and data sources readable. The result is a system with several legitimate application consumers, each able to evolve its presentation without inventing a new definition of the underlying mission records."
+      ]
+    },
+    {
+      "page": 10,
+      "cover": false,
+      "kicker": "The rendering boundary",
+      "title": "Validate what the display consumes",
+      "deck": "A versioned contract gives the public console a concrete, inspectable input.",
+      "paragraphs": [
+        "A complex display needs an answer to a basic question: what has to be true before these panels can agree? For the public console, I made that answer explicit in a display contract. It contains the clock, named series, events, forecasts, graph records, actions and advisory responses. The rendering layer receives those objects together, with a run identifier and provenance fields that remain visible in the interface.",
+        "The loading boundary performs runtime checks. It requires the expected contract version and explicit synthetic and display-only flags. It checks that the clock has a valid sample count, that at least ten series are present, and that each series supplies a label, unit and value array. Every series must have exactly the number of values declared by the clock. Values must be finite, and the event, forecast, action and advisory collections must exist.",
+        "Those checks protect an assumption that appears throughout the application: sample 1,610 must address the same position in every command series. A malformed array could otherwise produce a plausible chart alongside an unrelated readout. The validator establishes that structural alignment before the screen is built. It is intentionally a focused boundary check; it does not establish the scientific validity of a value or exhaustively validate every nested relationship and timestamp.",
+        "The current fixture contains fifteen series of 2,016 values at five-minute intervals, giving 30,240 synthetic observations across seven days. It also contains fifteen events, four actions and five advisory responses. These are concrete display inputs, not production throughput measurements. The header's source and entity totals are fixture metadata; the graph itself has eight nodes and eight edges. I keep that distinction clear when describing what the demonstration establishes.",
+        "The spatial inputs are separated according to their loading needs. Command, terrain and aerial base data are requested together. Signal data has its own loader, with checks for version, provenance and agreement with the aerial sample count and step size. An in-flight promise is shared so that repeated interest in the signal view does not start duplicate requests. Pointer hover and keyboard focus can begin that request before the scene is selected.",
+        "This arrangement gives the browser enough information to demonstrate a complete analytical interaction through a defined presentation boundary. That boundary can receive outputs from separate implementations; here it describes only the loaded synthetic objects. The provenance remains visible in the product, including the advisory banner. A reader can inspect temporal coordination, visual composition and evidence handling without confusing a worked display example with validation of an operational prediction system."
+      ]
+    },
+    {
+      "page": 11,
+      "cover": false,
+      "kicker": "Temporal coordination",
+      "title": "One cursor, a consistent moment",
+      "deck": "Evidence selection and playback use the same temporal anchor.",
+      "plate": "plates/shared-clock.pdf",
+      "caption": "Source: public command display fixture, May 2026. All five-minute samples in this 36-hour detail are retained. The shared-clock plate distinguishes the current cursor from an earlier evidence target.",
+      "paragraphs": [
+        "I represented the selected moment as one cursor into the command clock. Moving it clamps the requested index to the loaded window, updates the timestamp and telemetry, and updates the cursor-sensitive charts on the active surface. The interface does not need a separate interpretation of time for its support chart, its readouts and its playback strip.",
+        "The same operation handles evidence jumps. In this specimen, evt-12 identifies the Signal shift event at sample 1,548, or May 20 at 09:00 UTC. Selecting that reference moves the shared cursor to its sample. The initial view is later, at the input cutoff: sample 1,610, May 20 at 14:10. Keeping those two moments explicit lets an analyst inspect the evidence behind the current view.",
+        "The primary slider and the compact operating-picture controls share this state. Previous and next actions can advance by one, six or twenty-four samples, corresponding to five minutes, thirty minutes or two hours. Playback uses a visual timer to advance through the fixture; that timer is separate from the cadence of the underlying observations. The distinction matters when a recorded interval is being inspected at a different speed.",
+        "I also kept the forecast boundary visible. Historical traces are drawn through the selected sample, while the supplied projection retains its own time range and input cutoff. A common clock does not make projected values observed facts. The coordination achieved here is specific: timestamps, selected evidence and the charts that depend on the cursor remain aligned."
+      ]
+    },
+    {
+      "page": 12,
+      "cover": false,
+      "kicker": "An active visualization workspace",
+      "title": "Update the view; own its lifecycle",
+      "deck": "Temporal movement and surface changes require different work from the renderer.",
+      "image": {
+        "path": "images/infrastructure-demand.jpg",
+        "max_height": 240
+      },
+      "caption": "Source: public Mission Console, captured November 30, 2026. The Infrastructure surface combines service readouts and demand history on the synthetic display contract’s shared clock.",
+      "paragraphs": [
+        "The Infrastructure view makes the lifecycle problem visible. Its demand history, link and latency chart, readiness gauge and topology belong to one surface, but they are separate chart instances. I track those instances both as a collection and by their mounting selectors, so the application can update the relevant view without losing ownership of the resources it created.",
+        "A cursor movement uses each mounted chart's update operation. The demand configuration receives the new temporal boundary; the readiness gauge receives the current metric; the dependency view receives the selected sample's context. A tab change is a larger transition. Before mounting the next surface, the application destroys the previous charts and clears its instance indexes. This keeps replacement distinct from ordinary movement through the same data.",
+        "Layout changes have a similar distinction. Within the same desktop, tablet or mobile layout class, charts are resized. Crossing a class boundary rebuilds the active composition after a short debounce. Initial mounting also schedules additional size checks so the charts can settle into their containers. These decisions account for the fact that a canvas-based view needs explicit size information as well as responsive surrounding CSS.",
+        "The application returns a teardown operation that removes its window resize listener, clears the layout timer, stops playback and destroys its charts. That makes lifecycle ownership part of the consumer’s contract. A surrounding application can mount and release the Mission view through an explicit boundary without managing every chart independently. Together, the mount, update, resize and disposal operations give the analytical surface a defined response to each kind of transition, from advancing one sample to replacing the entire workspace."
+      ]
+    },
+    {
+      "page": 13,
+      "cover": false,
+      "kicker": "Spatial context",
+      "title": "Keep selection ahead of the network",
+      "deck": "A selected location should remain authoritative while its spatial detail arrives.",
+      "paragraphs": [
+        "Spatial context introduces a different kind of coordination. The selected site can change immediately, while terrain and supporting imagery take time to load. In the React overview, I made the selected site an explicit state value. The deck resolves that identifier against the available operational sites, falls back to the first available site when necessary, and clears the selection when no sites remain. The panel title and context are derived from that resolved selection.",
+        "The terrain panel starts with a usable fallback for the selected site. It then requests a more detailed terrain window. When the selection changes, the effect marks its previous work as cancelled; a late completion can no longer replace the current site's terrain. The request can finish, but its stale state update is discarded. The important invariant is which result is allowed to become visible.",
+        "Terrain requests are cached using the site identifier and coordinates. The detailed loader assembles elevation tiles, samples a 128-by-128 grid and smooths the resulting points. Surface imagery and building detail are additional inputs, with separate fallbacks if those requests fail. A missing enrichment does not have to discard the elevation surface that has already been constructed. If the terrain request itself fails, the site window remains available through the fallback path.",
+        "These choices keep the spatial panel connected to the selected operational context instead of treating it as an isolated illustration. Site rows expose the location's conditions, and selecting one changes the terrain context used by the overview. The active deck and its surrounding data model supply that connection.",
+        "The public five-surface console uses a different spatial consumer. It combines a terrain display contract with timestamped aerial records, optional signal data and projection overlays. Layer controls separate terrain, grid, tracks, units, infrastructure, signals and forecast content. The selected cursor and view mode determine the configuration supplied to the chart. The terrain configuration preserves geometry during updates and changes overlays, allowing temporal movement to be expressed without redefining the base surface each time.",
+        "I keep the provenance of those layers explicit. The public tracks, signals and projections are synthetic display inputs placed on separate terrain geometry. Spatial rendering depends on graphics support, and the interface exposes an unavailable state when a three-dimensional pane cannot render. The surrounding analytical surfaces still provide access to their events and series. The design keeps the selected location, arriving terrain and temporal overlays connected through explicit state, with a defined response to missing detail and late results."
+      ]
+    },
+    {
+      "page": 14,
+      "cover": false,
+      "kicker": "Analytical context",
+      "title": "Search without rewriting the scenario",
+      "deck": "The React workbench derives its visible records from explicit, preservable state.",
+      "paragraphs": [
+        "The React Mission view has a different coordination problem from the public console's playback. An analyst can narrow a scenario by query, status, severity or time while the underlying records remain useful as a common reference. I derive a filtered scenario from workbench state and pass that result into the active Datamatics deck. The original scenario is retained; filtering produces a view of it instead of rewriting the source records.",
+        "Search normalizes the query into lowercase terms and requires every term to occur within a record's searchable fields. Those fields include meaningful identifiers and context: alert titles and references, sensor names and regions, track classifications, event details and evidence descriptions. The active topbar exposes search and reset, with Escape clearing the query. Status and severity filters are represented in the same state machinery and applied where those fields are relevant.",
+        "Time filtering follows the scenario's own chronology. Relative windows are anchored to its latest timestamp, while explicit start and end values can define another interval. That choice keeps a historical scenario inspectable long after the dates represented in its records. Track points and time-series values are trimmed to the chosen window, and empty collections of points are removed from the derived view. The screen therefore changes through one consistent filtering step.",
+        "Identity survives that step. The derived records retain their original identifiers, and the filtered graph keeps an edge only when both endpoint nodes survive. That is a concrete consistency rule for the visible topology. Search does not recursively expand every referenced record in an alert or evidence item, however. Matching a record and retrieving all of its linked context are separate responsibilities. Preserving the identifiers keeps that distinction available to subsequent interaction.",
+        "The reusable workbench state records more than the query. It includes global and panel filters, time window, selection, comparison context and per-panel presentation state. Selection can carry panel, entity, series and point identifiers with a label and metadata. Named actions update this state through a reducer, and React subscribes through the external-store interface. A saved view can copy and serialize the context, then restore it through the same state model.",
+        "The active Mission view uses the Datamatics deck, while richer timeline, evidence and selection helpers remain defined in the React implementation. The reusable infrastructure and the controls currently mounted are distinct parts of the design. Saved-view parsing checks the version and normalizes state. That gives application composition an explicit foundation: a query, time window or selected entity can be represented outside any individual panel, and consumers can expose the corresponding controls as their interaction model develops."
+      ]
+    },
+    {
+      "page": 15,
+      "cover": false,
+      "kicker": "Inspecting an advisory",
+      "title": "Keep the evidence beside the answer",
+      "deck": "The advisory surface makes its supporting references and limits visible.",
+      "image": {
+        "path": "images/advisory-evidence.jpg",
+        "max_height": 235
+      },
+      "caption": "Source: public Mission Console, captured November 30, 2026. Simulated output, timestamped evidence, proposed actions and supporting charts remain together, with provenance visible.",
+      "paragraphs": [
+        "I composed the advisory view around the relationship between a statement and the records offered in support of it. The selected response appears beside its evidence events and proposed actions, with current readiness, coverage and confidence readouts above. Each evidence card resolves an event identifier into a label and timestamp. It is also a temporal control: selecting it moves the console to that event's sample.",
+        "The current public implementation is deliberately bounded. Five predefined responses are loaded with the synthetic display contract. Selecting a prompt chooses one of them; the question field uses keyword matching to select a response, with a default summary when no more specific match is found. There is no model request in this path. The visible simulated-output label describes the behavior the browser actually performs.",
+        "That boundary lets the interface demonstrate a useful interaction without implying that an explanation has been inferred from the charts. The default summary references evt-08, evt-10 and evt-12, and pairs them with the reroute and coverage actions. Their confidence and impact values belong to the fixture. I present them as part of the response specimen, not as calibrated probabilities or measured consequences of a proposed intervention.",
+        "The design question is whether a response can carry its context into the next step. Here, the supporting events remain addressable, their timestamps remain usable, and the proposed actions have stable identities. The evidence and projection charts place the narrative beside quantitative context, while the report control gives that selection a concrete destination. The implemented path keeps the supporting material available where the reader is considering the response, and carries that chosen context into the assembled brief."
+      ]
+    },
+    {
+      "page": 16,
+      "cover": false,
+      "kicker": "Report composition",
+      "title": "Carry identity into the brief",
+      "deck": "A report is assembled from a run, references and declared visual panels.",
+      "plate": "plates/report-contract.pdf",
+      "caption": "Source: public command display fixture and report composition, November 2026. Exact default-summary references; posture and forecast render as charts, while the timeline is declared in the specification only.",
+      "paragraphs": [
+        "I made the report specification preserve the connection to its source. The generated brief has a version and title, and its generatedFrom field carries the loaded run identifier. It also retains the selected advisory's evidence and action identifiers. These fields give the assembled result an explicit relationship to the scenario that supplied its content.",
+        "For the default summary, the evidence references are evt-08, evt-10 and evt-12. They resolve to the lead signal, link degradation and signal shift events shown here. The selected actions are reroute and coverage. Keeping these identities avoids reducing the report to a paragraph whose supporting records have been lost. The reader can see which specific events and actions were chosen, even when their presentation changes.",
+        "The panel definitions make another relationship explicit: visual type and data reference. The posture panel is a line chart built from readiness, coverage and route confidence. The forecast panel combines the supplied projected range and center. The generated specification also declares a timeline with an events reference, although the current report sheet renders only the posture and forecast charts. Those declarations describe the report representation independently of the panels the current sheet mounts.",
+        "The structure separates the source run, selected records and visual choices. The current consumer assembles the result inside the browser workspace. Keeping references in the specification allows another consumer to change the presentation while retaining its source relationship. The result is a concrete composition object that can be inspected alongside the visible brief, with identity preserved throughout."
+      ]
+    },
+    {
+      "page": 17,
+      "cover": false,
+      "kicker": "The interaction outcome",
+      "title": "Build a report the reader can inspect",
+      "deck": "The selected advisory becomes a visible brief with supporting charts.",
+      "image": {
+        "path": "images/generated-report-workspace.jpg",
+        "max_height": 220
+      },
+      "caption": "Source: public Mission Console, captured November 30, 2026 after BUILD REPORT. The visible result contains a brief, two chart panels and an expandable specification.",
+      "paragraphs": [
+        "The report interaction completes a concrete path through the public console. A reader can choose an advisory, inspect its linked events, move to an evidence timestamp and build the brief. BUILD REPORT changes the report workspace from its empty state to a Predictive Action Brief, and the control becomes REBUILD REPORT. The captured result shows that transition in the running application.",
+        "I kept the brief compact enough to read as one composed object. The selected response supplies its narrative, while two charts place the operational posture and the supplied forecast beside it. Their axes identify the time ranges and quantities being shown. The posture chart uses the current cursor; the forecast retains the projection supplied by the contract. Putting them together makes the difference between historical context and a projected interval visible within the report itself.",
+        "The generated specification remains available through an expandable disclosure below the charts. The main reading surface can stay focused on the response and its visual context, while the structured composition is still inspectable. That separation is useful for a developer evaluating the report representation and for a reader checking which source run and selected references underpin the brief. It does not require the entire specification to compete with the report's primary content.",
+        "The outcome established here is an assembled, interactive browser report. It uses predefined advisory content and synthetic data, and it does not perform document export or persist an investigation record. I describe the result at that level because the interaction is already concrete: the selected response, the relevant temporal view and the report representation remain connected through the final screen. That is the product behavior this demonstration was built to expose."
+      ]
+    },
+    {
+      "page": 18,
+      "cover": false,
+      "kicker": "Density and access",
+      "title": "Preserve meaning as the layout changes",
+      "deck": "The public console and reusable React deck use different strategies for dense information.",
+      "paragraphs": [
+        "A dense analytical screen needs more than smaller panels when space becomes constrained. The hierarchy has to survive: what is selected, which moment is being shown, and where the supporting evidence can be reached. I addressed that problem differently in the public console and the reusable React deck because their compositions have different responsibilities. Treating those strategies separately makes their tradeoffs visible.",
+        "The public console changes composition at tablet and mobile widths. Below 1,100 pixels, its main operating-picture layout becomes a single column and support charts move into a row above it. Below 700 pixels, those support charts stack, the tabs become horizontally scrollable, telemetry reflows into fewer columns and event cards become a vertical sequence. Playback timestamps also stack so that their labels remain attached to the values they describe.",
+        "These rules work with the chart lifecycle. A resize within a layout class adjusts chart dimensions; crossing a class boundary rebuilds the active surface for its new arrangement. The operating picture retains compact playback controls, and its expanded view can be dismissed with Escape. This keeps the temporal control available where the visual focus has moved, rather than requiring the reader to return to a distant control strip after every inspection.",
+        "The React deck uses a fixed design stage that scales to its available container. That approach preserves the relative placement of its dense panels, which is useful when the screen is intended to read as one composed workspace. ResizeObserver measures the host, animation frames batch the updates, and the scale is quantized to prevent small measurement oscillations from repeatedly updating charts. The scale is capped, making this a deliberate composition strategy rather than an unrestricted stretch.",
+        "Scaling preserves arrangement but can make small text smaller; reflow preserves more individual reading space but changes the spatial relationship between panels. I do not treat either strategy as universally sufficient. The implementation provides concrete mechanisms that can be assessed against the intended device and task. Its responsive rules establish how the layout changes. Readability, focus order and the effort required to compare separated panels remain distinct questions for evaluating the experience on a smaller screen.",
+        "I used native buttons, labeled inputs and range controls for the public console's primary interactions. Playback controls have accessible names, the playback graphic has a descriptive image label, and Enter submits the advisory question. Signal preloading responds to keyboard focus as well as pointer hover. These provisions establish specific keyboard and labeling behavior. Chart-level keyboard navigation, screen-reader interpretation and contrast remain separate parts of evaluating the complete experience."
+      ]
+    },
+    {
+      "page": 19,
+      "kicker": "Data acquisition",
+      "title": "Make the condition of data visible",
+      "deck": "Source adapters, snapshot manifests and partial failure belong to the application model.",
+      "table": {
+        "headers": [
+          "Source family",
+          "Adapted input",
+          "Recorded context"
+        ],
+        "widths": [
+          126,
+          168,
+          234
+        ],
+        "row_padding": 9,
+        "rows": [
+          [
+            "USGS",
+            "Seismic observations",
+            "Source URL and fetch outcome"
+          ],
+          [
+            "CISA",
+            "Vulnerability catalog",
+            "Source URL and fetch outcome"
+          ],
+          [
+            "Open-Meteo",
+            "Weather and air quality",
+            "Two acquisition results"
+          ],
+          [
+            "NOAA SWPC",
+            "K-index, X-ray flux, solar wind",
+            "Three acquisition results"
+          ],
+          [
+            "OpenSky",
+            "Aircraft positions",
+            "Source URL and fetch outcome"
+          ]
+        ]
+      },
+      "caption": "Eight acquisition categories in the refresh adapter. The published manifest is a snapshot generated April 7, 2026; its recorded success states describe that refresh.",
+      "paragraphs": [
+        "I kept acquisition outside the components that present the operating picture. A refresh tool adapts public feed categories into the Mission scenario and writes a manifest beside the result. Each fetch has its own failure boundary. An unavailable source leaves an explicit failed result while the other sources can contribute to the scenario. Feed-health records carry that condition into the display vocabulary.",
+        "This separation makes the meaning of a status inspectable. The manifest records a refresh-run timestamp, source URLs and acquisition outcomes. A successful fetch describes that acquisition, while the timestamp dates the refresh run. The published April 7 snapshot can be loaded and examined later without implying that its contents were refreshed when the page opened. The synthetic five-tab console has its own display contract and provenance.",
+        "A separate pack importer translates structured material into the same scenario shape. It groups track samples by asset, sorts their points by timestamp and retains source asset and event identifiers. Locations become facilities; telemetry becomes time series; decision entries become annotations. The mapping is explicit enough to inspect field by field. It also supplies illustrative health scores, signal values and operational summaries. I treat those derived display values as scaffolding, separate from the source observations.",
+        "The architecture therefore gives an application two useful seams: an adapter determines how external material becomes domain records, and a renderer determines how those records are examined. The seeded generator exercises the domain model without an external service; imported and refreshed snapshots exercise other input paths. A product-specific integration can replace the acquisition and mapping policy while retaining the configuration, typed records and analytical surfaces."
+      ]
+    },
+    {
+      "page": 20,
+      "kicker": "The engineering result",
+      "title": "A workbench with a coherent interior",
+      "deck": "Operational intent, record identity and temporal context remain visible from configuration to report.",
+      "paragraphs": [
+        "I built RiskLab Mission as an application layer above the chart and interface libraries. Its responsibility is to express what an analytical workspace is for, which records it understands and how those records relate. Ten operational templates and their specializations encode information priorities. Readable configuration carries those choices into generated source. The framework boundary lets the domain model remain shared while each integration owns its composition.",
+        "The same emphasis on explicit structure shapes the operating picture. Seeded scenarios preserve links among sensors, tracks, events, alerts and evidence. That structure supports repeatable demonstrations and direct integrity checks. The public console makes time another shared value: an evidence jump, a telemetry readout and an active chart all use the same selected sample. Chart updates and chart replacement have separate lifecycles, so moving through a scenario does not require rebuilding the entire workspace.",
+        "Reporting extends the interaction beyond the active panel. The advisory surface resolves evidence and proposed actions by identifier, then carries those references into a generated report specification with the source run. Its visible brief combines narrative and supporting charts. The synthetic values make this path inspectable while keeping the presentation contract separate from the method that would produce an operational assessment.",
+        "The result is an implemented set of connected engineering decisions: task-oriented configuration, reusable records, inspectable scaffolding, reproducible fixtures, bounded visual lifecycles and reports that retain context. Each decision leaves an object the next layer can examine. An application team can adopt the complete starter or a framework slice, replace its data boundary and develop the operational behavior around an explicit model."
+      ],
+      "body_first": true,
+      "extra_table": {
+        "headers": [
+          "Source",
+          "Reference",
+          "What it establishes"
+        ],
+        "widths": [
+          94,
+          220,
+          214
+        ],
+        "row_padding": 10,
+        "rows": [
+          [
+            "Implementation",
+            "RiskLab revision fe72ab89, Nov. 27, 2026",
+            "Package contracts, scaffold and runtime behavior"
+          ],
+          [
+            "Public console",
+            "devgrrl.github.io/?view=mission",
+            "Observed interactions; captures dated Nov. 30, 2026"
+          ],
+          [
+            "Display fixture",
+            "data/command-demo-display-contract.json",
+            "Synthetic clock, series, events, actions and advisories"
+          ],
+          [
+            "Reproduction",
+            "case-studies/source/mission/README.md",
+            "Manuscript, editable figures and capture provenance"
+          ]
+        ]
+      },
+      "caption": "Sources for this study. Data and reproduction paths are relative to https://devgrrl.github.io/. Source revision and figure inputs are recorded in the accompanying materials."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528pt" height="248.120301pt" viewBox="0 0 1064 500" role="img">
+<title>Shared contracts, distinct integration surfaces</title>
+<desc>The actual seven Mission framework surfaces. React and vanilla init emit full Vite app scaffolds. Vue, Svelte, Angular, Lit and Solid init emit framework slices for a host app. All generated outputs use the shared configuration and scenario boundary. The runtime form column distinguishes React Mission composition, vanilla model-based console/charts and the other five snippet integrations. This is not a feature-parity claim.</desc>
+<metadata>{&quot;repository&quot;: &quot;devgrrl/risklab&quot;, &quot;revision&quot;: &quot;fe72ab89f52ce622c640b2e4535794e7f3bd0c8e&quot;, &quot;evidence&quot;: &quot;plate-evidence.json&quot;, &quot;minimum_font_points&quot;: 9.924812030075188, &quot;scope&quot;: &quot;Source-derived configuration and synthetic fixture evidence&quot;}</metadata>
+<rect width="1064" height="500" fill="#fcfbf8"/>
+<text x="34" y="37" font-family="Open Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">Shared contracts, distinct integration surfaces</text>
+<text x="34" y="72" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Generated configuration and scenario boundaries stay explicit in every framework</text>
+<text x="34" y="121" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">FRAMEWORK</text>
+<text x="279" y="109" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">Full app</text>
+<text x="279" y="135" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">on init</text>
+<text x="420" y="109" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#675064">Host slice</text>
+<text x="420" y="135" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">on init</text>
+<text x="532" y="121" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="start" fill="#675064">RUNTIME / INTEGRATION FORM</text>
+<rect x="28" y="152" width="1008" height="36" fill="#f0f2ef" opacity="1"/>
+<text x="34" y="177" font-family="Open Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">React</text>
+<circle cx="279" cy="170" r="6" fill="#56736c"/>
+<text x="532" y="177" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">React Mission composition</text>
+<text x="34" y="213" font-family="Open Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Vanilla</text>
+<circle cx="279" cy="206" r="6" fill="#56736c"/>
+<text x="532" y="213" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Model-driven console + charts</text>
+<rect x="28" y="224" width="1008" height="36" fill="#f0f2ef" opacity="1"/>
+<text x="34" y="249" font-family="Open Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Vue</text>
+<circle cx="420" cy="242" r="6" fill="#675064"/>
+<text x="532" y="249" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Vue scenario / route snippet</text>
+<text x="34" y="285" font-family="Open Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Svelte</text>
+<circle cx="420" cy="278" r="6" fill="#675064"/>
+<text x="532" y="285" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Svelte scenario / route snippet</text>
+<rect x="28" y="296" width="1008" height="36" fill="#f0f2ef" opacity="1"/>
+<text x="34" y="321" font-family="Open Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Angular</text>
+<circle cx="420" cy="314" r="6" fill="#675064"/>
+<text x="532" y="321" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Scenario and route snippet</text>
+<text x="34" y="357" font-family="Open Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Lit</text>
+<circle cx="420" cy="350" r="6" fill="#675064"/>
+<text x="532" y="357" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Scenario + adapter imports</text>
+<rect x="28" y="368" width="1008" height="36" fill="#f0f2ef" opacity="1"/>
+<text x="34" y="393" font-family="Open Sans" font-size="21" font-weight="400" text-anchor="start" fill="#263944">Solid</text>
+<circle cx="420" cy="386" r="6" fill="#675064"/>
+<text x="532" y="393" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Scenario + route component</text>
+<line x1="28" y1="152" x2="1036" y2="152" stroke="#d8dfdf" stroke-width="1.2"/>
+<line x1="28" y1="404" x2="1036" y2="404" stroke="#d8dfdf" stroke-width="1.2"/>
+<text x="34" y="437" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Full app: Vite application scaffold. Host slice: integrate into an existing app.</text>
+<text x="34" y="470" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">The contract is shared; the adapters have distinct runtime implementations.</text>
+</svg>

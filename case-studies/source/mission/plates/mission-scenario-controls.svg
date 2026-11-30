@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528pt" height="258.045113pt" viewBox="0 0 1064 520" role="img">
+<title>Scale and mode control different dimensions</title>
+<desc>Exact counts from the Mission scenario generator. The left table shows lightweight, medium and stress fixture populations. The right chart compares the medium-scale mixed, incident-heavy and degraded modes for anomalous tracks, error events and unhealthy sensors. These are synthetic fixture counts, not a production performance benchmark.</desc>
+<metadata>{&quot;repository&quot;: &quot;devgrrl/risklab&quot;, &quot;revision&quot;: &quot;fe72ab89f52ce622c640b2e4535794e7f3bd0c8e&quot;, &quot;evidence&quot;: &quot;plate-evidence.json&quot;, &quot;minimum_font_points&quot;: 9.924812030075188, &quot;scope&quot;: &quot;Source-derived configuration and synthetic fixture evidence&quot;}</metadata>
+<rect width="1064" height="520" fill="#fcfbf8"/>
+<text x="34" y="37" font-family="Open Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">Scale and mode control different dimensions</text>
+<text x="34" y="72" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Exact synthetic fixture output / Mission overview / seed 24</text>
+<text x="34" y="112" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="start" fill="#675064">SCALE / record population</text>
+<text x="551" y="112" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="start" fill="#675064">MODE / condition mix at medium scale</text>
+<line x1="520" y1="98" x2="520" y2="425" stroke="#d8dfdf" stroke-width="1.2"/>
+<text x="216" y="151" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">Lightweight</text>
+<text x="329" y="151" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">Medium</text>
+<text x="442" y="151" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="middle" fill="#63737b">Stress</text>
+<text x="34" y="187" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Sensors</text>
+<text x="216" y="187" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#56736c">8</text>
+<rect x="174" y="197" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="174" y="197" width="16" height="6" fill="#56736c" opacity="1"/>
+<text x="329" y="187" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#675064">18</text>
+<rect x="287" y="197" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="287" y="197" width="36" height="6" fill="#675064" opacity="1"/>
+<text x="442" y="187" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#a97d49">42</text>
+<rect x="400" y="197" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="400" y="197" width="84" height="6" fill="#a97d49" opacity="1"/>
+<text x="34" y="231" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Tracks</text>
+<text x="216" y="231" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#56736c">6</text>
+<rect x="174" y="241" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="174" y="241" width="12" height="6" fill="#56736c" opacity="1"/>
+<text x="329" y="231" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#675064">12</text>
+<rect x="287" y="241" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="287" y="241" width="24" height="6" fill="#675064" opacity="1"/>
+<text x="442" y="231" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#a97d49">28</text>
+<rect x="400" y="241" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="400" y="241" width="56" height="6" fill="#a97d49" opacity="1"/>
+<text x="34" y="275" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Events</text>
+<text x="216" y="275" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#56736c">10</text>
+<rect x="174" y="285" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="174" y="285" width="20" height="6" fill="#56736c" opacity="1"/>
+<text x="329" y="275" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#675064">18</text>
+<rect x="287" y="285" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="287" y="285" width="36" height="6" fill="#675064" opacity="1"/>
+<text x="442" y="275" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#a97d49">42</text>
+<rect x="400" y="285" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="400" y="285" width="84" height="6" fill="#a97d49" opacity="1"/>
+<text x="34" y="319" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Alerts</text>
+<text x="216" y="319" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#56736c">5</text>
+<rect x="174" y="329" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="174" y="329" width="10" height="6" fill="#56736c" opacity="1"/>
+<text x="329" y="319" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#675064">8</text>
+<rect x="287" y="329" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="287" y="329" width="16" height="6" fill="#675064" opacity="1"/>
+<text x="442" y="319" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#a97d49">16</text>
+<rect x="400" y="329" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="400" y="329" width="32" height="6" fill="#a97d49" opacity="1"/>
+<text x="34" y="363" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Evidence</text>
+<text x="216" y="363" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#56736c">4</text>
+<rect x="174" y="373" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="174" y="373" width="8" height="6" fill="#56736c" opacity="1"/>
+<text x="329" y="363" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#675064">7</text>
+<rect x="287" y="373" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="287" y="373" width="14" height="6" fill="#675064" opacity="1"/>
+<text x="442" y="363" font-family="Open Sans" font-size="22" font-weight="600" text-anchor="middle" fill="#a97d49">12</text>
+<rect x="400" y="373" width="84" height="6" fill="#d8dfdf" opacity="1"/>
+<rect x="400" y="373" width="24" height="6" fill="#a97d49" opacity="1"/>
+<circle cx="558" cy="146" r="4.5" fill="#56736c"/>
+<text x="570" y="153" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Mixed</text>
+<circle cx="703" cy="146" r="4.5" fill="#675064"/>
+<text x="715" y="153" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Incident-heavy</text>
+<circle cx="911" cy="146" r="4.5" fill="#a97d49"/>
+<text x="923" y="153" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Degraded</text>
+<text x="551" y="194" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Track anomalies</text>
+<text x="551" y="223" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">of 12 records</text>
+<rect x="753" y="179" width="225" height="9" fill="#d8dfdf" opacity="1"/>
+<rect x="753" y="179" width="56.25" height="9" fill="#56736c" opacity="1"/>
+<text x="1027" y="190" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="end" fill="#56736c">3</text>
+<rect x="753" y="198" width="225" height="9" fill="#d8dfdf" opacity="1"/>
+<rect x="753" y="198" width="112.5" height="9" fill="#675064" opacity="1"/>
+<text x="1027" y="209" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="end" fill="#675064">6</text>
+<rect x="753" y="217" width="225" height="9" fill="#d8dfdf" opacity="1"/>
+<rect x="753" y="217" width="37.5" height="9" fill="#a97d49" opacity="1"/>
+<text x="1027" y="228" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="end" fill="#a97d49">2</text>
+<text x="551" y="276" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Error events</text>
+<text x="551" y="305" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">of 18 records</text>
+<rect x="753" y="261" width="225" height="9" fill="#d8dfdf" opacity="1"/>
+<rect x="753" y="261" width="62.5" height="9" fill="#56736c" opacity="1"/>
+<text x="1027" y="272" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="end" fill="#56736c">5</text>
+<rect x="753" y="280" width="225" height="9" fill="#d8dfdf" opacity="1"/>
+<rect x="753" y="280" width="112.5" height="9" fill="#675064" opacity="1"/>
+<text x="1027" y="291" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="end" fill="#675064">9</text>
+<rect x="753" y="299" width="225" height="9" fill="#d8dfdf" opacity="1"/>
+<rect x="753" y="299" width="62.5" height="9" fill="#a97d49" opacity="1"/>
+<text x="1027" y="310" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="end" fill="#a97d49">5</text>
+<text x="551" y="358" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Unhealthy sensors</text>
+<text x="551" y="387" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">of 18 records</text>
+<rect x="753" y="343" width="225" height="9" fill="#d8dfdf" opacity="1"/>
+<rect x="753" y="343" width="50" height="9" fill="#56736c" opacity="1"/>
+<text x="1027" y="354" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="end" fill="#56736c">4</text>
+<rect x="753" y="362" width="225" height="9" fill="#d8dfdf" opacity="1"/>
+<rect x="753" y="362" width="37.5" height="9" fill="#675064" opacity="1"/>
+<text x="1027" y="373" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="end" fill="#675064">3</text>
+<rect x="753" y="381" width="225" height="9" fill="#d8dfdf" opacity="1"/>
+<rect x="753" y="381" width="75" height="9" fill="#a97d49" opacity="1"/>
+<text x="1027" y="392" font-family="Open Sans" font-size="20" font-weight="600" text-anchor="end" fill="#a97d49">6</text>
+<line x1="34" y1="439" x2="1030" y2="439" stroke="#d8dfdf" stroke-width="1.2"/>
+<text x="34" y="469" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#263944">Scale changes population. Mode changes the distribution of conditions.</text>
+<text x="34" y="501" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">The &quot;stress&quot; label names a fixture preset; these counts are not performance results.</text>
+</svg>

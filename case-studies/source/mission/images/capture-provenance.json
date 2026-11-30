@@ -1,0 +1,99 @@
+{
+  "captured": "2026-11-30",
+  "url": "https://devgrrl.github.io/?view=mission",
+  "title": "Mission Console | RiskLab",
+  "theme": "Midnight Pro",
+  "data_provenance": "Synthetic display contract",
+  "display_run": "CMD-20260522-1432A7",
+  "display_input_cutoff": "2026-05-20T14:10:00Z",
+  "viewport": {
+    "width": 1363,
+    "height": 936
+  },
+  "capture_method": "Cloud browser screenshot API, authentic rendered UI",
+  "limitations": [
+    "WebGL not available in capture browser; captures use successfully rendered 2D surfaces",
+    "Published deployment commit not independently verified",
+    "Capture date is different from synthetic fixture timestamps"
+  ],
+  "screenshots": [
+    {
+      "file": "signal-watch.jpg",
+      "width": 1344,
+      "height": 584,
+      "bytes": 65662,
+      "sha256": "f7795f03d2ece59dac1f6d1dfa348e21401a3292aff1a111f1aeda47088d9477",
+      "surface": "Signal Watch",
+      "clip": {
+        "x": 8,
+        "y": 38,
+        "width": 1344,
+        "height": 584
+      },
+      "steps": [
+        "Open Mission URL",
+        "Select Signal Watch"
+      ],
+      "pixel_editing": "None; browser screenshot clip saved directly"
+    },
+    {
+      "file": "infrastructure-demand.jpg",
+      "width": 1344,
+      "height": 656,
+      "bytes": 69802,
+      "sha256": "620e5464a37641cd9d3ad87e653626f039a3e965bc13638a8bde0b835dcc351a",
+      "surface": "Infrastructure",
+      "clip": {
+        "x": 8,
+        "y": 38,
+        "width": 1344,
+        "height": 656
+      },
+      "steps": [
+        "Open Mission URL",
+        "Select Infrastructure"
+      ],
+      "pixel_editing": "None; browser screenshot clip saved directly"
+    },
+    {
+      "file": "advisory-evidence.jpg",
+      "width": 1344,
+      "height": 592,
+      "bytes": 99400,
+      "sha256": "629a2e3cc0dd7b9331b38bc293b17a37c451423e32ad6355fbb2be3dad91e9c1",
+      "surface": "AI",
+      "clip": {
+        "x": 8,
+        "y": 110,
+        "width": 1344,
+        "height": 592
+      },
+      "steps": [
+        "Open Mission URL",
+        "Select AI",
+        "Click BUILD REPORT"
+      ],
+      "pixel_editing": "None; browser screenshot clip saved directly"
+    },
+    {
+      "file": "generated-report-workspace.jpg",
+      "width": 1036,
+      "height": 416,
+      "bytes": 53438,
+      "sha256": "37111143a187000af7327c8d8088d1c97a0934af59b0b548ee016ed662c9c57d",
+      "surface": "AI / generated report",
+      "clip": {
+        "x": 316,
+        "y": 710,
+        "width": 1036,
+        "height": 416
+      },
+      "steps": [
+        "Open Mission URL",
+        "Select AI",
+        "Click BUILD REPORT"
+      ],
+      "pixel_editing": "None; browser screenshot clip saved directly"
+    }
+  ]
+}
