@@ -20,7 +20,12 @@ assert(main.indexOf('id="risklab"') < main.indexOf('aria-label="SCCE"'));
 assert(main.includes("independent Rust operating system for x86-64 and AArch64"));
 assert(!main.includes("tesseract-toggle"));
 assert(!/<ui-icon-button\b/.test(main));
-assert.equal((main.match(/<img\b/g) || []).length, 18);
+const books = main.match(/<section id="books"[\s\S]*?<\/section>/)[0];
+assert.equal((main.replace(books, "").match(/<img\b/g) || []).length, 18);
+for (const slug of ["technical-interview-field-manual-foundations", "technical-interview-field-manual-vol-2", "technical-interview-field-manual-vol-3", "human-factors-and-soft-skills"]) {
+  assert(books.includes('href="https://castlehalepress.com/downloads/arcs/' + slug + '-arc.epub"'));
+  assert(books.includes('src="https://castlehalepress.com/assets/books/' + slug + '-ryan-'));
+}
 assert.equal((main.match(/data-case-study="/g) || []).length, 8);
 assert(main.includes('id="case-study-dialog"'));
 assert.equal((main.match(/role="article"/g) || []).length, 15);

@@ -2,6 +2,23 @@
 import { createServerStyleCollector } from "../vendor/styler/server.js";
 
 export const portfolioStyles = {
+  "arcShelf": {
+    "color": "#f3eddf",
+    "borderTop": "1px solid rgba(226,188,102,.45)",
+    "paddingBlock": "clamp(1.3rem,2.4vw,2rem)",
+    "scrollMarginTop": "1rem",
+    "& h2": {"margin": "0", "fontFamily": "Georgia, serif", "fontWeight": 500, "fontSize": "clamp(2rem,4vw,3.25rem)", "lineHeight": 1.1, "color": "#e2bc66"},
+    "& p": {"margin": ".55rem 0 1.4rem", "lineHeight": 1.55, "color": "#e5ddc9"},
+    "& ul": {"display": "grid", "gridTemplateColumns": "repeat(4,minmax(0,1fr))", "gap": "clamp(.85rem,2vw,2.2rem)", "listStyle": "none", "margin": 0, "padding": 0},
+    "& li": {"minWidth": 0},
+    "& a": {"display": "flex", "flexDirection": "column", "height": "100%", "textDecoration": "none", "color": "inherit"},
+    "& img": {"width": "100%", "height": "auto", "aspectRatio": "11 / 17", "objectFit": "contain", "display": "block", "borderRadius": "3px", "background": "#080b0c", "outline": "1px solid rgba(236,222,184,.24)"},
+    "& strong": {"display": "block", "fontSize": "clamp(.98rem,1.5vw,1.24rem)", "lineHeight": 1.3, "margin": ".7rem 0 .25rem"},
+    "& a > span": {"color": "#e2bc66", "fontWeight": 600, "fontSize": ".86rem", "marginTop": "auto"},
+    "& a:hover strong": {"textDecoration": "underline"},
+    "& a:focus-visible": {"outline": "3px solid #e2bc66", "outlineOffset": "4px"},
+    "@media (max-width: 720px)": {"& ul": {"gridTemplateColumns": "repeat(2,minmax(0,1fr))", "rowGap": "1.4rem"}}
+  },
   "aboutPanel": {
     "display": "block",
     "minWidth": 0,
