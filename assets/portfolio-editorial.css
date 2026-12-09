@@ -1,3 +1,17 @@
+body.welcome-mode {
+  --welcome-paper: #0b0c09;
+  --welcome-ink: #eadfc8;
+  --welcome-muted: #c5bda8;
+  --welcome-line: rgba(226, 188, 102, .26);
+  --welcome-plum: #e2bc66;
+  --welcome-plum-dark: #b89a53;
+  --welcome-teal: #85bc7a;
+  background: radial-gradient(ellipse at 10% 0, rgba(152, 38, 28, .2), transparent 32rem), var(--welcome-paper);
+}
+.welcome .career-resume h1 { color: #e2bc66; }
+.welcome .career-resume h2 { color: #85bc7a; }
+.welcome .career-resume .welcome-button-primary { color: #10110e !important; background: #ed7166; border-color: #ed7166; }
+@media print { .welcome .career-resume :is(h1, h2) { color: #111; } }
 
 /* Professional portfolio: use the existing welcome palette, spacing and typography. */
 .welcome .career-nav{gap:1.1rem;flex-wrap:wrap}

@@ -3,8 +3,8 @@
 This directory contains the editable manuscript, five architectural plates and
 the closing illustration for `case-studies/castlehale.pdf`.
 
-The case study follows Sarah Mackenzie Walsh's five-day sprint to build
-a system her mother Johna can use to publish and manage her own novels. The
+The case study follows Ryan P. Walsh's five-day sprint to build
+a system his mother Johna can use to publish and manage her own novels. The
 technical sections explain the application architecture and implementation.
 
 ## Build the PDF

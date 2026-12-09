@@ -3,7 +3,7 @@ export default {
     "id": "castlehale",
     "title": "Castlehale Press",
     "repo": "castlehalepress",
-    "summary": "I founded an independent publishing house and built the infrastructure that runs it: catalog and edition management, author operations, direct commerce, secure EPUB delivery, print fulfillment records, rights administration and international distribution. Six original Western novels are in distribution; my engineering catalog comprises 148 titles.",
+    "summary": "I founded an independent publishing house and built the infrastructure that runs it: catalog and edition management, author operations, direct commerce, secure EPUB delivery, print fulfillment records, rights administration and international distribution. The press publishes Johna Walsh’s six Western novels and Amythest Jade Follin’s photography.",
     "heading": "Publishing as an operational system",
     "intro": "Publishing involves the independent lifecycles of authors, rights, books, editions, assets, commercial transactions and fulfillment. I built the infrastructure that coordinates those operations.",
     "flow": [

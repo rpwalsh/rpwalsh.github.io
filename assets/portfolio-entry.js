@@ -38,14 +38,10 @@ if (isRiskLabRoute(new URLSearchParams(location.search))) {
     });
     const { installCaseStudyReader } = await import("./portfolio-case-study.js?v=9");
     installCaseStudyReader();
-    const button = document.getElementById("publications-button");
-    button?.addEventListener("click", () => {
-      void import("./portfolio-publications.js?v=3").then(module => module.openPublications()).catch(error => console.error("Publications unavailable", error));
-    });
     document.documentElement.dataset.portfolioReady = "ready";
   } catch (error) {
     document.documentElement.dataset.portfolioReady = "fallback";
     console.error("RiskLab UI unavailable", error);
   }
-  try { await import("./portfolio-animation.js?v=2"); } catch (error) { console.warn("Tesseract renderer unavailable", error); }
+  try { await import("./portfolio-animation.js?v=3"); } catch (error) { console.warn("Tesseract renderer unavailable", error); }
 }

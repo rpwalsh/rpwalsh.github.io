@@ -1,6 +1,6 @@
 # DispatchLayer engineering case study
 
-Editable sources for Sarah Mackenzie Walsh’s 20-page publication at `case-studies/dispatch.pdf`.
+Editable sources for Ryan P. Walsh’s 20-page publication at `case-studies/dispatch.pdf`.
 
 The study follows renewable resource history through physical generation models, seasonal validation, temporal interactions, compact predictive state, residual analysis, evidence, recommendation policy and battery dispatch. It includes fourteen vector engineering plates, three actual application captures, two tables and an exploded generation-plant illustration.
 

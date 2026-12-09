@@ -1,6 +1,6 @@
 # LaplacianOS engineering case study
 
-Editable sources for Sarah Mackenzie Walsh’s 20-page publication at `case-studies/os.pdf`.
+Editable sources for Ryan P. Walsh’s 20-page publication at `case-studies/os.pdf`.
 
 The case study presents LaplacianOS as an independent Rust operating-system ecosystem with a non-POSIX core and a POSIX compatibility layer. It follows native boot and protected execution on x86-64 and AArch64, layer-zero predictive state, graph operators, the WebAssembly interpreter, SDKs and software graphics.
 

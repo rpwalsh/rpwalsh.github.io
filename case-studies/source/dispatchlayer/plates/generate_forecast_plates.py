@@ -75,7 +75,7 @@ def axes(fig, rect, ygrid=True):
 
 def export(fig, name):
     path = HERE / name
-    fig.savefig(path.with_suffix('.pdf'), metadata={'Title': name, 'Author': 'Sarah Mackenzie Walsh', 'CreationDate': None, 'ModDate': None})
+    fig.savefig(path.with_suffix('.pdf'), metadata={'Title': name, 'Author': 'Ryan P. Walsh', 'CreationDate': None, 'ModDate': None})
     fig.savefig(path.with_suffix('.svg'), metadata={'Date': None})
     with fitz.open(path.with_suffix('.pdf')) as doc:
         assert abs(doc[0].rect.width - WIDTH_PT) < .01

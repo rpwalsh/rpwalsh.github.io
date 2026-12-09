@@ -13,12 +13,12 @@ if (container && canvas && window.WebGLRenderingContext) {
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(50,1,.1,100);camera.position.set(0,0,5.2);
   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
   const group=new THREE.Group();scene.add(group);
-  const positions=new Float32Array(edges.length*6),colors=new Float32Array(edges.length*6),pink=new THREE.Color("#ef91bd"),teal=new THREE.Color("#67c8bd");
-  edges.forEach(([a,b],i)=>{const x=vertices[a][3]>0?pink:teal,y=vertices[b][3]>0?pink:teal;colors.set([x.r,x.g,x.b,y.r,y.g,y.b],i*6);});
+  const positions=new Float32Array(edges.length*6),colors=new Float32Array(edges.length*6),red=new THREE.Color("#ed7166"),green=new THREE.Color("#85bc7a");
+  edges.forEach(([a,b],i)=>{const x=vertices[a][3]>0?red:green,y=vertices[b][3]>0?red:green;colors.set([x.r,x.g,x.b,y.r,y.g,y.b],i*6);});
   const geometry=new THREE.BufferGeometry();geometry.setAttribute("position",new THREE.BufferAttribute(positions,3));geometry.setAttribute("color",new THREE.BufferAttribute(colors,3));
   const lines=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.85}));lines.frustumCulled=false;group.add(lines);
   const pointsGeometry=new THREE.BufferGeometry();pointsGeometry.setAttribute("position",new THREE.BufferAttribute(new Float32Array(48),3));
-  const points=new THREE.Points(pointsGeometry,new THREE.PointsMaterial({color:"#fff7fb",size:.05,transparent:true,opacity:.9}));points.frustumCulled=false;group.add(points);
+  const points=new THREE.Points(pointsGeometry,new THREE.PointsMaterial({color:"#efcb74",size:.05,transparent:true,opacity:.9}));points.frustumCulled=false;group.add(points);
   const motion=matchMedia("(prefers-reduced-motion: reduce)");let paused=motion.matches,time=0,scale=0,previous=0,frame=0;const rotated=new THREE.Vector3();
   function render(){const projected=vertices.map(v=>project(v,time));group.rotation.set(time*(.0007/.006),time*(.0015/.006),0);
     const rotatedVertices=projected.map(v=>rotated.set(...v).applyQuaternion(group.quaternion).toArray());

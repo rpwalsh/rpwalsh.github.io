@@ -1,11 +1,11 @@
-Sarah Mackenzie Walsh (she/her)
+Ryan P. Walsh
 Senior Software Engineer | Frontend Architecture & Full-Stack Platforms
 Oak Harbor, WA | Remote
 https://devgrrl.github.io/ | https://www.linkedin.com/in/uiarchitect/
 
 Independent Engineering and Publishing
 April 2026–present · Castlehale Press
-- Authored manuscripts for a 148-title engineering textbook catalog undergoing preproduction editing and review. Topics include SQL performance, transactional command processing, event replay and session recovery.
+- Founded Castlehale Press on Whidbey Island to publish Johna Walsh’s Western novels and Amythest Jade Follin’s photography.
 - Automated distribution of Johna Walsh’s six novels in two trilogies. Managed ISBN metadata in Bowker, print-on-demand and wholesale via IngramSpark, and ebooks via Draft2Digital and Amazon KDP, including retail and library distribution.
 - Built a React and TypeScript storefront with Material UI and StyleX; shipped Node.js catalog snapshots and Vite builds through GitHub to Cloudflare Pages. Validated 12 EPUBs with zero EPUBCheck errors or warnings and verified 36 private uploads with SHA-256. Pages Functions verify Stripe webhook signatures before delivering EPUBs from Cloudflare R2.
 - Built StayPracticed, a coding platform with 20 subjects, 400 curriculum units and 17 security labs. Implemented Web Workers, WebAssembly, offline native compilation, passkeys, subscriptions and private content delivery.

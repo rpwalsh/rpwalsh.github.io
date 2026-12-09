@@ -77,7 +77,7 @@ def rect(ax, x, y, w, h, face, edge='none', lw=.7):
 def export(fig, name):
     stem = HERE / name
     fig.savefig(stem.with_suffix('.pdf'), metadata={
-        'Title': name.replace('-', ' '), 'Author': 'Sarah Mackenzie Walsh',
+        'Title': name.replace('-', ' '), 'Author': 'Ryan P. Walsh',
         'CreationDate': None, 'ModDate': None,
     })
     fig.savefig(stem.with_suffix('.svg'), metadata={'Date': None})

@@ -1,6 +1,6 @@
 # RiskLab Mission — Building a Coordinated Analytical Workbench
 
-Author: **Sarah Mackenzie Walsh**  
+Author: **Ryan P. Walsh**
 Edition: **November 2026**
 
 The case study explains RiskLab Mission as an application layer for analytical workspaces: operational templates, linked domain records, readable starter configuration, framework integration, shared temporal context and evidence-preserving reports.

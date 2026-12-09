@@ -52,10 +52,10 @@ pdfmetrics.registerFontFamily('Sans', normal='Sans', bold='Sans-Bold', italic='S
 W, H = 612, 792
 M, CW, GAP = 42, 528, 24
 COL = (CW - GAP) / 2
-INK = colors.HexColor('#263944')
-TEAL = colors.HexColor('#426b71')
-MUTED = colors.HexColor('#63737b')
-RULE = colors.HexColor('#d9dce3')
+INK = colors.HexColor('#23251f')
+TEAL = colors.HexColor('#345a39')
+MUTED = colors.HexColor('#605f53')
+RULE = colors.HexColor('#d7c79c')
 PAPER = colors.HexColor('#fcfbf8')
 
 styles = {
@@ -97,7 +97,7 @@ def line(c,x1,y1,x2,y2,color=RULE,width=.5):
 
 def header(c, number, kicker):
     c.setFillColor(PAPER);c.rect(0,0,W,H,fill=1,stroke=0)
-    small(c,'SARAH MACKENZIE WALSH',M,25,7.5,INK,tracking=.8)
+    small(c,'RYAN P. WALSH',M,25,7.5,INK,tracking=.8)
     small(c,'LAPLACIANOS',W-M-110,25,7.5,TEAL,tracking=.65)
     line(c,M,45,W-M,45)
     small(c,kicker.upper(),M,61,8,TEAL,tracking=1)
@@ -225,7 +225,7 @@ def compose():
     c=canvas.Canvas(str(TMP/'typeset.pdf'),pagesize=(W,H),pageCompression=1,invariant=1)
     pdf_title='LaplacianOS - An independent Rust operating system'
     c.setTitle(pdf_title)
-    c.setAuthor('Sarah Mackenzie Walsh')
+    c.setAuthor('Ryan P. Walsh')
     c.setSubject('An independent non-POSIX operating-system ecosystem with POSIX compatibility, two processor architectures and a predictive digital system twin at layer zero')
     c.setCreator('LaplacianOS')
     report=[]
@@ -283,7 +283,7 @@ def compose():
         with fitz.open(o['file']) as fig:
             doc[o['page']].show_pdf_page(fitz.Rect(o['rect']),fig,0,keep_proportion=True,overlay=True)
     metadata=doc.metadata
-    metadata.update({'title':pdf_title,'author':'Sarah Mackenzie Walsh','creator':'LaplacianOS','producer':'LaplacianOS','creationDate':'','modDate':''})
+    metadata.update({'title':pdf_title,'author':'Ryan P. Walsh','creator':'LaplacianOS','producer':'LaplacianOS','creationDate':'','modDate':''})
     doc.set_metadata(metadata)
     if len(doc)>20:
         raise ValueError('LaplacianOS study must not exceed 20 pages')

@@ -1,6 +1,6 @@
 # Agentic Guardrails engineering case study
 
-Editable sources for Sarah Mackenzie Walsh’s 20-page publication at `case-studies/slot.pdf`.
+Editable sources for Ryan P. Walsh’s 20-page publication at `case-studies/slot.pdf`.
 
 The study examines how coding-agent work remains coherent through explicit ownership, native tool hooks, shared architectural policy, deterministic checks, executable verification and independent review. A complete Electron and React application supplies the concrete engineering problems: exact probability, credit transactions, IPC validation, authoritative state, accessible interaction, themes, procedural sound, session recovery, compatible history and configuration-driven extension.
 

@@ -41,13 +41,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "case-studies/source/mission"
 OUTPUT = ROOT / "case-studies/mission.pdf"
 TMP = ROOT.parent / "tmp/pdfs/mission"
-AUTHOR = "Sarah Mackenzie Walsh"
+AUTHOR = "Ryan P. Walsh"
 W, H, M, CW, GAP = 612, 792, 42, 528, 24
 COL, CONTENT_BOTTOM = (CW - GAP) / 2, 732
-INK = colors.HexColor("#263944")
-ACCENT = colors.HexColor("#675064")
-MUTED = colors.HexColor("#63737b")
-RULE = colors.HexColor("#d9dce3")
+INK = colors.HexColor("#23251f")
+ACCENT = colors.HexColor("#345a39")
+MUTED = colors.HexColor("#605f53")
+RULE = colors.HexColor("#d7c79c")
 PAPER = colors.HexColor("#fcfbf8")
 
 

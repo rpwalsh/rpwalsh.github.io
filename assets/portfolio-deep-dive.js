@@ -1,20 +1,20 @@
-import dives from "./portfolio-deep-dives.js?v=1";
+import dives from "./portfolio-deep-dives.js?v=2";
 const byId = id => document.getElementById(id);
 const el = (tag, attrs={}, text) => {const node=document.createElement(tag);for(const [key,val] of Object.entries(attrs))node.setAttribute(key,String(val));if(text!==undefined)node.textContent=text;return node;};
 const svgNS="http://www.w3.org/2000/svg";
 function svgEl(tag,attrs,text){const node=document.createElementNS(svgNS,tag);for(const [key,val] of Object.entries(attrs))node.setAttribute(key,String(val));if(text!==undefined)node.textContent=text;return node;}
 function diagram(d){
  const s=svgEl("svg",{"data-dive-diagram":"","viewBox":"0 0 720 408",role:"img","aria-label":d.flow.join(" to ")});
- s.append(svgEl("rect",{x:0,y:0,width:720,height:408,rx:12,fill:"#17151b"}));
- const colors=["#ef91bd","#67c8bd","#d9b66f","#67c8bd"];
+ s.append(svgEl("rect",{x:0,y:0,width:720,height:408,rx:12,fill:"#141510"}));
+ const colors=["#ed7166","#85bc7a","#e2bc66","#85bc7a"];
  d.flow.forEach((name,i)=>{
   const y=20+i*96;
-  s.append(svgEl("rect",{x:35,y,width:650,height:68,rx:9,fill:"#222127",stroke:colors[i],"stroke-opacity":.8}));
+  s.append(svgEl("rect",{x:35,y,width:650,height:68,rx:9,fill:"#24251e",stroke:colors[i],"stroke-opacity":.8}));
   s.append(svgEl("rect",{x:35,y:y+10,width:4,height:48,rx:2,fill:colors[i]}));
   s.append(svgEl("text",{x:55,y:y+42,fill:colors[i],"font-size":16,"font-family":"Inter, sans-serif","font-weight":600},String(i+1).padStart(2,"0")));
   const words=name.split(" ");let lines=[""];for(const w of words){let n=lines.length-1;if((lines[n]+" "+w).length>48&&lines[n])lines.push(w);else lines[n]+=(lines[n]?" ":"")+w;}
   lines.forEach((line,j)=>s.append(svgEl("text",{x:104,y:y+40-(lines.length-1)*10+j*20,fill:"#f5efe6","font-family":"Inter, sans-serif","font-size":19},line)));
-  if(i<3)s.append(svgEl("path",{d:"M360 "+(y+68)+" V"+(y+92)+" m-6 -6 l6 6 6 -6",fill:"none",stroke:"#67c8bd","stroke-width":1.8,"stroke-linecap":"round","stroke-linejoin":"round"}));
+  if(i<3)s.append(svgEl("path",{d:"M360 "+(y+68)+" V"+(y+92)+" m-6 -6 l6 6 6 -6",fill:"none",stroke:"#85bc7a","stroke-width":1.8,"stroke-linecap":"round","stroke-linejoin":"round"}));
  });return s;
 }
 function typ(text,heading=false){return el("ui-typography",{[heading?"data-dive-heading":"data-dive-body"]:"",variant:heading?"h3":"body",weight:heading?600:400},text);}

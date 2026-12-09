@@ -106,7 +106,7 @@ class Plate:
         path = ROOT / f"{slug}.pdf"
         pdf = canvas.Canvas(str(path),pagesize=(PRINT_W,H*SCALE),pageCompression=1)
         pdf.setTitle(self.title)
-        pdf.setAuthor("Sarah Mackenzie Walsh")
+        pdf.setAuthor("Ryan P. Walsh")
         pdf.scale(SCALE,SCALE)
         for e in self.elements:
             a=e.args
