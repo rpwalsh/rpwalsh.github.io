@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="528pt" height="248.120301pt" viewBox="0 0 1064 500" role="img">
 <title>Shared contracts, distinct integration surfaces</title>
 <desc>The actual seven Mission framework surfaces. React and vanilla init emit full Vite app scaffolds. Vue, Svelte, Angular, Lit and Solid init emit framework slices for a host app. All generated outputs use the shared configuration and scenario boundary. The runtime form column distinguishes React Mission composition, vanilla model-based console/charts and the other five snippet integrations. This is not a feature-parity claim.</desc>
-<metadata>{&quot;repository&quot;: &quot;devgrrl/risklab&quot;, &quot;revision&quot;: &quot;fe72ab89f52ce622c640b2e4535794e7f3bd0c8e&quot;, &quot;evidence&quot;: &quot;plate-evidence.json&quot;, &quot;minimum_font_points&quot;: 9.924812030075188, &quot;scope&quot;: &quot;Source-derived configuration and synthetic fixture evidence&quot;}</metadata>
+<metadata>{&quot;repository&quot;: &quot;rpwalsh/risklab&quot;, &quot;revision&quot;: &quot;fe72ab89f52ce622c640b2e4535794e7f3bd0c8e&quot;, &quot;evidence&quot;: &quot;plate-evidence.json&quot;, &quot;minimum_font_points&quot;: 9.924812030075188, &quot;scope&quot;: &quot;Source-derived configuration and synthetic fixture evidence&quot;}</metadata>
 <rect width="1064" height="500" fill="#fcfbf8"/>
 <text x="34" y="37" font-family="Open Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">Shared contracts, distinct integration surfaces</text>
 <text x="34" y="72" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Generated configuration and scenario boundaries stay explicit in every framework</text>

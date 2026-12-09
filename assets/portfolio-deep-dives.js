@@ -407,9 +407,9 @@ export default {
       "docs/REVIEWER_GUIDE.md"
     ],
     "images": [
-      "https://raw.githubusercontent.com/devgrrl/agentic_guardrails/44232433da3ef151eea9ee2741b13724dc95aa85/docs/screenshots/04-wide-jackpot.png",
-      "https://raw.githubusercontent.com/devgrrl/agentic_guardrails/44232433da3ef151eea9ee2741b13724dc95aa85/docs/screenshots/18-extended-idle.png",
-      "https://raw.githubusercontent.com/devgrrl/agentic_guardrails/44232433da3ef151eea9ee2741b13724dc95aa85/docs/screenshots/11-compact-win.png"
+      "https://raw.githubusercontent.com/rpwalsh/agentic_guardrails/44232433da3ef151eea9ee2741b13724dc95aa85/docs/screenshots/04-wide-jackpot.png",
+      "https://raw.githubusercontent.com/rpwalsh/agentic_guardrails/44232433da3ef151eea9ee2741b13724dc95aa85/docs/screenshots/18-extended-idle.png",
+      "https://raw.githubusercontent.com/rpwalsh/agentic_guardrails/44232433da3ef151eea9ee2741b13724dc95aa85/docs/screenshots/11-compact-win.png"
     ]
   }
 };

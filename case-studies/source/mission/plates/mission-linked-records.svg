@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="528pt" height="228.270677pt" viewBox="0 0 1064 460" role="img">
 <title>One investigation retains its references</title>
 <desc>Exact synthetic records emitted for mission-overview, medium scale, mixed mode, seed24. Rows are observation, event, alert, evidence and annotation records. Columns are their sensor, track, facility, event and alert reference targets. Colored dots show direct references, including the alert-event-track links retained by evidence and annotation.</desc>
-<metadata>{&quot;repository&quot;: &quot;devgrrl/risklab&quot;, &quot;revision&quot;: &quot;fe72ab89f52ce622c640b2e4535794e7f3bd0c8e&quot;, &quot;evidence&quot;: &quot;plate-evidence.json&quot;, &quot;minimum_font_points&quot;: 9.924812030075188, &quot;scope&quot;: &quot;Source-derived configuration and synthetic fixture evidence&quot;}</metadata>
+<metadata>{&quot;repository&quot;: &quot;rpwalsh/risklab&quot;, &quot;revision&quot;: &quot;fe72ab89f52ce622c640b2e4535794e7f3bd0c8e&quot;, &quot;evidence&quot;: &quot;plate-evidence.json&quot;, &quot;minimum_font_points&quot;: 9.924812030075188, &quot;scope&quot;: &quot;Source-derived configuration and synthetic fixture evidence&quot;}</metadata>
 <rect width="1064" height="460" fill="#fcfbf8"/>
 <text x="34" y="37" font-family="Open Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">One investigation retains its references</text>
 <text x="34" y="72" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Emitted synthetic specimen: Mission overview / medium / mixed / seed 24</text>

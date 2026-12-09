@@ -65,7 +65,7 @@
   ],
   "laplacianos": {
     "project": "LaplacianOS",
-    "repository": "https://github.com/devgrrl/LaplacianOS",
+    "repository": "https://github.com/rpwalsh/LaplacianOS",
     "source_commit": "8ab327b003af85dfc686abad8ddeabab06b3c5f0",
     "captured_utc": "2026-11-30T09:37:46.568121+00:00",
     "architecture": "x86_64",

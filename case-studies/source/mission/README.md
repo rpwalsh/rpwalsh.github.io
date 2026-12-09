@@ -6,7 +6,7 @@ Edition: **November 2026**
 The case study explains RiskLab Mission as an application layer for analytical workspaces: operational templates, linked domain records, readable starter configuration, framework integration, shared temporal context and evidence-preserving reports.
 
 - [Read the PDF](../../mission.pdf)
-- [Open the Mission Console](https://devgrrl.github.io/?view=mission)
+- [Open the Mission Console](https://rpwalsh.github.io/?view=mission)
 - [Read the manuscript](manuscript.json)
 
 ## Implementation and observation dates
@@ -37,7 +37,7 @@ The paper distinguishes three consumers: the template/scenario/scaffold framewor
 5. **Shared clock:** every five-minute sample in a 36-hour window for three series from the public synthetic fixture. The plate marks both the selected sample and the actual event target.
 6. **Report contract:** source run, evidence IDs, action IDs and panel data references from the default advisory report. The visible report mounts two charts; its specification also declares a timeline reference.
 
-The public numerical source is [command-demo-display-contract.json](https://devgrrl.github.io/data/command-demo-display-contract.json). It contains fifteen aligned series of 2,016 values, fifteen events, four actions and five predefined advisories. The advisory interaction selects predefined responses by keywords. The paper treats those values as demonstration data and makes no claim about inference accuracy or operational deployment outcomes.
+The public numerical source is [command-demo-display-contract.json](https://rpwalsh.github.io/data/command-demo-display-contract.json). It contains fifteen aligned series of 2,016 values, fifteen events, four actions and five predefined advisories. The advisory interaction selects predefined responses by keywords. The paper treats those values as demonstration data and makes no claim about inference accuracy or operational deployment outcomes.
 
 ## Reproduction
 

@@ -1,11 +1,11 @@
 {
   "provenance": {
-    "repository": "devgrrl/devgrrl.github.io",
+    "repository": "rpwalsh/rpwalsh.github.io",
     "path": "data/command-demo-display-contract.json",
-    "public_url": "https://devgrrl.github.io/data/command-demo-display-contract.json",
+    "public_url": "https://rpwalsh.github.io/data/command-demo-display-contract.json",
     "captured": "2026-11-30",
     "fixture_sha256": "5d8f8dfa038065f301710156a71542a8c2663d7649a2414e784f3e51452c152e",
-    "implementation_repository": "devgrrl/risklab",
+    "implementation_repository": "rpwalsh/risklab",
     "implementation_ref": "fe72ab89f52ce622c640b2e4535794e7f3bd0c8e",
     "implementation_path": "site/command-demo.ts",
     "note": "Exact values copied from the published portfolio data fixture. Source-derived diagrams, not screenshots or performance measurements."

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="528pt" height="258.045113pt" viewBox="0 0 1064 520" role="img">
 <title>Scale and mode control different dimensions</title>
 <desc>Exact counts from the Mission scenario generator. The left table shows lightweight, medium and stress fixture populations. The right chart compares the medium-scale mixed, incident-heavy and degraded modes for anomalous tracks, error events and unhealthy sensors. These are synthetic fixture counts, not a production performance benchmark.</desc>
-<metadata>{&quot;repository&quot;: &quot;devgrrl/risklab&quot;, &quot;revision&quot;: &quot;fe72ab89f52ce622c640b2e4535794e7f3bd0c8e&quot;, &quot;evidence&quot;: &quot;plate-evidence.json&quot;, &quot;minimum_font_points&quot;: 9.924812030075188, &quot;scope&quot;: &quot;Source-derived configuration and synthetic fixture evidence&quot;}</metadata>
+<metadata>{&quot;repository&quot;: &quot;rpwalsh/risklab&quot;, &quot;revision&quot;: &quot;fe72ab89f52ce622c640b2e4535794e7f3bd0c8e&quot;, &quot;evidence&quot;: &quot;plate-evidence.json&quot;, &quot;minimum_font_points&quot;: 9.924812030075188, &quot;scope&quot;: &quot;Source-derived configuration and synthetic fixture evidence&quot;}</metadata>
 <rect width="1064" height="520" fill="#fcfbf8"/>
 <text x="34" y="37" font-family="Open Sans" font-size="27" font-weight="600" text-anchor="start" fill="#263944">Scale and mode control different dimensions</text>
 <text x="34" y="72" font-family="Open Sans" font-size="20" font-weight="400" text-anchor="start" fill="#63737b">Exact synthetic fixture output / Mission overview / seed 24</text>
